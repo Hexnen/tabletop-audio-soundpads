@@ -38,6 +38,8 @@ export class SoundPadEngine {
   #oneshots = new Map();
   /** EVERY live manual one-shot Sound (overlapping plays of one tile included), for stopManual. */
   #liveSounds = new Set();
+  /** Mirrored one-shot Sound -> id of the GM whose mix started it (players only; see stopManual(owner)). */
+  #soundOwner = new WeakMap();
   /** In-flight managed-playlist creation (so rapid first clicks create only one). */
   #plCreating = null;
   /** Debounced PlaylistSound volume writes, keyed by tile key. */
@@ -442,7 +444,7 @@ export class SoundPadEngine {
     return sound;
   }
 
-  async playOneShot(padId, layer, { volume, preferLocal } = {}) {
+  async playOneShot(padId, layer, { volume, preferLocal, owner } = {}) {
     // Before this client's first user gesture Sound#load() waits for the unlock,
     // so every mirrored one-shot/repeat would pile up and burst out together on
     // the first click. Transient SFX that can't play now are simply dropped.
@@ -473,6 +475,7 @@ export class SoundPadEngine {
     }
     this.#oneshots.set(key, entry);
     this.#liveSounds.add(sound);
+    if (owner) this.#soundOwner.set(sound, owner);
     const drop = () => {
       this.#liveSounds.delete(sound);
       if (this.#oneshots.get(key)?.sound === sound) this.#oneshots.delete(key);
@@ -483,19 +486,19 @@ export class SoundPadEngine {
 
   // --- auto-repeat (manual; mirrored to players via socket) ----------------
 
-  setRepeat(padId, layer, interval, { volume, preferLocal } = {}) {
+  setRepeat(padId, layer, interval, { volume, preferLocal, owner } = {}) {
     const key = this.key(padId, layer.id);
     this.clearRepeat(padId, layer.id);
     if (!interval || interval <= 0) return;
     const vol = volume ?? layer.gain ?? 0.7;
-    const r = { padId, layer, interval, volume: vol, id: null, startAt: 0, waitMs: 0 };
+    const r = { padId, layer, interval, volume: vol, owner: owner ?? null, id: null, startAt: 0, waitMs: 0 };
     this.#repeaters.set(key, r);
     const schedule = () => {
       const next = interval * (0.6 + Math.random() * 0.8) * 1000;
       r.startAt = performance.now();
       r.waitMs = next;
       r.id = window.setTimeout(() => {
-        this.playOneShot(padId, layer, { volume: vol, preferLocal });
+        this.playOneShot(padId, layer, { volume: vol, preferLocal, owner });
         schedule();
       }, next);
     };
@@ -511,8 +514,34 @@ export class SoundPadEngine {
     }
   }
 
-  /** Stop transient sounds (one-shots + repeaters) — used on every client. */
-  stopManual() {
+  /** The running repeaters, for re-sending them to players (GM). */
+  repeaterList() {
+    return [...this.#repeaters.values()].map(({ padId, layer, interval, volume, owner }) => ({ padId, layer, interval, volume, owner }));
+  }
+
+  /**
+   * Stop transient sounds (one-shots + repeaters) — used on every client.
+   * With `owner` (a GM user id) only the mirrored sounds that GM started stop.
+   */
+  stopManual(owner) {
+    if (owner) {
+      for (const [key, r] of [...this.#repeaters]) {
+        if (r.owner !== owner) continue;
+        window.clearTimeout(r.id);
+        this.#repeaters.delete(key);
+      }
+      for (const s of [...this.#liveSounds]) {
+        if (this.#soundOwner.get(s) !== owner) continue;
+        try { s.stop(); } catch {}
+        this.#liveSounds.delete(s);
+      }
+      for (const [key, o] of [...this.#oneshots]) {
+        if (this.#soundOwner.get(o.sound) !== owner) continue;
+        try { o.sound.stop(); } catch {}
+        this.#oneshots.delete(key);
+      }
+      return;
+    }
     for (const [, r] of [...this.#repeaters]) window.clearTimeout(r.id);
     this.#repeaters.clear();
     for (const s of [...this.#liveSounds]) { try { s.stop(); } catch {} }

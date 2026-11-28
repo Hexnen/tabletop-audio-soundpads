@@ -71,6 +71,8 @@ function registerSettings() {
     // brings them back from the GM's last saved position.
     onChange: (value) => {
       if (!value && !game.user.isGM) TAS.engine?.stopManual();
+      // Repeaters set while "GM only" was on were never sent: hand them over now.
+      if (value && game.user.isGM) resendRepeaters();
       if (!game.user.isGM) {
         for (const s of TAS.engine?.playlist?.sounds ?? []) {
           try { s.sync(); } catch (err) { console.warn(`${MODULE_ID} | re-sync failed`, err); }
@@ -94,6 +96,12 @@ function wireSocket() {
   // Only a GM's mix is mirrored — ignore anything a player client emits.
   game.socket.on(SOCKET, async (msg, senderId) => {
     if (!msg || typeof msg !== "object") return;
+    // A player who joined or reloaded asks for the running repeaters (they live
+    // only in the GM's memory and were sent once, when set). Any user may ask.
+    if (msg.action === "sync") {
+      if (game.user.isGM) resendRepeaters();
+      return;
+    }
     if (!game.users.get(senderId)?.isGM) return;
     const { action } = msg;
     const eng = TAS.engine;
@@ -104,12 +112,12 @@ function wireSocket() {
       // transient one-shots and auto-repeats are mirrored over the socket.
       case "oneshot": {
         const layer = await resolveLayer(msg);
-        if (layer) await eng.playOneShot(msg.padId, layer, { volume: msg.volume, preferLocal });
+        if (layer) await eng.playOneShot(msg.padId, layer, { volume: msg.volume, preferLocal, owner: senderId });
         break;
       }
       case "repeat": {
         const layer = await resolveLayer(msg);
-        if (layer) eng.setRepeat(msg.padId, layer, msg.interval, { volume: msg.volume, preferLocal });
+        if (layer) eng.setRepeat(msg.padId, layer, msg.interval, { volume: msg.volume, preferLocal, owner: senderId });
         break;
       }
       case "clearRepeat":
@@ -124,6 +132,16 @@ function wireSocket() {
 
 export function emit(payload) {
   game.socket.emit(SOCKET, payload);
+}
+
+// GM: send every repeater this GM's mix is running to the players again
+// (a receiver's setRepeat clears its own copy first, so a resend never doubles).
+function resendRepeaters() {
+  if (!TAS.canBroadcast()) return;
+  for (const { padId, layer, interval, volume, owner } of TAS.engine?.repeaterList() ?? []) {
+    if (owner) continue; // mirrored from another GM: that GM resends its own
+    emit({ action: "repeat", padId, layerId: layer.id, layer, interval, volume });
+  }
 }
 
 // A soundscape message carries its own layer; pad messages reference a layerId.
@@ -197,6 +215,8 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", async () => {
   wireSocket();
+  // Ask the GM(s) for the repeaters already running (joined late or reloaded).
+  if (!game.user.isGM) emit({ action: "sync" });
   try {
     const idx = await foundry.utils.fetchJsonWithTimeout(`${PADS_PATH}/index.json`);
     TAS.index = idx.pads ?? [];
@@ -285,9 +305,10 @@ Hooks.once("ready", async () => {
   // Mirrored repeaters live only in memory on each player; when a GM leaves
   // (or reloads) the GM-side repeaters are gone and nothing would ever send a
   // clearRepeat, so players stop their mirrored transient sounds too.
+  // Only the sounds that GM started: another GM's mix keeps playing.
   Hooks.on("userConnected", (user, connected) => {
     if (connected || !user?.isGM || game.user.isGM) return;
-    TAS.engine?.stopManual();
+    TAS.engine?.stopManual(user.id);
   });
 
   // GM: tidy up managed sounds once they stop (manual stop or a one-shot that
