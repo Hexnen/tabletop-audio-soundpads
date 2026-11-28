@@ -258,8 +258,10 @@ Hooks.once("ready", async () => {
   // reached its end) — delete after the fade so it doesn't cut off.
   // (Stops normally arrive as an updatePlaylist sounds diff — see above; a
   // direct PlaylistSound update to playing:false is handled here too.)
+  // A pause (Playlists sidebar: playing:false + pausedTime) is not a stop:
+  // keep the layer so it can be resumed.
   Hooks.on("updatePlaylistSound", (doc, changes) => {
-    if (changes?.playing === false) cleanupStopped(doc);
+    if (changes?.playing === false && !changes.pausedTime) cleanupStopped(doc);
   });
 
   console.log(`${MODULE_ID} | ready — ${TAS.index.length} pads`);

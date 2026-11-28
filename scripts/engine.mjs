@@ -16,6 +16,8 @@ const MODULE_ID = "tabletop-audio-soundpads";
 const FADE_MS = 600;
 /** Longest a loop toggle may hold the toggle queue (create + playSound round-trips). */
 const TOGGLE_TIMEOUT_MS = 10000;
+// Seconds before a non-looping track's end fade-out in which the position saver stays away.
+const END_GUARD_S = 1.5;
 
 // Pick the best source URL for this layer given the user's settings + browser.
 const CAN_OGG = (() => {
@@ -69,6 +71,11 @@ export class SoundPadEngine {
     this.#posTimer = window.setInterval(() => {
       for (const s of this.#livePlaylistSounds()) {
         const t = s.sound?.currentTime;
+        // The update makes every client re-sync() the sound, which fades it back
+        // to full volume — inside a non-looping track's end fade-out that cancels
+        // the fade and the track ends with a click. Skip those last seconds.
+        const left = (s.sound?.duration ?? Infinity) - t;
+        if (!s.repeat && left < (s.fadeDuration ?? 0) / 1000 + END_GUARD_S) continue;
         if (typeof t === "number" && t > 0) {
           s.update({ pausedTime: t }, { diff: false, render: false }).catch(() => {});
         }
