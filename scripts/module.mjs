@@ -67,8 +67,15 @@ function registerSettings() {
     type: new BooleanField({ initial: true }),
     // Going "GM only" sends no more clearRepeat/stopManual messages, so players
     // drop the mirrored one-shots/repeaters they are still running.
+    // Players also re-sync the live-mix loops: GM only silences them, Broadcast
+    // brings them back from the GM's last saved position.
     onChange: (value) => {
       if (!value && !game.user.isGM) TAS.engine?.stopManual();
+      if (!game.user.isGM) {
+        for (const s of TAS.engine?.playlist?.sounds ?? []) {
+          try { s.sync(); } catch (err) { console.warn(`${MODULE_ID} | re-sync failed`, err); }
+        }
+      }
     }
   });
 
@@ -165,8 +172,26 @@ Hooks.on("getSceneControlButtons", (controls) => {
 
 // --- lifecycle --------------------------------------------------------------
 
+// "GM only" (Broadcast off): loops, music and soundscapes are PlaylistSounds in the
+// shared live-mix playlist, which Foundry plays on every client. A player client
+// keeps that playlist silent while Broadcast is off (the GM still hears it).
+function installGmOnlyGate() {
+  const proto = CONFIG.PlaylistSound?.documentClass?.prototype;
+  if (!proto?.sync) return;
+  const sync = proto.sync;
+  proto.sync = function (...args) {
+    if (game.user && !game.user.isGM && this.parent?.getFlag?.(MODULE_ID, "managed")
+      && !game.settings.get(MODULE_ID, "broadcast")) {
+      if (this.sound?.playing) this.sound.stop({ fade: this.fadeDuration, volume: 0 });
+      return;
+    }
+    return sync.apply(this, args);
+  };
+}
+
 Hooks.once("init", () => {
   registerSettings();
+  installGmOnlyGate();
   TAS.engine = new SoundPadEngine();
 });
 
@@ -208,7 +233,8 @@ Hooks.once("ready", async () => {
     // another GM is creating right now (created stopped, then played) survives.
     if (game.users.activeGM?.isSelf) {
       for (const s of TAS.engine.playlist?.sounds ?? []) {
-        if (!s.playing) cleanupStopped(s);
+        // A paused layer (playing:false + pausedTime) is kept for resume.
+        if (!s.playing && !s.pausedTime) cleanupStopped(s);
       }
     }
   } catch (err) {
@@ -235,6 +261,16 @@ Hooks.once("ready", async () => {
   // Playlist#playSound / #stopSound / #stopAll and a sound ending on its own
   // (Playlist#_onSoundEnd) all update the PARENT playlist with a `sounds` diff,
   // so they fire updatePlaylist only — never updatePlaylistSound.
+  // Foundry's own playlist Stop (Playlist#stopAll) sends {playing:false} without
+  // pausedTime; the position saver keeps a pausedTime on every playing loop, and
+  // PlaylistSound#sync stops with no fade when pausedTime is set (a hard cut). Mark
+  // such a stop as a stop (pausedTime:null), as Playlist#stopSound does, so it fades.
+  Hooks.on("preUpdatePlaylist", (playlist, changes) => {
+    if (!playlist?.getFlag?.(MODULE_ID, "managed") || !Array.isArray(changes?.sounds)) return;
+    for (const c of changes.sounds) {
+      if (c?.playing === false && !("pausedTime" in c)) c.pausedTime = null;
+    }
+  });
   Hooks.on("updatePlaylist", (playlist, changes) => {
     if (!playlist?.getFlag?.(MODULE_ID, "managed") || !Array.isArray(changes?.sounds)) return;
     for (const c of changes.sounds) {
