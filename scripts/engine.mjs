@@ -19,6 +19,27 @@ const TOGGLE_TIMEOUT_MS = 10000;
 // Seconds before a non-looping track's end fade-out in which the position saver stays away.
 const END_GUARD_S = 1.5;
 
+/**
+ * Wall-clock safety net for a sprite one-shot, behind sound.schedule(). The sound
+ * may play slower than 1x (Moinen's Sound Filters' global Slow-Mo changes the
+ * rate and makes schedule rate-aware), so when the timer fires and the segment
+ * is not over yet, wait for the rest at the current rate instead of cutting it.
+ */
+export function spriteStopGuard(sound, seg, delayMs = (seg.duration + 0.05) * 1000, tries = 0) {
+  window.setTimeout(() => {
+    try {
+      if (sound.playing === false) return;
+      const pos = Number(sound.currentTime);
+      const left = seg.offset + seg.duration - pos;
+      if (Number.isFinite(pos) && left > 0.02 && tries < 20) {
+        const rate = Number(sound.sourceNode?.playbackRate?.value ?? sound.element?.playbackRate) || 1;
+        return spriteStopGuard(sound, seg, (left / Math.max(rate, 0.05) + 0.05) * 1000, tries + 1);
+      }
+      sound.stop();
+    } catch {}
+  }, delayMs);
+}
+
 // Pick the best source URL for this layer given the user's settings + browser.
 const CAN_OGG = (() => {
   try {
@@ -468,7 +489,7 @@ export class SoundPadEngine {
       sound.play(play);
       entry = { sound, padId, layerId: layer.id, offset: seg.offset, duration: seg.duration };
       sound.schedule?.(() => sound.stop(), seg.offset + seg.duration);
-      window.setTimeout(() => { try { sound.stop(); } catch {} }, (seg.duration + 0.05) * 1000);
+      spriteStopGuard(sound, seg);
     } else {
       sound.play(play);
       entry = { sound, padId, layerId: layer.id, offset: 0, duration: sound.duration || 0 };
@@ -486,12 +507,12 @@ export class SoundPadEngine {
 
   // --- auto-repeat (manual; mirrored to players via socket) ----------------
 
-  setRepeat(padId, layer, interval, { volume, preferLocal, owner } = {}) {
+  setRepeat(padId, layer, interval, { volume, preferLocal, owner, tab } = {}) {
     const key = this.key(padId, layer.id);
     this.clearRepeat(padId, layer.id);
     if (!interval || interval <= 0) return;
     const vol = volume ?? layer.gain ?? 0.7;
-    const r = { padId, layer, interval, volume: vol, owner: owner ?? null, id: null, startAt: 0, waitMs: 0 };
+    const r = { padId, layer, interval, volume: vol, owner: owner ?? null, tab: tab ?? null, id: null, startAt: 0, waitMs: 0 };
     this.#repeaters.set(key, r);
     const schedule = () => {
       const next = interval * (0.6 + Math.random() * 0.8) * 1000;
@@ -509,6 +530,16 @@ export class SoundPadEngine {
     const key = this.key(padId, layerId);
     const r = this.#repeaters.get(key);
     if (r) {
+      window.clearTimeout(r.id);
+      this.#repeaters.delete(key);
+    }
+  }
+
+  /** Drop the mirrored repeaters that one tab (`tab`) of GM `owner` started. */
+  clearRepeatsOfTab(owner, tab) {
+    if (!owner || !tab) return;
+    for (const [key, r] of [...this.#repeaters]) {
+      if (r.owner !== owner || r.tab !== tab) continue;
       window.clearTimeout(r.id);
       this.#repeaters.delete(key);
     }

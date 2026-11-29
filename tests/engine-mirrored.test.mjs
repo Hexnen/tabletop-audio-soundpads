@@ -41,3 +41,15 @@ test("stopMirrored with nothing mirrored is a no-op", () => {
   eng.stopMirrored();
   assert.deepEqual(ids(eng), ["own"]);
 });
+
+test("clearRepeatsOfTab drops only the repeaters that tab of that GM started", () => {
+  const eng = new SoundPadEngine();
+  eng.setRepeat("pad", { id: "own" }, 10);
+  eng.setRepeat("pad", { id: "t1" }, 10, { owner: "gmA", tab: "T1" });
+  eng.setRepeat("pad", { id: "t2" }, 10, { owner: "gmA", tab: "T2" });
+  eng.setRepeat("pad", { id: "b1" }, 10, { owner: "gmB", tab: "T1" });
+  eng.clearRepeatsOfTab("gmA", "T1");
+  assert.deepEqual(ids(eng), ["b1", "own", "t2"]);
+  eng.clearRepeatsOfTab("gmA", undefined); // no tab: nothing
+  assert.deepEqual(ids(eng), ["b1", "own", "t2"]);
+});

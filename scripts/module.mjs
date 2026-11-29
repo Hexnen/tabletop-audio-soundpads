@@ -6,6 +6,11 @@ export const SOCKET = `module.${MODULE_ID}`;
 const PADS_PATH = `modules/${MODULE_ID}/packs/pads`;
 const SOUNDSCAPES_PATH = `modules/${MODULE_ID}/packs/soundscapes.json`;
 export const SOUNDSCAPE_PAD = "_soundscapes";
+// This browser tab. Every socket message carries it: a reply can be addressed to
+// the one tab that asked, and receivers know which tab of a GM started a repeater
+// (one GM user may have two tabs open; userConnected never fires for one of them).
+const TAB_ID = foundry.utils.randomID(16);
+const TAB_STORE = `${MODULE_ID}.tab`;
 
 /** Module-wide singletons, reachable via game.modules.get(MODULE_ID).api */
 export const TAS = {
@@ -103,10 +108,14 @@ function wireSocket() {
     // A player who joined or reloaded asks for the running repeaters (they live
     // only in the GM's memory and were sent once, when set). Any user may ask.
     if (msg.action === "sync") {
-      if (game.user.isGM) resendRepeaters();
+      // Answer only the tab that asked: a broadcast would restart every other
+      // client's repeater countdown (setRepeat begins a fresh random wait).
+      if (game.user.isGM) resendRepeaters(msg.tab);
       return;
     }
     if (!game.users.get(senderId)?.isGM) return;
+    // A reply meant for another tab (see "sync").
+    if (msg.to && msg.to !== TAB_ID) return;
     const { action } = msg;
     const eng = TAS.engine;
     const preferLocal = TAS.preferLocal();
@@ -121,9 +130,15 @@ function wireSocket() {
       }
       case "repeat": {
         const layer = await resolveLayer(msg);
-        if (layer) eng.setRepeat(msg.padId, layer, msg.interval, { volume: msg.volume, preferLocal, owner: senderId });
+        if (layer) eng.setRepeat(msg.padId, layer, msg.interval, { volume: msg.volume, preferLocal, owner: senderId, tab: msg.tab });
         break;
       }
+      // A GM tab was reloaded or closed: its repeaters died with it, drop the
+      // copies it started (its user may still be connected in another tab).
+      case "tabGone":
+        if (msg.gone === TAB_ID) resendRepeaters(); // a duplicated tab reused our id: we are alive
+        else eng.clearRepeatsOfTab(senderId, msg.gone);
+        break;
       case "clearRepeat":
         eng.clearRepeat(msg.padId, msg.layerId);
         break;
@@ -135,17 +150,34 @@ function wireSocket() {
 }
 
 export function emit(payload) {
-  game.socket.emit(SOCKET, payload);
+  game.socket.emit(SOCKET, { ...payload, tab: TAB_ID });
 }
 
 // GM: send every repeater this GM's mix is running to the players again
 // (a receiver's setRepeat clears its own copy first, so a resend never doubles).
-function resendRepeaters() {
+// With `to` (a tab id) only that tab takes it.
+function resendRepeaters(to) {
   if (!TAS.canBroadcast()) return;
   for (const { padId, layer, interval, volume, owner } of TAS.engine?.repeaterList() ?? []) {
     if (owner) continue; // mirrored from another GM: that GM resends its own
-    emit({ action: "repeat", padId, layerId: layer.id, layer, interval, volume });
+    emit({ action: "repeat", padId, layerId: layer.id, layer, interval, volume, ...(to ? { to } : {}) });
   }
+}
+
+// GM: the repeaters a previous load of this tab started (sessionStorage survives
+// a reload) or this tab when it closes are gone; tell the others to drop them.
+function announceTab() {
+  if (!game.user.isGM) return;
+  let prev = null;
+  try {
+    prev = window.sessionStorage.getItem(TAB_STORE);
+    window.sessionStorage.setItem(TAB_STORE, TAB_ID);
+  } catch {}
+  if (prev && prev !== TAB_ID) emit({ action: "tabGone", gone: prev });
+  // Best effort: the socket may already be closing.
+  window.addEventListener("pagehide", (event) => {
+    if (!event.persisted) emit({ action: "tabGone", gone: TAB_ID });
+  });
 }
 
 // A soundscape message carries its own layer; pad messages reference a layerId.
@@ -219,8 +251,10 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", async () => {
   wireSocket();
+  announceTab();
   // Ask the GM(s) for the repeaters already running (joined late or reloaded).
-  if (!game.user.isGM) emit({ action: "sync" });
+  // A co-GM asks too: it mirrors the other GM's repeaters.
+  emit({ action: "sync" });
   try {
     const idx = await foundry.utils.fetchJsonWithTimeout(`${PADS_PATH}/index.json`);
     TAS.index = idx.pads ?? [];
