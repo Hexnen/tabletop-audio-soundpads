@@ -184,10 +184,21 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
     return context;
   }
 
+  /**
+   * Loop mode of a tile. A playing layer reports its live document (the loop
+   * may have been started from another window, before a reload or by another
+   * GM, so #loops can be empty), so a click stops it instead of firing a
+   * one-shot. Idle tiles use the choice made here, else the layer default.
+   */
+  #isLooped(padId, l) {
+    if (TAS.engine.isActive(padId, l.id)) return TAS.engine.isLooping(padId, l.id);
+    return this.#loops.get(this.#lk(padId, l.id)) ?? l.loop;
+  }
+
   /** One sound tile (board or search result). `l` is the pad layer. */
   #tileFor(padId, l) {
-    const looped = this.#loops.get(this.#lk(padId, l.id)) ?? l.loop;
     const active = TAS.engine.isActive(padId, l.id);
+    const looped = this.#isLooped(padId, l);
     // Sliders work in Foundry's perceptual "input" space so they read the
     // same as the native "currently playing" sliders. While playing, reflect
     // the live (document-synced) value; otherwise the desired/default.
@@ -624,7 +635,8 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const layer = pad.layers.find((l) => l.id === layerId);
     if (!layer) return;
     const preferLocal = TAS.preferLocal();
-    const looped = this.#loops.get(this.#lk(padId, layerId)) ?? layer.loop;
+    // A playing layer is a live document: a click stops it (toggleLoop).
+    const looped = TAS.engine.isActive(padId, layerId) || this.#isLooped(padId, layer);
 
     // Loop mode → toggle a continuous loop; otherwise fire a single one-shot.
     // One-shots use a manual Sound (no document) so they play INSTANTLY — the
@@ -653,7 +665,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const pad = await TAS.getPad(padId);
     const layer = pad.layers.find((l) => l.id === layerId);
     if (!layer) return;
-    const looped = !(this.#loops.get(this.#lk(padId, layerId)) ?? layer.loop);
+    const looped = !this.#isLooped(padId, layer);
     this.#loops.set(this.#lk(padId, layerId), looped);
 
     // Loop takes precedence over auto-repeat: drop a running repeater, or it

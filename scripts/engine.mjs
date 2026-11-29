@@ -38,7 +38,7 @@ export class SoundPadEngine {
   #oneshots = new Map();
   /** EVERY live manual one-shot Sound (overlapping plays of one tile included), for stopManual. */
   #liveSounds = new Set();
-  /** Mirrored one-shot Sound -> id of the GM whose mix started it (players only; see stopManual(owner)). */
+  /** Mirrored one-shot Sound -> id of the GM whose mix started it (see stopManual(owner)). */
   #soundOwner = new WeakMap();
   /** In-flight managed-playlist creation (so rapid first clicks create only one). */
   #plCreating = null;
@@ -548,6 +548,21 @@ export class SoundPadEngine {
     for (const [, o] of [...this.#oneshots]) { try { o.sound.stop(); } catch {} }
     this.#liveSounds.clear();
     this.#oneshots.clear();
+  }
+
+  /** Stop every mirrored transient sound (any owner); this client's own mix keeps playing. */
+  stopMirrored() {
+    const owners = new Set();
+    for (const r of this.#repeaters.values()) if (r.owner) owners.add(r.owner);
+    for (const s of this.#liveSounds) {
+      const o = this.#soundOwner.get(s);
+      if (o) owners.add(o);
+    }
+    for (const [, o] of this.#oneshots) {
+      const own = this.#soundOwner.get(o.sound);
+      if (own) owners.add(own);
+    }
+    for (const owner of owners) this.stopManual(owner);
   }
 
   async stopAll() {

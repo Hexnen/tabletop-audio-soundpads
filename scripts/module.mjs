@@ -66,11 +66,15 @@ function registerSettings() {
     config: true,
     type: new BooleanField({ initial: true }),
     // Going "GM only" sends no more clearRepeat/stopManual messages, so players
-    // drop the mirrored one-shots/repeaters they are still running.
+    // drop the mirrored one-shots/repeaters they are still running, and a
+    // co-GM drops the ones it mirrored from another GM (its own mix stays).
     // Players also re-sync the live-mix loops: GM only silences them, Broadcast
     // brings them back from the GM's last saved position.
     onChange: (value) => {
-      if (!value && !game.user.isGM) TAS.engine?.stopManual();
+      if (!value) {
+        if (game.user.isGM) TAS.engine?.stopMirrored();
+        else TAS.engine?.stopManual();
+      }
       // Repeaters set while "GM only" was on were never sent: hand them over now.
       if (value && game.user.isGM) resendRepeaters();
       if (!game.user.isGM) {
@@ -305,9 +309,10 @@ Hooks.once("ready", async () => {
   // Mirrored repeaters live only in memory on each player; when a GM leaves
   // (or reloads) the GM-side repeaters are gone and nothing would ever send a
   // clearRepeat, so players stop their mirrored transient sounds too.
-  // Only the sounds that GM started: another GM's mix keeps playing.
+  // Only the sounds that GM started: another GM's mix keeps playing. A co-GM
+  // mirrors that GM's sounds too, so it drops them the same way.
   Hooks.on("userConnected", (user, connected) => {
-    if (connected || !user?.isGM || game.user.isGM) return;
+    if (connected || !user?.isGM || user.isSelf) return;
     TAS.engine?.stopManual(user.id);
   });
 
