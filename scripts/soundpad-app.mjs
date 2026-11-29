@@ -1,4 +1,5 @@
 import { MODULE_ID, TAS, emit, SOUNDSCAPE_PAD } from "./module.mjs";
+import { buildEntries, searchSounds } from "./sound-search.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -37,6 +38,17 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
   /** A volume slider is being dragged: hold re-renders (they would replace it mid-drag). */
   #dragging = false;
   #renderQueued = false;
+  /** SoundPads-tab sound search: query (kept across re-renders and close/reopen), debounce, flat index. */
+  #padSearch = "";
+  #renderedQuery = "";
+  #searchTimer = null;
+  #resetScroll = false;
+  /** Layers shown as search results, keyed `${padId}::${layerId}` (for hover preload). */
+  #searchLayers = new Map();
+  static #searchIndex = null;
+
+  static SEARCH_LIMIT = 40;
+  static SEARCH_DEBOUNCE = 120;
 
   // Tabletop Audio's standard "Every N" choices (seconds).
   static REPEAT_OPTIONS = [0, 10, 15, 30, 60, 120, 180, 300, 900, 1800];
@@ -129,6 +141,10 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
+    context.repeatOptions = SoundPadApp.REPEAT_OPTIONS.map((sec) => ({
+      sec,
+      label: this.#repeatLabel(sec)
+    }));
     const padId = this.padId;
     const pad = padId ? await TAS.getPad(padId).catch(() => null) : null;
 
@@ -151,6 +167,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
       context.tabPads = this.#browseTab === "pads";
       context.tabSS = this.#browseTab === "soundscapes";
       if (context.tabSS) this.#prepareSoundscapes(context);
+      if (context.tabPads) await this.#prepareSearch(context);
     }
 
     if (!context.browse && pad) {
@@ -159,40 +176,67 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
         active: c === this.#filter,
         label: game.i18n.localize(`TAS.Cat.${c}`)
       }));
-      context.repeatOptions = SoundPadApp.REPEAT_OPTIONS.map((sec) => ({
-        sec,
-        label: this.#repeatLabel(sec)
-      }));
-      context.tiles = pad.layers.map((l) => {
-        const looped = this.#loops.get(this.#lk(padId, l.id)) ?? l.loop;
-        const active = TAS.engine.isActive(padId, l.id);
-        // Sliders work in Foundry's perceptual "input" space so they read the
-        // same as the native "currently playing" sliders. While playing, reflect
-        // the live (document-synced) value; otherwise the desired/default.
-        const liveVol = active ? TAS.engine.getVolume(padId, l.id) : null;
-        const vol = liveVol ?? this.#volumes.get(this.#lk(padId, l.id)) ?? this.#toInput(l.gain ?? 0.5);
-        return {
-          ...l,
-          active,
-          looped,
-          // Stop when playing a loop, play-loop when armed, bolt for one-shot.
-          stateIcon: active ? "fa-circle-stop" : looped ? "fa-circle-play" : "fa-bolt",
-          volume: vol,
-          pct: Math.round(vol * 100),
-          shown: this.#filter === "all" || l.category === this.#filter,
-          // Auto-repeat (TTA's "Every N") only applies when not looping; the
-          // loop button takes precedence, exactly like Tabletop Audio.
-          repeatable: !looped,
-          // The engine's running repeater is the truth (survives close/reopen,
-          // cleared by Stop all / the now-playing drawer).
-          repeatSec: TAS.engine.getRepeatInterval(padId, l.id)
-        };
-      });
+      context.tiles = pad.layers.map((l) => this.#tileFor(padId, l));
     } else {
       context.categories = [];
-      context.tiles = [];
+      if (!context.searching) context.tiles = [];
     }
     return context;
+  }
+
+  /** One sound tile (board or search result). `l` is the pad layer. */
+  #tileFor(padId, l) {
+    const looped = this.#loops.get(this.#lk(padId, l.id)) ?? l.loop;
+    const active = TAS.engine.isActive(padId, l.id);
+    // Sliders work in Foundry's perceptual "input" space so they read the
+    // same as the native "currently playing" sliders. While playing, reflect
+    // the live (document-synced) value; otherwise the desired/default.
+    const liveVol = active ? TAS.engine.getVolume(padId, l.id) : null;
+    const vol = liveVol ?? this.#volumes.get(this.#lk(padId, l.id)) ?? this.#toInput(l.gain ?? 0.5);
+    return {
+      ...l,
+      active,
+      looped,
+      // Stop when playing a loop, play-loop when armed, bolt for one-shot.
+      stateIcon: active ? "fa-circle-stop" : looped ? "fa-circle-play" : "fa-bolt",
+      volume: vol,
+      pct: Math.round(vol * 100),
+      shown: this.#filter === "all" || l.category === this.#filter,
+      // Auto-repeat (TTA's "Every N") only applies when not looping; the
+      // loop button takes precedence, exactly like Tabletop Audio.
+      repeatable: !looped,
+      // The engine's running repeater is the truth (survives close/reopen,
+      // cleared by Stop all / the now-playing drawer).
+      repeatSec: TAS.engine.getRepeatInterval(padId, l.id)
+    };
+  }
+
+  /** Every pad's layers, loaded once and flattened for searching. */
+  static async #getSearchIndex() {
+    SoundPadApp.#searchIndex ??= Promise.all(
+      TAS.index.map((p) => TAS.getPad(p.id).catch(() => null))
+    ).then((pads) => buildEntries(pads.filter(Boolean), (c) =>
+      game.i18n.has(`TAS.Cat.${c}`) ? game.i18n.localize(`TAS.Cat.${c}`) : ""
+    ));
+    return SoundPadApp.#searchIndex;
+  }
+
+  async #prepareSearch(context) {
+    const query = this.#padSearch;
+    this.#renderedQuery = query;
+    context.padSearch = query;
+    context.searching = !!query.trim();
+    if (!context.searching) return;
+    const entries = await SoundPadApp.#getSearchIndex();
+    const { results, total } = searchSounds(entries, query, SoundPadApp.SEARCH_LIMIT);
+    this.#searchLayers.clear();
+    context.tiles = results.map((r) => {
+      this.#searchLayers.set(this.#lk(r.padId, r.layer.id), r.layer);
+      return { ...this.#tileFor(r.padId, r.layer), padId: r.padId, padName: r.padName, shown: true };
+    });
+    context.searchMore = total > results.length
+      ? game.i18n.format("TAS.Search.More", { shown: results.length, total })
+      : "";
   }
 
   #prepareSoundscapes(context) {
@@ -233,6 +277,9 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
     await super._preRender(context, options);
     const grid = this.element?.querySelector(".tas-grid, .tas-pad-grid");
     this.#scroll = grid ? grid.scrollTop : 0;
+    // A new search query (or clearing it) starts the list at the top.
+    if (this.#resetScroll) this.#scroll = 0;
+    this.#resetScroll = false;
   }
 
   _onRender(context, options) {
@@ -257,7 +304,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
       sel.addEventListener("change", this.#onRepeat.bind(this));
     }
     // Soundscape search — filter cards live, without a re-render (keeps focus).
-    const search = this.element.querySelector("input.tas-search");
+    const search = this.element.querySelector("input.tas-search[name=ssSearch]");
     if (search) {
       // Focus was restored by name after a re-render; put the caret back at the end.
       if (document.activeElement === search) search.setSelectionRange(search.value.length, search.value.length);
@@ -267,6 +314,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
       });
       this.#applySsSearch(); // re-apply after a (genre) re-render
     }
+    this.#wirePadSearch();
 
     // Decode this pad's audio up front so the first click on any tile is
     // instant (otherwise the first play stalls while the file is decoded).
@@ -290,6 +338,56 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
         game.audio.create({ src, singleton: true }).load().catch(() => {});
       } catch {}
     }
+  }
+
+  /** SoundPads-tab search box: debounced re-render; the results replace the set list. */
+  #wirePadSearch() {
+    const input = this.element.querySelector("input.tas-search[name=padSearch]");
+    if (!input) return;
+    // Keys typed while the previous render was in flight: keep them and catch up.
+    if (input.value !== this.#padSearch) {
+      input.value = this.#padSearch;
+      if (this.#padSearch !== this.#renderedQuery) this.#queueSearch();
+    }
+    if (document.activeElement === input) input.setSelectionRange(input.value.length, input.value.length);
+    input.addEventListener("focus", () => SoundPadApp.#getSearchIndex(), { once: true }); // warm up
+    input.addEventListener("input", (ev) => {
+      this.#padSearch = ev.currentTarget.value;
+      this.#queueSearch();
+    });
+    input.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Escape") return;
+      // Esc clears the query; on an empty box it just leaves the field.
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (!input.value) return input.blur();
+      input.value = this.#padSearch = "";
+      this.#queueSearch(0);
+    });
+    // Search results come from many pads: decode a sound when it is hovered, so
+    // the first click on it is instant (boards preload their whole pad instead).
+    for (const tile of this.element.querySelectorAll(".tas-tile[data-pad-id]")) {
+      tile.addEventListener("pointerenter", () => {
+        const key = this.#lk(tile.dataset.padId, tile.dataset.layerId);
+        const layer = this.#searchLayers.get(key);
+        if (!layer || this.#preloaded.has(key)) return;
+        this.#preloaded.add(key);
+        try {
+          const src = TAS.engine.resolveSrc(layer, { preferLocal: TAS.preferLocal() });
+          game.audio.create({ src, singleton: true }).load().catch(() => {});
+        } catch {}
+      }, { once: true });
+    }
+  }
+
+  #queueSearch(delay = SoundPadApp.SEARCH_DEBOUNCE) {
+    window.clearTimeout(this.#searchTimer);
+    this.#searchTimer = window.setTimeout(() => {
+      this.#searchTimer = null;
+      if (this.#padSearch === this.#renderedQuery || !this.rendered) return;
+      this.#resetScroll = true;
+      this.render();
+    }, delay);
   }
 
   #applySsSearch() {
@@ -321,8 +419,11 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
       const num = layerId.replace("ss_", "");
       return this.element.querySelector(`.tas-ss-card[data-num="${num}"] ${sel}`);
     }
+    // Search results carry their pad id; a board's own tiles do not.
+    const hit = this.element.querySelector(`.tas-tile[data-pad-id="${padId}"][data-layer-id="${layerId}"] ${sel}`);
+    if (hit) return hit;
     if (padId === this.padId) {
-      return this.element.querySelector(`.tas-tile[data-layer-id="${layerId}"] ${sel}`);
+      return this.element.querySelector(`.tas-tile:not([data-pad-id])[data-layer-id="${layerId}"] ${sel}`);
     }
     return null;
   }
@@ -370,9 +471,14 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
     return `${padId}::${layerId}`;
   }
 
+  /** The pad a tile belongs to: search results name it, a board's tiles are this.padId. */
+  #padOf(el) {
+    return el.closest(".tas-tile")?.dataset.padId || this.padId;
+  }
+
   /** Raw gain for manual sounds (one-shots/repeats), from the slider or default. */
-  #gainFor(layerId, fallbackGain) {
-    const input = this.#volumes.get(this.#lk(this.padId, layerId));
+  #gainFor(padId, layerId, fallbackGain) {
+    const input = this.#volumes.get(this.#lk(padId, layerId));
     return input != null ? foundry.audio.AudioHelper.inputToVolume(input) : (fallbackGain ?? 0.7);
   }
 
@@ -513,20 +619,21 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onTile(event, target) {
     await TAS.engine.ensureAudioReady(); // unlock the audio context (in-gesture)
     const layerId = target.dataset.layerId;
-    const pad = await TAS.getPad(this.padId);
+    const padId = this.#padOf(target);
+    const pad = await TAS.getPad(padId);
     const layer = pad.layers.find((l) => l.id === layerId);
     if (!layer) return;
     const preferLocal = TAS.preferLocal();
-    const looped = this.#loops.get(this.#lk(this.padId, layerId)) ?? layer.loop;
+    const looped = this.#loops.get(this.#lk(padId, layerId)) ?? layer.loop;
 
     // Loop mode → toggle a continuous loop; otherwise fire a single one-shot.
     // One-shots use a manual Sound (no document) so they play INSTANTLY — the
     // PlaylistSound round-trip per click was too slow for SFX. Mirrored to
     // players over the socket.
     if (!looped) {
-      const volume = this.#gainFor(layerId, layer.gain);
-      await TAS.engine.playOneShot(this.padId, layer, { volume, preferLocal });
-      if (TAS.canBroadcast()) emit({ action: "oneshot", padId: this.padId, layerId, layer, volume });
+      const volume = this.#gainFor(padId, layerId, layer.gain);
+      await TAS.engine.playOneShot(padId, layer, { volume, preferLocal });
+      if (TAS.canBroadcast()) emit({ action: "oneshot", padId, layerId, layer, volume });
       target.classList.add("tas-flash");
       window.setTimeout(() => target.classList.remove("tas-flash"), 350);
       return;
@@ -534,31 +641,32 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Looping layers are PlaylistSound documents — Foundry syncs them to every
     // client natively (volume passed in input space; engine defaults from gain).
-    await TAS.engine.toggleLoop(this.padId, layer, {
-      volume: this.#volumes.get(this.#lk(this.padId, layerId)), preferLocal, loop: true
+    await TAS.engine.toggleLoop(padId, layer, {
+      volume: this.#volumes.get(this.#lk(padId, layerId)), preferLocal, loop: true
     });
     this.render();
   }
 
   static async #onLoopToggle(event, target) {
     const layerId = target.dataset.layerId;
-    const pad = await TAS.getPad(this.padId);
+    const padId = this.#padOf(target);
+    const pad = await TAS.getPad(padId);
     const layer = pad.layers.find((l) => l.id === layerId);
     if (!layer) return;
-    const looped = !(this.#loops.get(this.#lk(this.padId, layerId)) ?? layer.loop);
-    this.#loops.set(this.#lk(this.padId, layerId), looped);
+    const looped = !(this.#loops.get(this.#lk(padId, layerId)) ?? layer.loop);
+    this.#loops.set(this.#lk(padId, layerId), looped);
 
     // Loop takes precedence over auto-repeat: drop a running repeater, or it
     // keeps firing invisibly (its dropdown is disabled while looped).
-    if (looped && TAS.engine.isRepeating(this.padId, layerId)) {
-      TAS.engine.clearRepeat(this.padId, layerId);
+    if (looped && TAS.engine.isRepeating(padId, layerId)) {
+      TAS.engine.clearRepeat(padId, layerId);
       this.#repeats.delete(layerId);
-      if (TAS.canBroadcast()) emit({ action: "clearRepeat", padId: this.padId, layerId });
+      if (TAS.canBroadcast()) emit({ action: "clearRepeat", padId, layerId });
     }
 
     // Turning loop off while it's looping stops it (TTA: "...unless you uncheck").
-    if (!looped && TAS.engine.isActive(this.padId, layerId)) {
-      await TAS.engine.stopLayer(this.padId, layerId);
+    if (!looped && TAS.engine.isActive(padId, layerId)) {
+      await TAS.engine.stopLayer(padId, layerId);
     }
     this.render();
   }
@@ -577,32 +685,34 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
   #onVolume(event) {
     const slider = event.currentTarget;
     const layerId = slider.dataset.layerId;
+    const padId = this.#padOf(slider);
     const volume = Number(slider.value) / 100;
-    this.#volumes.set(this.#lk(this.padId, layerId), volume);
+    this.#volumes.set(this.#lk(padId, layerId), volume);
     const pctEl = slider.closest(".tas-tile")?.querySelector(".tas-pct");
     if (pctEl) pctEl.textContent = `${Math.round(volume * 100)}%`;
-    if (TAS.engine.isActive(this.padId, layerId)) {
-      TAS.engine.setVolume(this.padId, layerId, volume); // syncs via document
+    if (TAS.engine.isActive(padId, layerId)) {
+      TAS.engine.setVolume(padId, layerId, volume); // syncs via document
     }
   }
 
   async #onRepeat(event) {
     const sel = event.currentTarget;
     const layerId = sel.dataset.layerId;
+    const padId = this.#padOf(sel);
     const interval = Number(sel.value);
-    const pad = await TAS.getPad(this.padId);
+    const pad = await TAS.getPad(padId);
     const layer = pad.layers.find((l) => l.id === layerId);
     if (!layer) return;
-    const volume = this.#gainFor(layerId, layer.gain); // repeater fires manual one-shots (raw gain)
+    const volume = this.#gainFor(padId, layerId, layer.gain); // repeater fires manual one-shots (raw gain)
     const preferLocal = TAS.preferLocal();
 
     if (interval > 0) this.#repeats.set(layerId, interval);
     else this.#repeats.delete(layerId);
 
-    TAS.engine.setRepeat(this.padId, layer, interval, { volume, preferLocal });
+    TAS.engine.setRepeat(padId, layer, interval, { volume, preferLocal });
     if (TAS.canBroadcast()) {
-      if (interval > 0) emit({ action: "repeat", padId: this.padId, layerId, layer, interval, volume });
-      else emit({ action: "clearRepeat", padId: this.padId, layerId });
+      if (interval > 0) emit({ action: "repeat", padId, layerId, layer, interval, volume });
+      else emit({ action: "clearRepeat", padId, layerId });
     }
     // Reflect the on/off state visually.
     sel.closest(".tas-tile")?.classList.toggle("repeating", interval > 0);

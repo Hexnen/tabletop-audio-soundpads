@@ -150,6 +150,40 @@
   font-size: 13px;
 }
 
+.tas-app input.tas-search:focus {
+  border-color: #c8a24a;
+  outline: none;
+  box-shadow: 0 0 0 1px #c8a24a;
+}
+.tas-app input.tas-search::placeholder { color: #9d988e; }
+.tas-app input.tas-search::-webkit-search-cancel-button { cursor: pointer; filter: invert(0.8); }
+
+/* SoundPads sound search — results reuse the board tiles, one row taller for the set name. */
+.tas-app .tas-grid.tas-search-grid { grid-auto-rows: 134px; }
+/* Tiles scrolled out of view skip style + layout (a full result list otherwise costs ~25 ms per keystroke). */
+.tas-app .tas-search-grid .tas-tile {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px auto 134px;
+}
+.tas-app .tas-tile .tas-src {
+  flex: 0 0 auto;
+  max-width: 100%;
+  margin-top: -3px;
+  font-size: 10px;
+  line-height: 1.2;
+  color: #a9a397;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tas-app .tas-search-more {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: 11px;
+  text-align: center;
+  color: #a9a397;
+}
+
 /* Soundscape genre filters — scrollable chip row */
 .tas-app .tas-ss-filters {
   display: flex;

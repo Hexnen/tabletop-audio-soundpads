@@ -1,3 +1,32 @@
+{{#*inline "tasTile"}}
+  <div class="tas-tile cat-{{this.category}} type-{{this.type}} {{#if this.active}}active{{/if}} {{#if this.looped}}looped{{else}}{{#if this.repeatSec}}repeating{{/if}}{{/if}}"
+       data-layer-id="{{this.id}}" {{#if this.padId}}data-pad-id="{{this.padId}}"{{/if}} {{#unless this.shown}}style="display:none"{{/unless}}>
+    <div class="tas-progress-top"></div>
+    <div class="tas-tile-top">
+      <button type="button" class="tas-loop {{#if this.looped}}on{{/if}}" data-action="loopToggle"
+              data-layer-id="{{this.id}}" data-tooltip="{{localize 'TAS.LoopTip'}}">
+        <i class="fa-solid fa-repeat"></i>
+      </button>
+      <select class="tas-repeat" data-layer-id="{{this.id}}" data-current="{{this.repeatSec}}"
+              data-tooltip="{{localize 'TAS.RepeatTip'}}" {{#if this.looped}}disabled{{/if}}>
+        {{#each @root.repeatOptions}}<option value="{{this.sec}}">{{this.label}}</option>{{/each}}
+      </select>
+      <i class="tas-state fa-solid {{this.stateIcon}}"></i>
+    </div>
+    <button type="button" class="tas-tile-btn" data-action="tile" data-layer-id="{{this.id}}">
+      <span class="tas-icon-wrap">
+        {{#if this.icon}}<img class="tas-icon" src="{{this.icon}}" alt="">{{/if}}
+      </span>
+      <span class="tas-label">{{this.label}}</span>
+      {{#if this.padName}}<span class="tas-src">{{this.padName}}</span>{{/if}}
+    </button>
+    <div class="tas-tile-foot">
+      <input class="tas-vol" type="range" name="vol-{{this.id}}" min="0" max="100" value="{{this.pct}}" data-layer-id="{{this.id}}">
+      <span class="tas-pct">{{this.pct}}%</span>
+    </div>
+    <div class="tas-progress"></div>
+  </div>
+{{/inline}}
 <div class="tas-root">
 <div class="tas-main">
 {{#if browse}}
@@ -29,6 +58,10 @@
               data-tooltip="{{localize 'TAS.NowPlayingTip'}}">
         <i class="fa-solid fa-headphones"></i>{{#if npCount}} {{npCount}}{{/if}}
       </button>
+      {{#if tabPads}}
+        <input type="search" class="tas-search" name="padSearch" placeholder="{{localize 'TAS.Search.Placeholder'}}"
+               value="{{padSearch}}" autocomplete="off" spellcheck="false">
+      {{/if}}
       {{#if tabSS}}
         <input type="text" class="tas-search" name="ssSearch" placeholder="{{localize 'TAS.SearchPlaceholder'}}" value="{{ssSearch}}">
       {{/if}}
@@ -36,7 +69,16 @@
   </div>
 
   {{#if tabPads}}
-    {{#if pads.length}}
+    {{#if searching}}
+    {{#if tiles.length}}
+    <div class="tas-grid tas-search-grid">
+      {{#each tiles}}{{> tasTile}}{{/each}}
+    </div>
+    {{#if searchMore}}<p class="tas-search-more">{{searchMore}}</p>{{/if}}
+    {{else}}
+    <p class="tas-empty">{{localize "TAS.Search.None"}}</p>
+    {{/if}}
+    {{else if pads.length}}
     <div class="tas-pad-grid">
       {{#each pads}}
         <button type="button"
@@ -139,34 +181,7 @@
   </nav>
 
   <div class="tas-grid">
-    {{#each tiles}}
-      <div class="tas-tile cat-{{this.category}} type-{{this.type}} {{#if this.active}}active{{/if}} {{#if this.looped}}looped{{else}}{{#if this.repeatSec}}repeating{{/if}}{{/if}}"
-           data-layer-id="{{this.id}}" {{#unless this.shown}}style="display:none"{{/unless}}>
-        <div class="tas-progress-top"></div>
-        <div class="tas-tile-top">
-          <button type="button" class="tas-loop {{#if this.looped}}on{{/if}}" data-action="loopToggle"
-                  data-layer-id="{{this.id}}" data-tooltip="{{localize 'TAS.LoopTip'}}">
-            <i class="fa-solid fa-repeat"></i>
-          </button>
-          <select class="tas-repeat" data-layer-id="{{this.id}}" data-current="{{this.repeatSec}}"
-                  data-tooltip="{{localize 'TAS.RepeatTip'}}" {{#if this.looped}}disabled{{/if}}>
-            {{#each ../repeatOptions}}<option value="{{this.sec}}">{{this.label}}</option>{{/each}}
-          </select>
-          <i class="tas-state fa-solid {{this.stateIcon}}"></i>
-        </div>
-        <button type="button" class="tas-tile-btn" data-action="tile" data-layer-id="{{this.id}}">
-          <span class="tas-icon-wrap">
-            {{#if this.icon}}<img class="tas-icon" src="{{this.icon}}" alt="">{{/if}}
-          </span>
-          <span class="tas-label">{{this.label}}</span>
-        </button>
-        <div class="tas-tile-foot">
-          <input class="tas-vol" type="range" name="vol-{{this.id}}" min="0" max="100" value="{{this.pct}}" data-layer-id="{{this.id}}">
-          <span class="tas-pct">{{this.pct}}%</span>
-        </div>
-        <div class="tas-progress"></div>
-      </div>
-    {{/each}}
+    {{#each tiles}}{{> tasTile}}{{/each}}
   </div>
 
 {{/if}}
