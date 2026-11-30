@@ -12,6 +12,29 @@ export const SOUNDSCAPE_PAD = "_soundscapes";
 const TAB_ID = foundry.utils.randomID(16);
 const TAB_STORE = `${MODULE_ID}.tab`;
 
+// --- single sync points (cleanup C6) ------------------------------------------
+// Settings read (S9) and hook bag (S10) of dev-shared/sync-primitives.md live only
+// here, so the later moinen-sync migration swaps these instead of every call site.
+// Semantics unchanged. Function declarations: soundpad-app.mjs imports this module
+// in a cycle, and hoisted functions are usable before module.mjs finishes evaluating.
+
+/** Every read of this module's settings (throws before registration, like game.settings.get). */
+export function getSetting(key) {
+  return game.settings.get(MODULE_ID, key);
+}
+
+/** Hook bag: on/once like Hooks.on/Hooks.once (return the id), dispose() unhooks all. */
+function scope() {
+  const hooks = [];
+  return {
+    on(name, fn) { const id = Hooks.on(name, fn); hooks.push([name, id]); return id; },
+    once(name, fn) { const id = Hooks.once(name, fn); hooks.push([name, id]); return id; },
+    dispose() { for (const [name, id] of hooks.splice(0)) Hooks.off(name, id); }
+  };
+}
+/** Hooks for the life of the page (never unhooked, as before). */
+const life = scope();
+
 /** Module-wide singletons, reachable via game.modules.get(MODULE_ID).api */
 export const TAS = {
   engine: null,
@@ -40,10 +63,10 @@ export const TAS = {
     };
   },
   preferLocal() {
-    return game.settings.get(MODULE_ID, "audioSource") === "local";
+    return getSetting("audioSource") === "local";
   },
   canBroadcast() {
-    return game.user.isGM && game.settings.get(MODULE_ID, "broadcast");
+    return game.user.isGM && getSetting("broadcast");
   }
 };
 
@@ -204,7 +227,7 @@ function cleanupStopped(doc) {
 
 // --- scene controls (the toolbar button) ------------------------------------
 
-Hooks.on("getSceneControlButtons", (controls) => {
+life.on("getSceneControlButtons", (controls) => {
   if (!game.user.isGM) return;
   // v13+ controls is a record keyed by control name.
   const sounds = controls.sounds ?? controls.find?.((c) => c.name === "sounds");
@@ -242,7 +265,7 @@ function installGmOnlyGate() {
   const sync = proto.sync;
   proto.sync = function (...args) {
     if (game.user && !game.user.isGM && this.parent?.getFlag?.(MODULE_ID, "managed")
-      && !game.settings.get(MODULE_ID, "broadcast")) {
+      && !getSetting("broadcast")) {
       if (this.sound?.playing) this.sound.stop({ fade: this.fadeDuration, volume: 0 });
       return;
     }
@@ -250,13 +273,13 @@ function installGmOnlyGate() {
   };
 }
 
-Hooks.once("init", () => {
+life.once("init", () => {
   registerSettings();
   installGmOnlyGate();
   TAS.engine = new SoundPadEngine();
 });
 
-Hooks.once("ready", async () => {
+life.once("ready", async () => {
   wireSocket();
   announceTab();
   // Ask the GM(s) for the repeaters already running (joined late or reloaded).
@@ -310,8 +333,8 @@ Hooks.once("ready", async () => {
     rerenderApps();
   };
   // create/delete hooks receive (doc, options, userId) — no change diff.
-  Hooks.on("createPlaylistSound", (doc) => rerender(doc));
-  Hooks.on("deletePlaylistSound", (doc) => rerender(doc));
+  life.on("createPlaylistSound", (doc) => rerender(doc));
+  life.on("deletePlaylistSound", (doc) => rerender(doc));
   // The 10s position-saver only touches pausedTime — don't re-render for that.
   const onlyPosition = (changes) =>
     !!changes && Object.keys(changes).every((k) => k === "pausedTime" || k === "_id");
@@ -321,7 +344,7 @@ Hooks.once("ready", async () => {
   // (see below); a direct PlaylistSound update to playing:false is handled here.
   // A pause (Playlists sidebar: playing:false + pausedTime) is not a stop: keep
   // the layer so it can be resumed.
-  Hooks.on("updatePlaylistSound", (doc, changes) => {
+  life.on("updatePlaylistSound", (doc, changes) => {
     if (!onlyPosition(changes)) rerender(doc);
     if (changes?.playing === false && !changes.pausedTime) cleanupStopped(doc);
   });
@@ -332,13 +355,13 @@ Hooks.once("ready", async () => {
   // pausedTime; the position saver keeps a pausedTime on every playing loop, and
   // PlaylistSound#sync stops with no fade when pausedTime is set (a hard cut). Mark
   // such a stop as a stop (pausedTime:null), as Playlist#stopSound does, so it fades.
-  Hooks.on("preUpdatePlaylist", (playlist, changes) => {
+  life.on("preUpdatePlaylist", (playlist, changes) => {
     if (!playlist?.getFlag?.(MODULE_ID, "managed") || !Array.isArray(changes?.sounds)) return;
     for (const c of changes.sounds) {
       if (c?.playing === false && !("pausedTime" in c)) c.pausedTime = null;
     }
   });
-  Hooks.on("updatePlaylist", (playlist, changes) => {
+  life.on("updatePlaylist", (playlist, changes) => {
     if (!playlist?.getFlag?.(MODULE_ID, "managed") || !Array.isArray(changes?.sounds)) return;
     for (const c of changes.sounds) {
       if (c?.playing === false) cleanupStopped(playlist.sounds.get(c._id));
@@ -352,7 +375,7 @@ Hooks.once("ready", async () => {
   // clearRepeat, so players stop their mirrored transient sounds too.
   // Only the sounds that GM started: another GM's mix keeps playing. A co-GM
   // mirrors that GM's sounds too, so it drops them the same way.
-  Hooks.on("userConnected", (user, connected) => {
+  life.on("userConnected", (user, connected) => {
     if (connected || !user?.isGM || user.isSelf) return;
     TAS.engine?.stopManual(user.id);
   });

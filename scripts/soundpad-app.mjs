@@ -1,4 +1,4 @@
-import { MODULE_ID, TAS, emit, SOUNDSCAPE_PAD } from "./module.mjs";
+import { MODULE_ID, TAS, emit, getSetting, SOUNDSCAPE_PAD } from "./module.mjs";
 import { buildEntries, searchSounds } from "./sound-search.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -134,7 +134,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   get padId() {
     if (this.#padId) return this.#padId;
-    const last = game.settings.get(MODULE_ID, "lastPad");
+    const last = getSetting("lastPad");
     if (last && TAS.index.some((p) => p.id === last)) return last;
     return TAS.index[0]?.id ?? null;
   }
@@ -690,7 +690,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #onToggleBroadcast() {
-    await game.settings.set(MODULE_ID, "broadcast", !game.settings.get(MODULE_ID, "broadcast"));
+    await game.settings.set(MODULE_ID, "broadcast", !getSetting("broadcast"));
     this.render();
   }
 
