@@ -22,8 +22,6 @@
   "TAS.Repeat.None": "Once",
   "TAS.Repeat.Sec": "every {n}s",
   "TAS.Repeat.Min": "every {n} min",
-  "TAS.Broadcast.On": "Broadcasting",
-  "TAS.Broadcast.Off": "GM only",
   "TAS.Cat.all": "All",
   "TAS.Cat.backgrounds": "Backgrounds",
   "TAS.Cat.tones": "Tones",

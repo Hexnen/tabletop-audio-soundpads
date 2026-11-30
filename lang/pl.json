@@ -22,8 +22,6 @@
   "TAS.Repeat.None": "Raz",
   "TAS.Repeat.Sec": "co {n}s",
   "TAS.Repeat.Min": "co {n} min",
-  "TAS.Broadcast.On": "Nadaję graczom",
-  "TAS.Broadcast.Off": "Tylko MG",
   "TAS.Cat.all": "Wszystko",
   "TAS.Cat.backgrounds": "Tła",
   "TAS.Cat.tones": "Tony",

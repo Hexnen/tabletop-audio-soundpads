@@ -226,6 +226,13 @@ Hooks.on("getSceneControlButtons", (controls) => {
 
 // --- lifecycle --------------------------------------------------------------
 
+/** Re-render every SoundPad window (or only those already on screen). */
+function rerenderApps({ renderedOnly = false } = {}) {
+  for (const app of foundry.applications.instances.values()) {
+    if (app instanceof SoundPadApp && (!renderedOnly || app.rendered)) app.render();
+  }
+}
+
 // "GM only" (Broadcast off): loops, music and soundscapes are PlaylistSounds in the
 // shared live-mix playlist, which Foundry plays on every client. A player client
 // keeps that playlist silent while Broadcast is off (the GM still hears it).
@@ -275,9 +282,7 @@ Hooks.once("ready", async () => {
   // The scene-control button exists before "ready" (initializeUI runs while the
   // canvas is still loading), so a window opened that early rendered with no
   // pads/soundscapes — refresh it now that the data is in.
-  for (const app of foundry.applications.instances.values()) {
-    if (app instanceof SoundPadApp && app.rendered) app.render();
-  }
+  rerenderApps({ renderedOnly: true });
 
   // Ensure the managed playlist exists (GM). Foundry then plays/syncs/resumes
   // every looping layer from its documents — including across reloads and for
@@ -302,9 +307,7 @@ Hooks.once("ready", async () => {
   // Keep the open window in step with native playlist sync on every client.
   const rerender = (doc) => {
     if (!doc?.parent?.getFlag?.(MODULE_ID, "managed")) return;
-    for (const app of foundry.applications.instances.values()) {
-      if (app instanceof SoundPadApp) app.render();
-    }
+    rerenderApps();
   };
   // create/delete hooks receive (doc, options, userId) — no change diff.
   Hooks.on("createPlaylistSound", (doc) => rerender(doc));
@@ -312,9 +315,15 @@ Hooks.once("ready", async () => {
   // The 10s position-saver only touches pausedTime — don't re-render for that.
   const onlyPosition = (changes) =>
     !!changes && Object.keys(changes).every((k) => k === "pausedTime" || k === "_id");
+  // One handler: re-render (above), then tidy up managed sounds once they stop
+  // (manual stop or a one-shot that reached its end) — delete after the fade so
+  // it doesn't cut off. Stops normally arrive as an updatePlaylist sounds diff
+  // (see below); a direct PlaylistSound update to playing:false is handled here.
+  // A pause (Playlists sidebar: playing:false + pausedTime) is not a stop: keep
+  // the layer so it can be resumed.
   Hooks.on("updatePlaylistSound", (doc, changes) => {
-    if (onlyPosition(changes)) return;
-    rerender(doc);
+    if (!onlyPosition(changes)) rerender(doc);
+    if (changes?.playing === false && !changes.pausedTime) cleanupStopped(doc);
   });
   // Playlist#playSound / #stopSound / #stopAll and a sound ending on its own
   // (Playlist#_onSoundEnd) all update the PARENT playlist with a `sounds` diff,
@@ -335,9 +344,7 @@ Hooks.once("ready", async () => {
       if (c?.playing === false) cleanupStopped(playlist.sounds.get(c._id));
     }
     if (changes.sounds.every(onlyPosition) && Object.keys(changes).every((k) => k === "sounds" || k === "_id")) return;
-    for (const app of foundry.applications.instances.values()) {
-      if (app instanceof SoundPadApp) app.render();
-    }
+    rerenderApps();
   });
 
   // Mirrored repeaters live only in memory on each player; when a GM leaves
@@ -348,16 +355,6 @@ Hooks.once("ready", async () => {
   Hooks.on("userConnected", (user, connected) => {
     if (connected || !user?.isGM || user.isSelf) return;
     TAS.engine?.stopManual(user.id);
-  });
-
-  // GM: tidy up managed sounds once they stop (manual stop or a one-shot that
-  // reached its end) — delete after the fade so it doesn't cut off.
-  // (Stops normally arrive as an updatePlaylist sounds diff — see above; a
-  // direct PlaylistSound update to playing:false is handled here too.)
-  // A pause (Playlists sidebar: playing:false + pausedTime) is not a stop:
-  // keep the layer so it can be resumed.
-  Hooks.on("updatePlaylistSound", (doc, changes) => {
-    if (changes?.playing === false && !changes.pausedTime) cleanupStopped(doc);
   });
 
   console.log(`${MODULE_ID} | ready — ${TAS.index.length} pads`);
