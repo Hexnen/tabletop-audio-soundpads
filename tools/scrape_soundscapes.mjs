@@ -56,14 +56,38 @@ async function get(url, dest = "document") {
   return res.text();
 }
 
+// B11 (downloads audit 2026-12-01): every file is written to "<dest>.part" and renamed only when the body is complete
+// (byte count = Content-Length when the server sends one), so a killed run never leaves a cut file that the next run
+// skips as "already cached". A failed fetch is retried 3x with a growing pause. A leftover empty file is fetched again.
+const RETRY_MS = [1000, 3000, 9000];
+async function fetchToFile(url, dest, headers) {
+  for (let attempt = 0; ; attempt++) {
+    const part = `${dest}.part`;
+    try {
+      const res = await fetch(url, { headers });
+      if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { final: res.status >= 400 && res.status < 500 && res.status !== 429 });
+      const buf = Buffer.from(await res.arrayBuffer());
+      const want = res.headers.get("content-encoding") ? 0 : Number(res.headers.get("content-length")) || 0;
+      if (!buf.length || (want && buf.length !== want)) throw new Error(`incomplete body (${buf.length} of ${want || "?"} bytes)`);
+      await fs.writeFile(part, buf);
+      await fs.rename(part, dest);
+      return;
+    } catch (e) {
+      await fs.rm(part, { force: true }).catch(() => {});
+      if (e.final || attempt >= RETRY_MS.length) throw e;
+      await new Promise((r) => setTimeout(r, RETRY_MS[attempt]));
+    }
+  }
+}
+/** Already cached? (a file with bytes in it; an empty leftover counts as missing) */
+async function cached(dest) {
+  try { return (await fs.stat(dest)).size > 0; } catch { return false; }
+}
+
 async function download(url, dest) {
-  if (existsSync(dest)) return "skip";
+  if (await cached(dest)) return "skip";
   try {
-    const res = await fetch(url, {
-      headers: { "User-Agent": UA, "Referer": BASE + "/", "Origin": BASE }
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    await fs.writeFile(dest, Buffer.from(await res.arrayBuffer()));
+    await fetchToFile(url, dest, { "User-Agent": UA, "Referer": BASE + "/", "Origin": BASE });
     return "ok";
   } catch {
     return "fail";
