@@ -1,5 +1,6 @@
 import { SoundPadEngine } from "./engine.mjs";
 import { SoundPadApp } from "./soundpad-app.mjs";
+import { installAudioResolver, installPathGuards, runPathMigration } from "./paths.mjs";
 
 export const MODULE_ID = "tabletop-audio-soundpads";
 export const SOCKET = `module.${MODULE_ID}`;
@@ -111,6 +112,13 @@ function registerSettings() {
         }
       }
     }
+  });
+
+  // Version of the one-time path migration (audio-cache -> Data/tabletop-audio, see paths.mjs).
+  game.settings.register(MODULE_ID, "pathsVersion", {
+    scope: "world",
+    config: false,
+    type: new foundry.data.fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 })
   });
 
   // Remembers the last-opened pad so the window reopens where you left it.
@@ -273,9 +281,32 @@ function installGmOnlyGate() {
   };
 }
 
+// Foundry v14 PlaylistSound#_onUpdate (path/channel change) and #sync (a playing
+// sound without a Sound yet) call _createSound, which THROWS while this client's
+// audio is still locked (no click yet). The document data is already updated, but
+// the throw aborts the remaining update callbacks of that batch on that client.
+// The path migration rewrites playing sounds' paths, and the position saver
+// updates playing loops every 10 s, so locked clients would hit it. While locked,
+// give no Sound instead: sync() then does nothing, and Foundry's playlist
+// collection syncs every playing sound itself once audio unlocks.
+function installLockedCreateGuard() {
+  const proto = CONFIG.PlaylistSound?.documentClass?.prototype;
+  if (!proto?._createSound || proto._createSound.tasLocked) return;
+  const create = proto._createSound;
+  const guarded = function (...args) {
+    if (game.audio?.locked) return null;
+    return create.apply(this, args);
+  };
+  guarded.tasLocked = true;
+  proto._createSound = guarded;
+}
+
 life.once("init", () => {
   registerSettings();
   installGmOnlyGate();
+  installLockedCreateGuard();
+  installPathGuards();
+  installAudioResolver();
   TAS.engine = new SoundPadEngine();
 });
 
@@ -306,6 +337,13 @@ life.once("ready", async () => {
   // canvas is still loading), so a window opened that early rendered with no
   // pads/soundscapes — refresh it now that the data is in.
   rerenderApps({ renderedOnly: true });
+
+  // GM, once per world: rewrite stored old audio paths (audio-cache moved out of the module).
+  try {
+    await runPathMigration(MODULE_ID);
+  } catch (err) {
+    console.error(`${MODULE_ID} | path migration failed`, err);
+  }
 
   // Ensure the managed playlist exists (GM). Foundry then plays/syncs/resumes
   // every looping layer from its documents — including across reloads and for

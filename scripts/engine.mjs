@@ -12,6 +12,8 @@
  * mirrored to players over the module socket.
  */
 
+import { migratePath } from "./paths.mjs";
+
 const MODULE_ID = "tabletop-audio-soundpads";
 const FADE_MS = 600;
 /** Longest a loop toggle may hold the toggle queue (create + playSound round-trips). */
@@ -115,7 +117,7 @@ export class SoundPadEngine {
   }
 
   resolveSrc(layer, { preferLocal } = {}) {
-    if (preferLocal && layer.local) return layer.local;
+    if (preferLocal && layer.local) return migratePath(layer.local);
     return CAN_OGG ? (layer.ogg ?? layer.url) : (layer.mp3 ?? layer.url);
   }
 

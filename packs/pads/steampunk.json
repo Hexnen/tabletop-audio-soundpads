@@ -3,9 +3,9 @@
   "name": "Steampunk",
   "source": "https://tabletopaudio.com/steampunk_sp.html",
   "coverRemote": "https://images.tabletopaudio.com/sb/steampunk_sp2.jpg",
-  "cover": "modules/tabletop-audio-soundpads/audio-cache/steampunk/steampunk_sp2.jpg",
+  "cover": "tabletop-audio/steampunk/steampunk_sp2.jpg",
   "headerRemote": "https://images.tabletopaudio.com/sb/steampunk_header1a.png",
-  "header": "modules/tabletop-audio-soundpads/audio-cache/steampunk/steampunk_header1a.png",
+  "header": "tabletop-audio/steampunk/steampunk_header1a.png",
   "categories": [
     "backgrounds",
     "tones",
@@ -17,7 +17,7 @@
     {
       "id": "bg_8",
       "label": "Strong Wind",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/wind_icon2.png",
+      "icon": "tabletop-audio/steampunk/icons/wind_icon2.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/wind_icon2.png",
       "category": "backgrounds",
       "type": "loop",
@@ -27,12 +27,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/strong_wind2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/strong_wind2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/strong_wind2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/strong_wind2.ogg"
+      "local": "tabletop-audio/steampunk/strong_wind2.ogg"
     },
     {
       "id": "bg_35",
       "label": "Dark Hum",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/wind_icon2.png",
+      "icon": "tabletop-audio/steampunk/icons/wind_icon2.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/wind_icon2.png",
       "category": "backgrounds",
       "type": "loop",
@@ -42,12 +42,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/hollow_bg_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/hollow_bg_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/hollow_bg_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/hollow_bg_lp.ogg"
+      "local": "tabletop-audio/steampunk/hollow_bg_lp.ogg"
     },
     {
       "id": "bg_6",
       "label": "Machine Drone 1",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/machine_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/machine_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/machine_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -57,12 +57,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/machine_drone1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/machine_drone1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/machine_drone1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/machine_drone1.ogg"
+      "local": "tabletop-audio/steampunk/machine_drone1.ogg"
     },
     {
       "id": "bg_13",
       "label": "Machine Drone 2",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/machine_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/machine_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/machine_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -72,12 +72,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/machine_drone2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/machine_drone2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/machine_drone2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/machine_drone2.ogg"
+      "local": "tabletop-audio/steampunk/machine_drone2.ogg"
     },
     {
       "id": "bg_27",
       "label": "Furnace",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/furnace_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/furnace_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/furnace_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -87,12 +87,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/furnace.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/furnace.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/furnace.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/furnace.ogg"
+      "local": "tabletop-audio/steampunk/furnace.ogg"
     },
     {
       "id": "bg_36",
       "label": "Creaking Wood",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/rumble_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/rumble_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/rumble_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -102,12 +102,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/creaking_wood.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/creaking_wood.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/creaking_wood.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/creaking_wood.ogg"
+      "local": "tabletop-audio/steampunk/creaking_wood.ogg"
     },
     {
       "id": "bg_18",
       "label": "Propeller",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/propeller_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/propeller_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/propeller_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -117,12 +117,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/propeller.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/propeller.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/propeller.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/propeller.ogg"
+      "local": "tabletop-audio/steampunk/propeller.ogg"
     },
     {
       "id": "bg_1",
       "label": "Metal Noises",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/tools_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/tools_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/tools_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -132,12 +132,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/metal_machine_1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/metal_machine_1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/metal_machine_1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/metal_machine_1.ogg"
+      "local": "tabletop-audio/steampunk/metal_machine_1.ogg"
     },
     {
       "id": "bg_2",
       "label": "Pistons",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/piston_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/piston_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/piston_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -147,12 +147,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/steam_machinery1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/steam_machinery1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/steam_machinery1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/steam_machinery1.ogg"
+      "local": "tabletop-audio/steampunk/steam_machinery1.ogg"
     },
     {
       "id": "bg_3",
       "label": "Gears Med",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/gears_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/gears_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/gears_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -162,12 +162,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/gear_noise1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/gear_noise1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/gear_noise1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/gear_noise1.ogg"
+      "local": "tabletop-audio/steampunk/gear_noise1.ogg"
     },
     {
       "id": "bg_7",
       "label": "Gears Sm",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/gears_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/gears_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/gears_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -177,12 +177,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/gears_high_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/gears_high_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/gears_high_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/gears_high_lp.ogg"
+      "local": "tabletop-audio/steampunk/gears_high_lp.ogg"
     },
     {
       "id": "bg_26",
       "label": "Watch Sounds",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/watch_icon2.png",
+      "icon": "tabletop-audio/steampunk/icons/watch_icon2.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/watch_icon2.png",
       "category": "backgrounds",
       "type": "loop",
@@ -192,12 +192,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/watch_sounds.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/watch_sounds.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/watch_sounds.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/watch_sounds.ogg"
+      "local": "tabletop-audio/steampunk/watch_sounds.ogg"
     },
     {
       "id": "bg_37",
       "label": "Low Tone",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/bass_tone.png",
+      "icon": "tabletop-audio/steampunk/icons/bass_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/bass_tone.png",
       "category": "tones",
       "type": "loop",
@@ -207,12 +207,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/tone1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/tone1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/tone1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/tone1.ogg"
+      "local": "tabletop-audio/steampunk/tone1.ogg"
     },
     {
       "id": "bg_38",
       "label": "Mid Tone",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/bass_tone.png",
+      "icon": "tabletop-audio/steampunk/icons/bass_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/bass_tone.png",
       "category": "tones",
       "type": "loop",
@@ -222,12 +222,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/tone2a.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/tone2a.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/tone2a.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/tone2a.ogg"
+      "local": "tabletop-audio/steampunk/tone2a.ogg"
     },
     {
       "id": "bg_39",
       "label": "Hi Tone",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/treble_tone.png",
+      "icon": "tabletop-audio/steampunk/icons/treble_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/treble_tone.png",
       "category": "tones",
       "type": "loop",
@@ -237,12 +237,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/tone3.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/tone3.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/tone3.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/tone3.ogg"
+      "local": "tabletop-audio/steampunk/tone3.ogg"
     },
     {
       "id": "bg_40",
       "label": "Vox Tone",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/treble_tone.png",
+      "icon": "tabletop-audio/steampunk/icons/treble_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/treble_tone.png",
       "category": "tones",
       "type": "loop",
@@ -252,12 +252,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/tone4.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/tone4.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/tone4.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/tone4.ogg"
+      "local": "tabletop-audio/steampunk/tone4.ogg"
     },
     {
       "id": "bg_29",
       "label": "Radio Static",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/data_comms_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/data_comms_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/data_comms_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -267,12 +267,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/radio_static.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/radio_static.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/radio_static.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/radio_static.ogg"
+      "local": "tabletop-audio/steampunk/radio_static.ogg"
     },
     {
       "id": "bg_11",
       "label": "Electrical Noises",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/electrical_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/electrical_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/electrical_icon.png",
       "category": "events",
       "type": "loop",
@@ -282,12 +282,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/electrical_arcing2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/electrical_arcing2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/electrical_arcing2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/electrical_arcing2.ogg"
+      "local": "tabletop-audio/steampunk/electrical_arcing2.ogg"
     },
     {
       "id": "bg_20",
       "label": "Ratchet",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/ratchet_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/ratchet_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/ratchet_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -297,12 +297,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/ratchet.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/ratchet.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/ratchet.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/ratchet.ogg"
+      "local": "tabletop-audio/steampunk/ratchet.ogg"
     },
     {
       "id": "bg_9",
       "label": "Dial Turn x4",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/knob_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/knob_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/knob_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -312,7 +312,7 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/dialx4.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/dialx4.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/dialx4.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/dialx4.ogg",
+      "local": "tabletop-audio/steampunk/dialx4.ogg",
       "sprites": [
         {
           "offset": 0,
@@ -335,7 +335,7 @@
     {
       "id": "bg_22",
       "label": "Switch x2",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/switch_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/switch_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/switch_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -345,7 +345,7 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/switchx2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/switchx2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/switchx2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/switchx2.ogg",
+      "local": "tabletop-audio/steampunk/switchx2.ogg",
       "sprites": [
         {
           "offset": 0,
@@ -368,7 +368,7 @@
     {
       "id": "bg_23",
       "label": "Med. Servo x4",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/servo_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/servo_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/servo_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -378,7 +378,7 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/servox4.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/servox4.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/servox4.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/servox4.ogg",
+      "local": "tabletop-audio/steampunk/servox4.ogg",
       "sprites": [
         {
           "offset": 0,
@@ -401,7 +401,7 @@
     {
       "id": "bg_28",
       "label": "Sm. Servo x4",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/servo_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/servo_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/servo_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -411,7 +411,7 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/sm_servox4.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/sm_servox4.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/sm_servox4.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/sm_servox4.ogg",
+      "local": "tabletop-audio/steampunk/sm_servox4.ogg",
       "sprites": [
         {
           "offset": 0,
@@ -434,7 +434,7 @@
     {
       "id": "bg_33",
       "label": "lg. Hatch Open",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/hatch_open.png",
+      "icon": "tabletop-audio/steampunk/icons/hatch_open.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/hatch_open.png",
       "category": "events",
       "type": "oneshot",
@@ -444,12 +444,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/lg_hatch_open.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/lg_hatch_open.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/lg_hatch_open.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/lg_hatch_open.ogg"
+      "local": "tabletop-audio/steampunk/lg_hatch_open.ogg"
     },
     {
       "id": "bg_34",
       "label": "lg. Hatch Close",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/hatch_close.png",
+      "icon": "tabletop-audio/steampunk/icons/hatch_close.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/hatch_close.png",
       "category": "events",
       "type": "oneshot",
@@ -459,12 +459,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/lg_hatch_close.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/lg_hatch_close.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/lg_hatch_close.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/lg_hatch_close.ogg"
+      "local": "tabletop-audio/steampunk/lg_hatch_close.ogg"
     },
     {
       "id": "bg_25",
       "label": "Pneumatic Door x2",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/starship_door_close_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/starship_door_close_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/starship_door_close_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -474,7 +474,7 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/heavy_door2x.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/heavy_door2x.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/heavy_door2x.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/heavy_door2x.ogg",
+      "local": "tabletop-audio/steampunk/heavy_door2x.ogg",
       "sprites": [
         {
           "offset": 0,
@@ -497,7 +497,7 @@
     {
       "id": "bg_4",
       "label": "Gun:Cock",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/reload_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/reload_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/reload_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -507,12 +507,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/sp_pistol_cock.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/sp_pistol_cock.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/sp_pistol_cock.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/sp_pistol_cock.ogg"
+      "local": "tabletop-audio/steampunk/sp_pistol_cock.ogg"
     },
     {
       "id": "bg_5",
       "label": "Gun:Fire",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/blaster_multi_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/blaster_multi_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/blaster_multi_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -522,12 +522,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/sp_pistol_fire.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/sp_pistol_fire.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/sp_pistol_fire.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/sp_pistol_fire.ogg"
+      "local": "tabletop-audio/steampunk/sp_pistol_fire.ogg"
     },
     {
       "id": "bg_10",
       "label": "Horse Buggy",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/stagecoach_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/stagecoach_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/stagecoach_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -537,12 +537,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/horse_buggy.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/horse_buggy.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/horse_buggy.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/horse_buggy.ogg"
+      "local": "tabletop-audio/steampunk/horse_buggy.ogg"
     },
     {
       "id": "bg_14",
       "label": "Victorian Street",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/lamp_post_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/lamp_post_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/lamp_post_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -552,12 +552,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/victorian_street.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/victorian_street.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/victorian_street.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/victorian_street.ogg"
+      "local": "tabletop-audio/steampunk/victorian_street.ogg"
     },
     {
       "id": "bg_12",
       "label": "Rain: Street",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/rain_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/rain_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/rain_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -567,12 +567,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/rain_street.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/rain_street.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/rain_street.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/rain_street.ogg"
+      "local": "tabletop-audio/steampunk/rain_street.ogg"
     },
     {
       "id": "bg_19",
       "label": "Rain on Window",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/rain_roof_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/rain_roof_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/rain_roof_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -582,12 +582,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/rain_on_window_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/rain_on_window_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/rain_on_window_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/rain_on_window_lp.ogg"
+      "local": "tabletop-audio/steampunk/rain_on_window_lp.ogg"
     },
     {
       "id": "bg_16",
       "label": "Door: Open",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/door_open_icona.png",
+      "icon": "tabletop-audio/steampunk/icons/door_open_icona.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/door_open_icona.png",
       "category": "events",
       "type": "oneshot",
@@ -597,12 +597,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/door_open.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/door_open.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/door_open.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/door_open.ogg"
+      "local": "tabletop-audio/steampunk/door_open.ogg"
     },
     {
       "id": "bg_17",
       "label": "Door: Close",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/door_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/door_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/door_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -612,12 +612,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/door_close.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/door_close.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/door_close.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/door_close.ogg"
+      "local": "tabletop-audio/steampunk/door_close.ogg"
     },
     {
       "id": "bg_15",
       "label": "Bookshop",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/books_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/books_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/books_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -627,12 +627,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/bookshop.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/bookshop.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/bookshop.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/bookshop.ogg"
+      "local": "tabletop-audio/steampunk/bookshop.ogg"
     },
     {
       "id": "bg_24",
       "label": "Bubbling Flasks",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/flask_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/flask_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/flask_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -642,12 +642,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/bubbling_beakers.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/bubbling_beakers.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/bubbling_beakers.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/bubbling_beakers.ogg"
+      "local": "tabletop-audio/steampunk/bubbling_beakers.ogg"
     },
     {
       "id": "bg_21",
       "label": "Scanner",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/hand_scanner_icon.png",
+      "icon": "tabletop-audio/steampunk/icons/hand_scanner_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/hand_scanner_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -657,12 +657,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/scanner.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/scanner.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/scanner.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/scanner.ogg"
+      "local": "tabletop-audio/steampunk/scanner.ogg"
     },
     {
       "id": "bg_30",
       "label": "Bells Music",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/music.png",
+      "icon": "tabletop-audio/steampunk/icons/music.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/music.png",
       "category": "music",
       "type": "music",
@@ -672,12 +672,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/music_bells1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/music_bells1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/music_bells1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/music_bells1.ogg"
+      "local": "tabletop-audio/steampunk/music_bells1.ogg"
     },
     {
       "id": "bg_31",
       "label": "Organ Music",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/music.png",
+      "icon": "tabletop-audio/steampunk/icons/music.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/music.png",
       "category": "music",
       "type": "music",
@@ -687,12 +687,12 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/organ_music3.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/organ_music3.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/organ_music3.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/organ_music3.ogg"
+      "local": "tabletop-audio/steampunk/organ_music3.ogg"
     },
     {
       "id": "bg_32",
       "label": "Accordion Music",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/steampunk/icons/music.png",
+      "icon": "tabletop-audio/steampunk/icons/music.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/music.png",
       "category": "music",
       "type": "music",
@@ -702,7 +702,7 @@
       "url": "https://sounds.tabletopaudio.com/steampunk/accordion_music1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/steampunk/accordion_music1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/steampunk/accordion_music1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/steampunk/accordion_music1.ogg"
+      "local": "tabletop-audio/steampunk/accordion_music1.ogg"
     }
   ]
 }

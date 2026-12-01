@@ -3,9 +3,9 @@
   "name": "Darkforest",
   "source": "https://tabletopaudio.com/darkforest_sp.html",
   "coverRemote": "https://images.tabletopaudio.com/sb/dark_forest_sp2.jpg",
-  "cover": "modules/tabletop-audio-soundpads/audio-cache/darkforest/dark_forest_sp2.jpg",
+  "cover": "tabletop-audio/darkforest/dark_forest_sp2.jpg",
   "headerRemote": "https://images.tabletopaudio.com/sb/dark_forest_header1.png",
-  "header": "modules/tabletop-audio-soundpads/audio-cache/darkforest/dark_forest_header1.png",
+  "header": "tabletop-audio/darkforest/dark_forest_header1.png",
   "categories": [
     "backgrounds",
     "tones",
@@ -18,7 +18,7 @@
     {
       "id": "bg_1",
       "label": "Light Wind",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/wind_icon2.png",
+      "icon": "tabletop-audio/darkforest/icons/wind_icon2.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/wind_icon2.png",
       "category": "backgrounds",
       "type": "loop",
@@ -28,12 +28,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/wind1_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/wind1_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/wind1_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/wind1_lp.ogg"
+      "local": "tabletop-audio/darkforest/wind1_lp.ogg"
     },
     {
       "id": "bg_2",
       "label": "Strong Wind",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/wind_icon2.png",
+      "icon": "tabletop-audio/darkforest/icons/wind_icon2.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/wind_icon2.png",
       "category": "backgrounds",
       "type": "loop",
@@ -43,12 +43,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/wind2_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/wind2_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/wind2_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/wind2_lp.ogg"
+      "local": "tabletop-audio/darkforest/wind2_lp.ogg"
     },
     {
       "id": "bg_3",
       "label": "Light Rain",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/rain_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/rain_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/rain_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -58,12 +58,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/rain1_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/rain1_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/rain1_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/rain1_lp.ogg"
+      "local": "tabletop-audio/darkforest/rain1_lp.ogg"
     },
     {
       "id": "bg_4",
       "label": "Medium Rain",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/rain_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/rain_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/rain_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -73,12 +73,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/rain2_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/rain2_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/rain2_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/rain2_lp.ogg"
+      "local": "tabletop-audio/darkforest/rain2_lp.ogg"
     },
     {
       "id": "bg_5",
       "label": "Strong Rain",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/rain_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/rain_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/rain_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -88,12 +88,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/rain3_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/rain3_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/rain3_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/rain3_lp.ogg"
+      "local": "tabletop-audio/darkforest/rain3_lp.ogg"
     },
     {
       "id": "bg_6",
       "label": "Dist. Thunder",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/thunder_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/thunder_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/thunder_icon.png",
       "category": "backgrounds",
       "type": "oneshot",
@@ -103,12 +103,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/thunder1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/thunder1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/thunder1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/thunder1.ogg"
+      "local": "tabletop-audio/darkforest/thunder1.ogg"
     },
     {
       "id": "bg_7",
       "label": "Close Thunder",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/thunder_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/thunder_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/thunder_icon.png",
       "category": "backgrounds",
       "type": "oneshot",
@@ -118,12 +118,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/thunder2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/thunder2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/thunder2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/thunder2.ogg"
+      "local": "tabletop-audio/darkforest/thunder2.ogg"
     },
     {
       "id": "bg_8",
       "label": "Stream",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/water.png",
+      "icon": "tabletop-audio/darkforest/icons/water.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/water.png",
       "category": "backgrounds",
       "type": "loop",
@@ -133,12 +133,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/stream1_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/stream1_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/stream1_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/stream1_lp.ogg"
+      "local": "tabletop-audio/darkforest/stream1_lp.ogg"
     },
     {
       "id": "bg_9",
       "label": "Campfire",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/fire.png",
+      "icon": "tabletop-audio/darkforest/icons/fire.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/fire.png",
       "category": "backgrounds",
       "type": "loop",
@@ -148,12 +148,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/campfire1_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/campfire1_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/campfire1_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/campfire1_lp.ogg"
+      "local": "tabletop-audio/darkforest/campfire1_lp.ogg"
     },
     {
       "id": "bg_10",
       "label": "Horse Cart",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/horse_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/horse_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/horse_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -163,12 +163,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/horsecart1_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/horsecart1_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/horsecart1_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/horsecart1_lp.ogg"
+      "local": "tabletop-audio/darkforest/horsecart1_lp.ogg"
     },
     {
       "id": "bg_11",
       "label": "Horses Riding",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/horse_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/horse_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/horse_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -178,12 +178,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/horses1_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/horses1_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/horses1_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/horses1_lp.ogg"
+      "local": "tabletop-audio/darkforest/horses1_lp.ogg"
     },
     {
       "id": "bg_12",
       "label": "Footsteps",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/boots.png",
+      "icon": "tabletop-audio/darkforest/icons/boots.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/boots.png",
       "category": "backgrounds",
       "type": "loop",
@@ -193,12 +193,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/footsteps1_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/footsteps1_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/footsteps1_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/footsteps1_lp.ogg"
+      "local": "tabletop-audio/darkforest/footsteps1_lp.ogg"
     },
     {
       "id": "bg_13",
       "label": "Ethereal",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/treble_tone.png",
+      "icon": "tabletop-audio/darkforest/icons/treble_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/treble_tone.png",
       "category": "tones",
       "type": "loop",
@@ -208,12 +208,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/ethereal1_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/ethereal1_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/ethereal1_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/ethereal1_lp.ogg"
+      "local": "tabletop-audio/darkforest/ethereal1_lp.ogg"
     },
     {
       "id": "bg_14",
       "label": "Ethereal 2",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/treble_tone.png",
+      "icon": "tabletop-audio/darkforest/icons/treble_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/treble_tone.png",
       "category": "tones",
       "type": "loop",
@@ -223,12 +223,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/ethereal2_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/ethereal2_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/ethereal2_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/ethereal2_lp.ogg"
+      "local": "tabletop-audio/darkforest/ethereal2_lp.ogg"
     },
     {
       "id": "bg_31",
       "label": "Ethereal 3",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/treble_tone.png",
+      "icon": "tabletop-audio/darkforest/icons/treble_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/treble_tone.png",
       "category": "tones",
       "type": "loop",
@@ -238,12 +238,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/ethereal3_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/ethereal3_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/ethereal3_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/ethereal3_lp.ogg"
+      "local": "tabletop-audio/darkforest/ethereal3_lp.ogg"
     },
     {
       "id": "bg_15",
       "label": "Dark Pulse",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/bass_tone.png",
+      "icon": "tabletop-audio/darkforest/icons/bass_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/bass_tone.png",
       "category": "tones",
       "type": "loop",
@@ -253,12 +253,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/ethereal_dark1_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/ethereal_dark1_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/ethereal_dark1_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/ethereal_dark1_lp.ogg"
+      "local": "tabletop-audio/darkforest/ethereal_dark1_lp.ogg"
     },
     {
       "id": "bg_16",
       "label": "Wolf Howl",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/wolf_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/wolf_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/wolf_icon.png",
       "category": "creatures",
       "type": "oneshot",
@@ -268,12 +268,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/wolf_howl1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/wolf_howl1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/wolf_howl1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/wolf_howl1.ogg"
+      "local": "tabletop-audio/darkforest/wolf_howl1.ogg"
     },
     {
       "id": "bg_17",
       "label": "Owl",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/owl_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/owl_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/owl_icon.png",
       "category": "creatures",
       "type": "oneshot",
@@ -283,12 +283,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/owl2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/owl2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/owl2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/owl2.ogg"
+      "local": "tabletop-audio/darkforest/owl2.ogg"
     },
     {
       "id": "bg_18",
       "label": "Cicadas",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/cicada_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/cicada_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/cicada_icon.png",
       "category": "creatures",
       "type": "loop",
@@ -298,12 +298,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/cicada1_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/cicada1_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/cicada1_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/cicada1_lp.ogg"
+      "local": "tabletop-audio/darkforest/cicada1_lp.ogg"
     },
     {
       "id": "bg_19",
       "label": "Bear Growl",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/teeth.png",
+      "icon": "tabletop-audio/darkforest/icons/teeth.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/teeth.png",
       "category": "creatures",
       "type": "oneshot",
@@ -313,12 +313,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/bear1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/bear1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/bear1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/bear1.ogg"
+      "local": "tabletop-audio/darkforest/bear1.ogg"
     },
     {
       "id": "bg_20",
       "label": "Snarl",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/teeth.png",
+      "icon": "tabletop-audio/darkforest/icons/teeth.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/teeth.png",
       "category": "creatures",
       "type": "oneshot",
@@ -328,12 +328,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/snarl1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/snarl1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/snarl1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/snarl1.ogg"
+      "local": "tabletop-audio/darkforest/snarl1.ogg"
     },
     {
       "id": "bg_21",
       "label": "Hawk Cry",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/hawk_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/hawk_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/hawk_icon.png",
       "category": "creatures",
       "type": "oneshot",
@@ -343,12 +343,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/hawk1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/hawk1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/hawk1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/hawk1.ogg"
+      "local": "tabletop-audio/darkforest/hawk1.ogg"
     },
     {
       "id": "bg_22",
       "label": "Snake Hiss",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/snake_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/snake_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/snake_icon.png",
       "category": "creatures",
       "type": "oneshot",
@@ -358,12 +358,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/snake1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/snake1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/snake1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/snake1.ogg"
+      "local": "tabletop-audio/darkforest/snake1.ogg"
     },
     {
       "id": "bg_32",
       "label": "Dog Pack",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/dog_bark_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/dog_bark_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/dog_bark_icon.png",
       "category": "creatures",
       "type": "oneshot",
@@ -373,12 +373,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/dogs_barking.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/dogs_barking.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/dogs_barking.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/dogs_barking.ogg"
+      "local": "tabletop-audio/darkforest/dogs_barking.ogg"
     },
     {
       "id": "bg_23",
       "label": "Distant Drums",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/drum_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/drum_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/drum_icon.png",
       "category": "events",
       "type": "loop",
@@ -388,12 +388,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/distant_drums1_lp.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/distant_drums1_lp.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/distant_drums1_lp.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/distant_drums1_lp.ogg"
+      "local": "tabletop-audio/darkforest/distant_drums1_lp.ogg"
     },
     {
       "id": "bg_24",
       "label": "Spirit Breath",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/spirit_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/spirit_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/spirit_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -403,12 +403,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/spirit_breath1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/spirit_breath1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/spirit_breath1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/spirit_breath1.ogg"
+      "local": "tabletop-audio/darkforest/spirit_breath1.ogg"
     },
     {
       "id": "bg_25",
       "label": "Tree Fall",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/tree_fall_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/tree_fall_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/tree_fall_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -418,12 +418,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/trees_fall1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/trees_fall1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/trees_fall1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/trees_fall1.ogg"
+      "local": "tabletop-audio/darkforest/trees_fall1.ogg"
     },
     {
       "id": "bg_26",
       "label": "Whispers",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/noise.png",
+      "icon": "tabletop-audio/darkforest/icons/noise.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/noise.png",
       "category": "events",
       "type": "oneshot",
@@ -433,12 +433,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/whispers1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/whispers1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/whispers1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/whispers1.ogg"
+      "local": "tabletop-audio/darkforest/whispers1.ogg"
     },
     {
       "id": "bg_27",
       "label": "Scared Horses",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/scared_horse_icon.png",
+      "icon": "tabletop-audio/darkforest/icons/scared_horse_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/scared_horse_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -448,12 +448,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/scared_horses2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/scared_horses2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/scared_horses2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/scared_horses2.ogg"
+      "local": "tabletop-audio/darkforest/scared_horses2.ogg"
     },
     {
       "id": "bg_28",
       "label": "Elven Flute",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/music.png",
+      "icon": "tabletop-audio/darkforest/icons/music.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/music.png",
       "category": "music",
       "type": "music",
@@ -463,12 +463,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/music_eerie_flute1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/music_eerie_flute1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/music_eerie_flute1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/music_eerie_flute1.ogg"
+      "local": "tabletop-audio/darkforest/music_eerie_flute1.ogg"
     },
     {
       "id": "bg_29",
       "label": "Forest Action",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/music.png",
+      "icon": "tabletop-audio/darkforest/icons/music.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/music.png",
       "category": "music",
       "type": "music",
@@ -478,12 +478,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/music_forest_action1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/music_forest_action1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/music_forest_action1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/music_forest_action1.ogg"
+      "local": "tabletop-audio/darkforest/music_forest_action1.ogg"
     },
     {
       "id": "bg_30",
       "label": "Forest Combat",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/darkforest/icons/music.png",
+      "icon": "tabletop-audio/darkforest/icons/music.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/music.png",
       "category": "music",
       "type": "music",
@@ -493,7 +493,7 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/music_forest_combat1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/music_forest_combat1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/music_forest_combat1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/darkforest/music_forest_combat1.ogg"
+      "local": "tabletop-audio/darkforest/music_forest_combat1.ogg"
     }
   ]
 }

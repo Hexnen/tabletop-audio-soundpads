@@ -3,9 +3,9 @@
   "name": "House On The Hill",
   "source": "https://tabletopaudio.com/house_on_the_hill_sp.html",
   "coverRemote": "https://images.tabletopaudio.com/sb/house_on_the_hill_sp2.jpg",
-  "cover": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/house_on_the_hill_sp2.jpg",
+  "cover": "tabletop-audio/house_on_the_hill/house_on_the_hill_sp2.jpg",
   "headerRemote": "https://images.tabletopaudio.com/sb/house_on_the_hil_header1.png",
-  "header": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/house_on_the_hil_header1.png",
+  "header": "tabletop-audio/house_on_the_hill/house_on_the_hil_header1.png",
   "categories": [
     "backgrounds",
     "events",
@@ -17,7 +17,7 @@
     {
       "id": "bg_2",
       "label": "Wind Outside",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/wind_icon2.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/wind_icon2.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/wind_icon2.png",
       "category": "backgrounds",
       "type": "loop",
@@ -27,12 +27,12 @@
       "url": "https://sounds.tabletopaudio.com/tavern2/wind_outside.ogg",
       "ogg": "https://sounds.tabletopaudio.com/tavern2/wind_outside.ogg",
       "mp3": "https://sounds.tabletopaudio.com/tavern2/wind_outside.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/wind_outside.ogg"
+      "local": "tabletop-audio/house_on_the_hill/wind_outside.ogg"
     },
     {
       "id": "bg_28",
       "label": "Rain Outside",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/rain_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/rain_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/rain_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -42,12 +42,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/rain_outside.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/rain_outside.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/rain_outside.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/rain_outside.ogg"
+      "local": "tabletop-audio/house_on_the_hill/rain_outside.ogg"
     },
     {
       "id": "bg_5",
       "label": "Dist. Thunder",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/thunder_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/thunder_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/thunder_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -57,12 +57,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/thunder1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/thunder1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/thunder1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/thunder1.ogg"
+      "local": "tabletop-audio/house_on_the_hill/thunder1.ogg"
     },
     {
       "id": "bg_6",
       "label": "Close Thunder",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/thunder_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/thunder_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/thunder_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -72,12 +72,12 @@
       "url": "https://sounds.tabletopaudio.com/dark_forest2/thunder2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/dark_forest2/thunder2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/dark_forest2/thunder2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/thunder2.ogg"
+      "local": "tabletop-audio/house_on_the_hill/thunder2.ogg"
     },
     {
       "id": "bg_3",
       "label": "Fireplace",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/fireplace_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/fireplace_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/fireplace_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -87,12 +87,12 @@
       "url": "https://sounds.tabletopaudio.com/tavern2/fireplace_loop_c.ogg",
       "ogg": "https://sounds.tabletopaudio.com/tavern2/fireplace_loop_c.ogg",
       "mp3": "https://sounds.tabletopaudio.com/tavern2/fireplace_loop_c.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/fireplace_loop_c.ogg"
+      "local": "tabletop-audio/house_on_the_hill/fireplace_loop_c.ogg"
     },
     {
       "id": "bg_1",
       "label": "Clock",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/clock_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/clock_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/clock_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -102,12 +102,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/clock2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/clock2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/clock2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/clock2.ogg"
+      "local": "tabletop-audio/house_on_the_hill/clock2.ogg"
     },
     {
       "id": "bg_4",
       "label": "Clock Chime (12)",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/chime_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/chime_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/chime_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -117,12 +117,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/clockchime.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/clockchime.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/clockchime.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/clockchime.ogg"
+      "local": "tabletop-audio/house_on_the_hill/clockchime.ogg"
     },
     {
       "id": "bg_7",
       "label": "Phone ring",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/phone_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/phone_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/phone_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -132,12 +132,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/phone_ring2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/phone_ring2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/phone_ring2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/phone_ring2.ogg"
+      "local": "tabletop-audio/house_on_the_hill/phone_ring2.ogg"
     },
     {
       "id": "bg_23",
       "label": "Toy Trains",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/toy_train_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/toy_train_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/toy_train_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -147,12 +147,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/toy_trains.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/toy_trains.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/toy_trains.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/toy_trains.ogg"
+      "local": "tabletop-audio/house_on_the_hill/toy_trains.ogg"
     },
     {
       "id": "bg_31",
       "label": "Heartbeat",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/heartbeat_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/heartbeat_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/heartbeat_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -162,12 +162,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/heartbeat2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/heartbeat2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/heartbeat2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/heartbeat2.ogg"
+      "local": "tabletop-audio/house_on_the_hill/heartbeat2.ogg"
     },
     {
       "id": "bg_9",
       "label": "Children Laugh",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/children_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/children_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/children_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -177,12 +177,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/children_laugh.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/children_laugh.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/children_laugh.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/children_laugh.ogg"
+      "local": "tabletop-audio/house_on_the_hill/children_laugh.ogg"
     },
     {
       "id": "bg_10",
       "label": "Whispers x2",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/noise.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/noise.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/noise.png",
       "category": "events",
       "type": "oneshot",
@@ -192,7 +192,7 @@
       "url": "https://sounds.tabletopaudio.com/house2/whispers2x.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/whispers2x.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/whispers2x.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/whispers2x.ogg",
+      "local": "tabletop-audio/house_on_the_hill/whispers2x.ogg",
       "sprites": [
         {
           "offset": 0.01,
@@ -215,7 +215,7 @@
     {
       "id": "bg_32",
       "label": "Wail",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/wailing_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/wailing_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/wailing_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -225,12 +225,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/wail.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/wail.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/wail.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/wail.ogg"
+      "local": "tabletop-audio/house_on_the_hill/wail.ogg"
     },
     {
       "id": "bg_25",
       "label": "Party Laughter",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/champagne_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/champagne_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/champagne_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -240,12 +240,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/party_voices.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/party_voices.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/party_voices.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/party_voices.ogg"
+      "local": "tabletop-audio/house_on_the_hill/party_voices.ogg"
     },
     {
       "id": "bg_26",
       "label": "Little Girl x4",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/little_girl_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/little_girl_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/little_girl_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -255,7 +255,7 @@
       "url": "https://sounds.tabletopaudio.com/house2/creepy_kidx4.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/creepy_kidx4.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/creepy_kidx4.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/creepy_kidx4.ogg",
+      "local": "tabletop-audio/house_on_the_hill/creepy_kidx4.ogg",
       "sprites": [
         {
           "offset": 0,
@@ -278,7 +278,7 @@
     {
       "id": "bg_14",
       "label": "Iron Lung",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/iron_lung_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/iron_lung_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/iron_lung_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -288,12 +288,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/ventilator1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/ventilator1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/ventilator1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/ventilator1.ogg"
+      "local": "tabletop-audio/house_on_the_hill/ventilator1.ogg"
     },
     {
       "id": "bg_17",
       "label": "Door Knock",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/door_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/door_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/door_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -303,12 +303,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/door_knock.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/door_knock.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/door_knock.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/door_knock.ogg"
+      "local": "tabletop-audio/house_on_the_hill/door_knock.ogg"
     },
     {
       "id": "bg_15",
       "label": "Door Open",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/door_open_icona.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/door_open_icona.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/door_open_icona.png",
       "category": "events",
       "type": "oneshot",
@@ -318,12 +318,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/door1_open.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/door1_open.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/door1_open.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/door1_open.ogg"
+      "local": "tabletop-audio/house_on_the_hill/door1_open.ogg"
     },
     {
       "id": "bg_16",
       "label": "Door Close",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/door_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/door_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/door_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -333,12 +333,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/door1_close.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/door1_close.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/door1_close.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/door1_close.ogg"
+      "local": "tabletop-audio/house_on_the_hill/door1_close.ogg"
     },
     {
       "id": "bg_29",
       "label": "House Rattle",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/rumble_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/rumble_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/rumble_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -348,12 +348,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/house_rattle_a.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/house_rattle_a.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/house_rattle_a.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/house_rattle_a.ogg"
+      "local": "tabletop-audio/house_on_the_hill/house_rattle_a.ogg"
     },
     {
       "id": "bg_18",
       "label": "High Heels x2",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/high_heels_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/high_heels_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/high_heels_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -363,7 +363,7 @@
       "url": "https://sounds.tabletopaudio.com/house2/footsteps2x.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/footsteps2x.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/footsteps2x.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/footsteps2x.ogg",
+      "local": "tabletop-audio/house_on_the_hill/footsteps2x.ogg",
       "sprites": [
         {
           "offset": 0,
@@ -386,7 +386,7 @@
     {
       "id": "bg_27",
       "label": "Footsteps Limping",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/boots.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/boots.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/boots.png",
       "category": "events",
       "type": "loop",
@@ -396,12 +396,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/footsteps_limping.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/footsteps_limping.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/footsteps_limping.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/footsteps_limping.ogg"
+      "local": "tabletop-audio/house_on_the_hill/footsteps_limping.ogg"
     },
     {
       "id": "bg_30",
       "label": "Vortex",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/vortex_icon.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/vortex_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/vortex_icon.png",
       "category": "events",
       "type": "loop",
@@ -411,12 +411,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/vortex.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/vortex.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/vortex.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/vortex.ogg"
+      "local": "tabletop-audio/house_on_the_hill/vortex.ogg"
     },
     {
       "id": "bg_19",
       "label": "Low Tone",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/bass_tone.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/bass_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/bass_tone.png",
       "category": "tones",
       "type": "loop",
@@ -426,12 +426,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/bellpad1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/bellpad1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/bellpad1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/bellpad1.ogg"
+      "local": "tabletop-audio/house_on_the_hill/bellpad1.ogg"
     },
     {
       "id": "bg_20",
       "label": "Mid Tone",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/bass_tone.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/bass_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/bass_tone.png",
       "category": "tones",
       "type": "loop",
@@ -441,12 +441,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/bellpad2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/bellpad2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/bellpad2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/bellpad2.ogg"
+      "local": "tabletop-audio/house_on_the_hill/bellpad2.ogg"
     },
     {
       "id": "bg_21",
       "label": "High Tone",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/treble_tone.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/treble_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/treble_tone.png",
       "category": "tones",
       "type": "loop",
@@ -456,12 +456,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/treble_tone1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/treble_tone1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/treble_tone1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/treble_tone1.ogg"
+      "local": "tabletop-audio/house_on_the_hill/treble_tone1.ogg"
     },
     {
       "id": "bg_11",
       "label": "Horror Riser 1",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/screams.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/screams.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/screams.png",
       "category": "events",
       "type": "oneshot",
@@ -471,12 +471,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/riser1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/riser1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/riser1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/riser1.ogg"
+      "local": "tabletop-audio/house_on_the_hill/riser1.ogg"
     },
     {
       "id": "bg_12",
       "label": "Horror Riser 2",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/screams.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/screams.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/screams.png",
       "category": "events",
       "type": "oneshot",
@@ -486,12 +486,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/riser2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/riser2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/riser2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/riser2.ogg"
+      "local": "tabletop-audio/house_on_the_hill/riser2.ogg"
     },
     {
       "id": "bg_22",
       "label": "Scream Hits x4",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/screams.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/screams.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/screams.png",
       "category": "events",
       "type": "oneshot",
@@ -501,7 +501,7 @@
       "url": "https://sounds.tabletopaudio.com/house2/scream_hit_ax4.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/scream_hit_ax4.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/scream_hit_ax4.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/scream_hit_ax4.ogg",
+      "local": "tabletop-audio/house_on_the_hill/scream_hit_ax4.ogg",
       "sprites": [
         {
           "offset": 0,
@@ -524,7 +524,7 @@
     {
       "id": "bg_13",
       "label": "Victrola",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/music.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/music.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/music.png",
       "category": "music",
       "type": "loop",
@@ -534,12 +534,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/victrola1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/victrola1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/victrola1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/victrola1.ogg"
+      "local": "tabletop-audio/house_on_the_hill/victrola1.ogg"
     },
     {
       "id": "bg_24",
       "label": "Waltz",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/music.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/music.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/music.png",
       "category": "music",
       "type": "loop",
@@ -549,12 +549,12 @@
       "url": "https://sounds.tabletopaudio.com/house2/waltz.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/waltz.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/waltz.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/waltz.ogg"
+      "local": "tabletop-audio/house_on_the_hill/waltz.ogg"
     },
     {
       "id": "bg_8",
       "label": "Music Box",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/icons/music.png",
+      "icon": "tabletop-audio/house_on_the_hill/icons/music.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/music.png",
       "category": "music",
       "type": "oneshot",
@@ -564,7 +564,7 @@
       "url": "https://sounds.tabletopaudio.com/house2/music_box.ogg",
       "ogg": "https://sounds.tabletopaudio.com/house2/music_box.ogg",
       "mp3": "https://sounds.tabletopaudio.com/house2/music_box.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/music_box.ogg"
+      "local": "tabletop-audio/house_on_the_hill/music_box.ogg"
     }
   ]
 }

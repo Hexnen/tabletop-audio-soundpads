@@ -4,8 +4,8 @@
     {
       "id": "age_of_sail",
       "name": "Age Of Sail",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/age_of_sail/age_of_sail_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/age_of_sail/age_of_sail_header1.png",
+      "cover": "tabletop-audio/age_of_sail/age_of_sail_sp2.jpg",
+      "header": "tabletop-audio/age_of_sail/age_of_sail_header1.png",
       "layerCount": 28,
       "categories": [
         "backgrounds",
@@ -17,8 +17,8 @@
     {
       "id": "alien_starship",
       "name": "Alien Starship",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/alien_starship/alien_starship_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/alien_starship/alien_starship_header1.png",
+      "cover": "tabletop-audio/alien_starship/alien_starship_sp2.jpg",
+      "header": "tabletop-audio/alien_starship/alien_starship_header1.png",
       "layerCount": 36,
       "categories": [
         "backgrounds",
@@ -31,8 +31,8 @@
     {
       "id": "ancient_greece",
       "name": "Ancient Greece",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/ancient_greece/ancient_greece_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/ancient_greece/ancient_greece_header1.png",
+      "cover": "tabletop-audio/ancient_greece/ancient_greece_sp2.jpg",
+      "header": "tabletop-audio/ancient_greece/ancient_greece_header1.png",
       "layerCount": 36,
       "categories": [
         "backgrounds",
@@ -45,8 +45,8 @@
     {
       "id": "atlantis",
       "name": "Atlantis",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/atlantis/atlantis_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/atlantis/atlantis_soundpad_header.png",
+      "cover": "tabletop-audio/atlantis/atlantis_sp2.jpg",
+      "header": "tabletop-audio/atlantis/atlantis_soundpad_header.png",
       "layerCount": 40,
       "categories": [
         "backgrounds",
@@ -59,8 +59,8 @@
     {
       "id": "bleakwater_docks",
       "name": "Bleakwater Docks",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/bleakwater_docks/bleakwater_docks_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/bleakwater_docks/bleakwater_docks_header1.png",
+      "cover": "tabletop-audio/bleakwater_docks/bleakwater_docks_sp2.jpg",
+      "header": "tabletop-audio/bleakwater_docks/bleakwater_docks_header1.png",
       "layerCount": 32,
       "categories": [
         "backgrounds",
@@ -72,8 +72,8 @@
     {
       "id": "castle_raven",
       "name": "Castle Raven",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/castle_raven/castle_raven_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/castle_raven/castle_raven1a.png",
+      "cover": "tabletop-audio/castle_raven/castle_raven_sp2.jpg",
+      "header": "tabletop-audio/castle_raven/castle_raven1a.png",
       "layerCount": 40,
       "categories": [
         "backgrounds",
@@ -86,8 +86,8 @@
     {
       "id": "combat",
       "name": "Combat",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/combat/combat_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/combat/combat_header_1a.png",
+      "cover": "tabletop-audio/combat/combat_sp2.jpg",
+      "header": "tabletop-audio/combat/combat_header_1a.png",
       "layerCount": 38,
       "categories": [
         "backgrounds",
@@ -98,8 +98,8 @@
     {
       "id": "combat_future",
       "name": "Combat Future",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/combat_future/combat_future_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/combat_future/combat_future_header2.png",
+      "cover": "tabletop-audio/combat_future/combat_future_sp2.jpg",
+      "header": "tabletop-audio/combat_future/combat_future_header2.png",
       "layerCount": 32,
       "categories": [
         "backgrounds",
@@ -110,8 +110,8 @@
     {
       "id": "combat_siege",
       "name": "Combat Siege",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/combat_siege/combat_siege_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/combat_siege/siege1.png",
+      "cover": "tabletop-audio/combat_siege/combat_siege_sp2.jpg",
+      "header": "tabletop-audio/combat_siege/siege1.png",
       "layerCount": 36,
       "categories": [
         "backgrounds",
@@ -124,8 +124,8 @@
     {
       "id": "cthulhu",
       "name": "Cthulhu",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/cthulhu/cthulhu_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/cthulhu/cthulhu_header1b.png",
+      "cover": "tabletop-audio/cthulhu/cthulhu_sp2.jpg",
+      "header": "tabletop-audio/cthulhu/cthulhu_header1b.png",
       "layerCount": 40,
       "categories": [
         "backgrounds",
@@ -138,8 +138,8 @@
     {
       "id": "darkforest",
       "name": "Darkforest",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/darkforest/dark_forest_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/darkforest/dark_forest_header1.png",
+      "cover": "tabletop-audio/darkforest/dark_forest_sp2.jpg",
+      "header": "tabletop-audio/darkforest/dark_forest_header1.png",
       "layerCount": 32,
       "categories": [
         "backgrounds",
@@ -153,8 +153,8 @@
     {
       "id": "deep_six",
       "name": "Deep Six",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/deep_six/deep_six_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/deep_six/deep_six_header1.png",
+      "cover": "tabletop-audio/deep_six/deep_six_sp2.jpg",
+      "header": "tabletop-audio/deep_six/deep_six_header1.png",
       "layerCount": 36,
       "categories": [
         "backgrounds",
@@ -167,8 +167,8 @@
     {
       "id": "desert_planet",
       "name": "Desert Planet",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/desert_planet/desert_planet_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/desert_planet/desert_planet_header1a.png",
+      "cover": "tabletop-audio/desert_planet/desert_planet_sp2.jpg",
+      "header": "tabletop-audio/desert_planet/desert_planet_header1a.png",
       "layerCount": 36,
       "categories": [
         "backgrounds",
@@ -182,8 +182,8 @@
     {
       "id": "dungeon",
       "name": "Dungeon",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/dungeon/the_dungeon_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/dungeon/dungeon_header.png",
+      "cover": "tabletop-audio/dungeon/the_dungeon_sp2.jpg",
+      "header": "tabletop-audio/dungeon/dungeon_header.png",
       "layerCount": 36,
       "categories": [
         "backgrounds",
@@ -197,8 +197,8 @@
     {
       "id": "film_noir",
       "name": "Film Noir",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/film_noir/film_noir_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/film_noir/noir_header1c.png",
+      "cover": "tabletop-audio/film_noir/film_noir_sp2.jpg",
+      "header": "tabletop-audio/film_noir/noir_header1c.png",
       "layerCount": 36,
       "categories": [
         "backgrounds",
@@ -211,8 +211,8 @@
     {
       "id": "future_city",
       "name": "Future City",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/future_city/future_city_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/future_city/future_city_header1.png",
+      "cover": "tabletop-audio/future_city/future_city_sp2.jpg",
+      "header": "tabletop-audio/future_city/future_city_header1.png",
       "layerCount": 32,
       "categories": [
         "backgrounds",
@@ -225,8 +225,8 @@
     {
       "id": "hell_planet",
       "name": "Hell Planet",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/hell_planet/hell_planet_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/hell_planet/hell_planet2a.png",
+      "cover": "tabletop-audio/hell_planet/hell_planet_sp2.jpg",
+      "header": "tabletop-audio/hell_planet/hell_planet2a.png",
       "layerCount": 40,
       "categories": [
         "backgrounds",
@@ -239,8 +239,8 @@
     {
       "id": "house_on_the_hill",
       "name": "House On The Hill",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/house_on_the_hill_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/house_on_the_hill/house_on_the_hil_header1.png",
+      "cover": "tabletop-audio/house_on_the_hill/house_on_the_hill_sp2.jpg",
+      "header": "tabletop-audio/house_on_the_hill/house_on_the_hil_header1.png",
       "layerCount": 32,
       "categories": [
         "backgrounds",
@@ -253,8 +253,8 @@
     {
       "id": "ice_planet",
       "name": "Ice Planet",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/ice_planet/ice_planet_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/ice_planet/ice_planet_header.png",
+      "cover": "tabletop-audio/ice_planet/ice_planet_sp2.jpg",
+      "header": "tabletop-audio/ice_planet/ice_planet_header.png",
       "layerCount": 36,
       "categories": [
         "backgrounds",
@@ -267,8 +267,8 @@
     {
       "id": "jungle_planet",
       "name": "Jungle Planet",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/jungle_planet/jungle_planet_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/jungle_planet/jungle_planet_header1.png",
+      "cover": "tabletop-audio/jungle_planet/jungle_planet_sp2.jpg",
+      "header": "tabletop-audio/jungle_planet/jungle_planet_header1.png",
       "layerCount": 32,
       "categories": [
         "backgrounds",
@@ -281,8 +281,8 @@
     {
       "id": "monsters",
       "name": "Monsters",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/monsters/monster_pack_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/monsters/monster_pack_header1.png",
+      "cover": "tabletop-audio/monsters/monster_pack_sp2.jpg",
+      "header": "tabletop-audio/monsters/monster_pack_header1.png",
       "layerCount": 32,
       "categories": [
         "backgrounds"
@@ -292,8 +292,8 @@
     {
       "id": "olde_towne",
       "name": "Olde Towne",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/olde_towne/olde_towne_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/olde_towne/OldeTowneLogo1c.png",
+      "cover": "tabletop-audio/olde_towne/olde_towne_sp2.jpg",
+      "header": "tabletop-audio/olde_towne/OldeTowneLogo1c.png",
       "layerCount": 36,
       "categories": [
         "backgrounds",
@@ -307,8 +307,8 @@
     {
       "id": "sanctum",
       "name": "Sanctum",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/sanctum/sanctum_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/sanctum/sanctum_header1a.png",
+      "cover": "tabletop-audio/sanctum/sanctum_sp2.jpg",
+      "header": "tabletop-audio/sanctum/sanctum_header1a.png",
       "layerCount": 36,
       "categories": [
         "backgrounds",
@@ -321,8 +321,8 @@
     {
       "id": "secret_agent",
       "name": "Secret Agent",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/secret_agent/secret_agent_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/secret_agent/secret_agent_header1a.png",
+      "cover": "tabletop-audio/secret_agent/secret_agent_sp2.jpg",
+      "header": "tabletop-audio/secret_agent/secret_agent_header1a.png",
       "layerCount": 36,
       "categories": [
         "backgrounds",
@@ -335,8 +335,8 @@
     {
       "id": "starship",
       "name": "Starship",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/starship/starship_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/starship/starship1a.png",
+      "cover": "tabletop-audio/starship/starship_sp2.jpg",
+      "header": "tabletop-audio/starship/starship1a.png",
       "layerCount": 32,
       "categories": [
         "backgrounds",
@@ -350,8 +350,8 @@
     {
       "id": "steampunk",
       "name": "Steampunk",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/steampunk/steampunk_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/steampunk/steampunk_header1a.png",
+      "cover": "tabletop-audio/steampunk/steampunk_sp2.jpg",
+      "header": "tabletop-audio/steampunk/steampunk_header1a.png",
       "layerCount": 40,
       "categories": [
         "backgrounds",
@@ -364,8 +364,8 @@
     {
       "id": "tavern",
       "name": "Tavern",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/tavern/the_tavern_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/tavern/tavern_header1.png",
+      "cover": "tabletop-audio/tavern/the_tavern_sp2.jpg",
+      "header": "tabletop-audio/tavern/tavern_header1.png",
       "layerCount": 28,
       "categories": [
         "backgrounds",
@@ -377,8 +377,8 @@
     {
       "id": "true_west",
       "name": "True West",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/true_west/true_west_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/true_west/true_west_header1.png",
+      "cover": "tabletop-audio/true_west/true_west_sp2.jpg",
+      "header": "tabletop-audio/true_west/true_west_header1.png",
       "layerCount": 36,
       "categories": [
         "backgrounds",
@@ -390,8 +390,8 @@
     {
       "id": "vampire",
       "name": "Vampire",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/vampire/vampire_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/vampire/vampire_header1a.png",
+      "cover": "tabletop-audio/vampire/vampire_sp2.jpg",
+      "header": "tabletop-audio/vampire/vampire_header1a.png",
       "layerCount": 40,
       "categories": [
         "backgrounds",
@@ -404,8 +404,8 @@
     {
       "id": "vikings",
       "name": "Vikings",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/vikings/vikings_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/vikings/vikings_soundpad_header1.png",
+      "cover": "tabletop-audio/vikings/vikings_sp2.jpg",
+      "header": "tabletop-audio/vikings/vikings_soundpad_header1.png",
       "layerCount": 40,
       "categories": [
         "backgrounds",
@@ -418,8 +418,8 @@
     {
       "id": "wasteland",
       "name": "Wasteland",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/wasteland/wasteland_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/wasteland/post_apocalypse_header1a.png",
+      "cover": "tabletop-audio/wasteland/wasteland_sp2.jpg",
+      "header": "tabletop-audio/wasteland/post_apocalypse_header1a.png",
       "layerCount": 32,
       "categories": [
         "backgrounds",
@@ -431,8 +431,8 @@
     {
       "id": "weirder_things",
       "name": "Weirder Things",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/weirder_things/weirder_things_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/weirder_things/weirder_things_sp1.png",
+      "cover": "tabletop-audio/weirder_things/weirder_things_sp2.jpg",
+      "header": "tabletop-audio/weirder_things/weirder_things_sp1.png",
       "layerCount": 40,
       "categories": [
         "backgrounds",
@@ -445,8 +445,8 @@
     {
       "id": "wuxia",
       "name": "Wuxia",
-      "cover": "modules/tabletop-audio-soundpads/audio-cache/wuxia/wuxia_sp2.jpg",
-      "header": "modules/tabletop-audio-soundpads/audio-cache/wuxia/wuxia_header1b.png",
+      "cover": "tabletop-audio/wuxia/wuxia_sp2.jpg",
+      "header": "tabletop-audio/wuxia/wuxia_header1b.png",
       "layerCount": 36,
       "categories": [
         "backgrounds",

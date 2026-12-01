@@ -3,9 +3,9 @@
   "name": "Wasteland",
   "source": "https://tabletopaudio.com/wasteland_sp.html",
   "coverRemote": "https://images.tabletopaudio.com/sb/wasteland_sp2.jpg",
-  "cover": "modules/tabletop-audio-soundpads/audio-cache/wasteland/wasteland_sp2.jpg",
+  "cover": "tabletop-audio/wasteland/wasteland_sp2.jpg",
   "headerRemote": "https://images.tabletopaudio.com/sb/post_apocalypse_header1a.png",
-  "header": "modules/tabletop-audio-soundpads/audio-cache/wasteland/post_apocalypse_header1a.png",
+  "header": "tabletop-audio/wasteland/post_apocalypse_header1a.png",
   "categories": [
     "backgrounds",
     "events",
@@ -16,7 +16,7 @@
     {
       "id": "bg_1",
       "label": "Wind Desolate",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/wind_icon2.png",
+      "icon": "tabletop-audio/wasteland/icons/wind_icon2.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/wind_icon2.png",
       "category": "backgrounds",
       "type": "loop",
@@ -26,12 +26,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/wind_desolate1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/wind_desolate1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/wind_desolate1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/wind_desolate1.ogg"
+      "local": "tabletop-audio/wasteland/wind_desolate1.ogg"
     },
     {
       "id": "bg_2",
       "label": "Wind Howl",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/wind_icon2.png",
+      "icon": "tabletop-audio/wasteland/icons/wind_icon2.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/wind_icon2.png",
       "category": "backgrounds",
       "type": "loop",
@@ -41,12 +41,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/wind_howl1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/wind_howl1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/wind_howl1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/wind_howl1.ogg"
+      "local": "tabletop-audio/wasteland/wind_howl1.ogg"
     },
     {
       "id": "bg_4",
       "label": "Wind Interior",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/wind_icon2.png",
+      "icon": "tabletop-audio/wasteland/icons/wind_icon2.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/wind_icon2.png",
       "category": "backgrounds",
       "type": "loop",
@@ -56,12 +56,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/low_drone1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/low_drone1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/low_drone1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/low_drone1.ogg"
+      "local": "tabletop-audio/wasteland/low_drone1.ogg"
     },
     {
       "id": "bg_16",
       "label": "Rain on Shelter",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/rain_roof_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/rain_roof_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/rain_roof_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -71,12 +71,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/rain_on_shelter.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/rain_on_shelter.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/rain_on_shelter.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/rain_on_shelter.ogg"
+      "local": "tabletop-audio/wasteland/rain_on_shelter.ogg"
     },
     {
       "id": "bg_23",
       "label": "Burning Building",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/burning_house_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/burning_house_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/burning_house_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -86,12 +86,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/burning_building3.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/burning_building3.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/burning_building3.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/burning_building3.ogg"
+      "local": "tabletop-audio/wasteland/burning_building3.ogg"
     },
     {
       "id": "bg_25",
       "label": "Debris: Rubble",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/rubble_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/rubble_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/rubble_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -101,12 +101,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/debris_rubble.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/debris_rubble.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/debris_rubble.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/debris_rubble.ogg"
+      "local": "tabletop-audio/wasteland/debris_rubble.ogg"
     },
     {
       "id": "bg_3",
       "label": "Bone Chimes",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/bone_chimes_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/bone_chimes_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/bone_chimes_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -116,12 +116,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/wood_chimes1a.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/wood_chimes1a.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/wood_chimes1a.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/wood_chimes1a.ogg"
+      "local": "tabletop-audio/wasteland/wood_chimes1a.ogg"
     },
     {
       "id": "bg_6",
       "label": "Metal Noises",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/metal_noise_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/metal_noise_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/metal_noise_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -131,12 +131,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/metal_squeaks1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/metal_squeaks1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/metal_squeaks1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/metal_squeaks1.ogg"
+      "local": "tabletop-audio/wasteland/metal_squeaks1.ogg"
     },
     {
       "id": "bg_5",
       "label": "Low Drone",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/bass_tone.png",
+      "icon": "tabletop-audio/wasteland/icons/bass_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/bass_tone.png",
       "category": "tones",
       "type": "loop",
@@ -146,12 +146,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/low_drone2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/low_drone2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/low_drone2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/low_drone2.ogg"
+      "local": "tabletop-audio/wasteland/low_drone2.ogg"
     },
     {
       "id": "bg_20",
       "label": "Ominous Pulse",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/bass_tone.png",
+      "icon": "tabletop-audio/wasteland/icons/bass_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/bass_tone.png",
       "category": "tones",
       "type": "loop",
@@ -161,12 +161,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/long_pulse_tone1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/long_pulse_tone1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/long_pulse_tone1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/long_pulse_tone1.ogg"
+      "local": "tabletop-audio/wasteland/long_pulse_tone1.ogg"
     },
     {
       "id": "bg_21",
       "label": "Short tones",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/treble_tone.png",
+      "icon": "tabletop-audio/wasteland/icons/treble_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/treble_tone.png",
       "category": "tones",
       "type": "loop",
@@ -176,12 +176,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/short_tones1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/short_tones1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/short_tones1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/short_tones1.ogg"
+      "local": "tabletop-audio/wasteland/short_tones1.ogg"
     },
     {
       "id": "bg_26",
       "label": "Eerie tone",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/treble_tone.png",
+      "icon": "tabletop-audio/wasteland/icons/treble_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/treble_tone.png",
       "category": "tones",
       "type": "loop",
@@ -191,12 +191,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/eerie_tone2a.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/eerie_tone2a.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/eerie_tone2a.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/eerie_tone2a.ogg"
+      "local": "tabletop-audio/wasteland/eerie_tone2a.ogg"
     },
     {
       "id": "bg_27",
       "label": "Shaker Rhythm",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/treble_tone.png",
+      "icon": "tabletop-audio/wasteland/icons/treble_tone.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/treble_tone.png",
       "category": "tones",
       "type": "loop",
@@ -206,12 +206,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/shaker_rhythm2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/shaker_rhythm2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/shaker_rhythm2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/shaker_rhythm2.ogg"
+      "local": "tabletop-audio/wasteland/shaker_rhythm2.ogg"
     },
     {
       "id": "bg_24",
       "label": "Neon Light Flicker",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/neon_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/neon_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/neon_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -221,12 +221,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/neon_flicker.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/neon_flicker.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/neon_flicker.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/neon_flicker.ogg"
+      "local": "tabletop-audio/wasteland/neon_flicker.ogg"
     },
     {
       "id": "bg_32",
       "label": "Metal Gate Open",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/metal_gate_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/metal_gate_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/metal_gate_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -236,12 +236,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/metal_door_open.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/metal_door_open.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/metal_door_open.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/metal_door_open.ogg"
+      "local": "tabletop-audio/wasteland/metal_door_open.ogg"
     },
     {
       "id": "bg_7",
       "label": "Footsteps: Crunch",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/boots.png",
+      "icon": "tabletop-audio/wasteland/icons/boots.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/boots.png",
       "category": "backgrounds",
       "type": "loop",
@@ -251,12 +251,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/footsteps_lp1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/footsteps_lp1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/footsteps_lp1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/footsteps_lp1.ogg"
+      "local": "tabletop-audio/wasteland/footsteps_lp1.ogg"
     },
     {
       "id": "bg_28",
       "label": "Footsteps: Int.",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/boots.png",
+      "icon": "tabletop-audio/wasteland/icons/boots.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/boots.png",
       "category": "backgrounds",
       "type": "loop",
@@ -266,12 +266,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/footsteps2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/footsteps2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/footsteps2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/footsteps2.ogg"
+      "local": "tabletop-audio/wasteland/footsteps2.ogg"
     },
     {
       "id": "bg_8",
       "label": "Dog Walking",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/dog_walk_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/dog_walk_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/dog_walk_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -281,12 +281,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/dog_walking1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/dog_walking1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/dog_walking1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/dog_walking1.ogg"
+      "local": "tabletop-audio/wasteland/dog_walking1.ogg"
     },
     {
       "id": "bg_11",
       "label": "Radiation: Lvl 1",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/radioactive_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/radioactive_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/radioactive_icon.png",
       "category": "events",
       "type": "loop",
@@ -296,12 +296,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/geiger_1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/geiger_1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/geiger_1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/geiger_1.ogg"
+      "local": "tabletop-audio/wasteland/geiger_1.ogg"
     },
     {
       "id": "bg_12",
       "label": "Radiation: Lvl 2",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/radioactive_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/radioactive_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/radioactive_icon.png",
       "category": "events",
       "type": "loop",
@@ -311,12 +311,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/geiger_2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/geiger_2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/geiger_2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/geiger_2.ogg"
+      "local": "tabletop-audio/wasteland/geiger_2.ogg"
     },
     {
       "id": "bg_13",
       "label": "Radiation: Lvl 3",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/radioactive_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/radioactive_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/radioactive_icon.png",
       "category": "events",
       "type": "loop",
@@ -326,12 +326,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/geiger_3.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/geiger_3.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/geiger_3.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/geiger_3.ogg"
+      "local": "tabletop-audio/wasteland/geiger_3.ogg"
     },
     {
       "id": "bg_14",
       "label": "Gas Mask",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/gasmask_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/gasmask_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/gasmask_icon.png",
       "category": "backgrounds",
       "type": "loop",
@@ -341,12 +341,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/gas_mask2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/gas_mask2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/gas_mask2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/gas_mask2.ogg"
+      "local": "tabletop-audio/wasteland/gas_mask2.ogg"
     },
     {
       "id": "bg_9",
       "label": "Birds Startle",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/bird_startle_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/bird_startle_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/bird_startle_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -356,12 +356,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/birds_flap1.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/birds_flap1.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/birds_flap1.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/birds_flap1.ogg"
+      "local": "tabletop-audio/wasteland/birds_flap1.ogg"
     },
     {
       "id": "bg_10",
       "label": "Vultures",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/vulture_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/vulture_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/vulture_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -371,12 +371,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/vultures.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/vultures.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/vultures.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/vultures.ogg"
+      "local": "tabletop-audio/wasteland/vultures.ogg"
     },
     {
       "id": "bg_15",
       "label": "Wolf: Distant",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/wolf_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/wolf_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/wolf_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -386,12 +386,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/wolf_distant.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/wolf_distant.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/wolf_distant.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/wolf_distant.ogg"
+      "local": "tabletop-audio/wasteland/wolf_distant.ogg"
     },
     {
       "id": "bg_29",
       "label": "Dogs: Distant",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/dog_bark_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/dog_bark_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/dog_bark_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -401,12 +401,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/dogs_distance2.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/dogs_distance2.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/dogs_distance2.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/dogs_distance2.ogg"
+      "local": "tabletop-audio/wasteland/dogs_distance2.ogg"
     },
     {
       "id": "bg_30",
       "label": "Gunfire: Dist. x4",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/gunshot_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/gunshot_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/gunshot_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -416,7 +416,7 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/distant_gunfirex4.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/distant_gunfirex4.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/distant_gunfirex4.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/distant_gunfirex4.ogg",
+      "local": "tabletop-audio/wasteland/distant_gunfirex4.ogg",
       "sprites": [
         {
           "offset": 0,
@@ -439,7 +439,7 @@
     {
       "id": "bg_31",
       "label": "Explosions: Dist. x4",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/explosion_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/explosion_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/explosion_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -449,7 +449,7 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/distant_explosions_x4.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/distant_explosions_x4.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/distant_explosions_x4.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/distant_explosions_x4.ogg",
+      "local": "tabletop-audio/wasteland/distant_explosions_x4.ogg",
       "sprites": [
         {
           "offset": 0,
@@ -472,7 +472,7 @@
     {
       "id": "bg_17",
       "label": "Shotgun: Load",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/shotgun_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/shotgun_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/shotgun_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -482,12 +482,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/shotgun_load.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/shotgun_load.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/shotgun_load.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/shotgun_load.ogg"
+      "local": "tabletop-audio/wasteland/shotgun_load.ogg"
     },
     {
       "id": "bg_18",
       "label": "Shotgun: Cock",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/shotgun_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/shotgun_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/shotgun_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -497,12 +497,12 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/shotgun_cock.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/shotgun_cock.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/shotgun_cock.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/shotgun_cock.ogg"
+      "local": "tabletop-audio/wasteland/shotgun_cock.ogg"
     },
     {
       "id": "bg_19",
       "label": "Shotgun: Fire x4",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/shotgun_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/shotgun_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/shotgun_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -512,7 +512,7 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/shotgun_fire_4x.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/shotgun_fire_4x.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/shotgun_fire_4x.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/shotgun_fire_4x.ogg",
+      "local": "tabletop-audio/wasteland/shotgun_fire_4x.ogg",
       "sprites": [
         {
           "offset": 0.166,
@@ -535,7 +535,7 @@
     {
       "id": "bg_22",
       "label": "Waste Creature x4",
-      "icon": "modules/tabletop-audio-soundpads/audio-cache/wasteland/icons/waste_creature_icon.png",
+      "icon": "tabletop-audio/wasteland/icons/waste_creature_icon.png",
       "iconRemote": "https://images.tabletopaudio.com/sb/dungeon/waste_creature_icon.png",
       "category": "events",
       "type": "oneshot",
@@ -545,7 +545,7 @@
       "url": "https://sounds.tabletopaudio.com/wasteland2/zombies_x4.ogg",
       "ogg": "https://sounds.tabletopaudio.com/wasteland2/zombies_x4.ogg",
       "mp3": "https://sounds.tabletopaudio.com/wasteland2/zombies_x4.mp3",
-      "local": "modules/tabletop-audio-soundpads/audio-cache/wasteland/zombies_x4.ogg",
+      "local": "tabletop-audio/wasteland/zombies_x4.ogg",
       "sprites": [
         {
           "offset": 0,

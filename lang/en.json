@@ -37,5 +37,7 @@
   "TAS.SsDownload": "Soundscape audio isn't downloaded. From tools/ run:",
   "TAS.Search.Placeholder": "Search sounds…",
   "TAS.Search.None": "No matching sounds.",
-  "TAS.Search.More": "Showing {shown} of {total}. Type more to narrow it down."
+  "TAS.Search.More": "Showing {shown} of {total}. Type more to narrow it down.",
+  "TAS.PathMigration.Done": "SoundPads: moved {refs} audio path(s) in {docs} document(s) to Data/tabletop-audio.",
+  "TAS.PathMigration.Failed": "SoundPads: audio path migration failed for {failed} document(s); it will retry on the next load. See the console."
 }

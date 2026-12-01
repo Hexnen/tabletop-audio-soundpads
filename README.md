@@ -21,7 +21,10 @@ broadcast to your players — without an embedded website iframe.
    origin. A browser inside Foundry can satisfy neither, so **direct streaming
    does not work**. Instead the scraper downloads the audio for you (it can set
    the right Referer), and Foundry serves it same-origin from
-   `audio-cache/`. This also means it works fully offline.
+   `Data/tabletop-audio/`. That folder sits outside the module, so updating or
+   reinstalling the module never deletes it. This also means it works fully offline.
+   (Older versions kept it in the module's `audio-cache/`; the module rewrites
+   those old paths in each world once, when a GM loads it.)
 
 ## Setup
 

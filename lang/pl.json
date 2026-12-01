@@ -37,5 +37,7 @@
   "TAS.SsDownload": "Audio Soundscape nie jest pobrane. W folderze tools/ uruchom:",
   "TAS.Search.Placeholder": "Szukaj dźwięków…",
   "TAS.Search.None": "Brak pasujących dźwięków.",
-  "TAS.Search.More": "Pokazano {shown} z {total}. Wpisz więcej, by zawęzić."
+  "TAS.Search.More": "Pokazano {shown} z {total}. Wpisz więcej, by zawęzić.",
+  "TAS.PathMigration.Done": "SoundPads: przeniesiono {refs} ścieżek audio w {docs} dokumentach do Data/tabletop-audio.",
+  "TAS.PathMigration.Failed": "SoundPads: migracja ścieżek audio nie powiodła się dla {failed} dokumentów; ponowi się przy następnym wczytaniu. Szczegóły w konsoli."
 }

@@ -10,7 +10,7 @@
 // Usage:
 //   node scrape_pads.mjs                 # scrape all pads -> JSON descriptors
 //   node scrape_pads.mjs dungeon tavern  # scrape only the named pads
-//   node scrape_pads.mjs --download      # also download audio into ../audio-cache/
+//   node scrape_pads.mjs --download      # also download audio into Data/tabletop-audio/
 //   node scrape_pads.mjs --concurrency=4
 //
 // Node 18+ (global fetch). No external dependencies.
@@ -22,9 +22,12 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = path.resolve(__dirname, "..", "packs", "pads");
-const AUDIO_DIR = path.resolve(__dirname, "..", "audio-cache");
 // Foundry Data root: tools -> module -> modules -> Data
 const DATA_ROOT = path.resolve(__dirname, "..", "..", "..");
+// The local copy lives OUTSIDE the module folder (D5, 2026-12-01), so a module
+// update can never delete it. LOCAL is the same folder as a Foundry Data path.
+const LOCAL = "tabletop-audio";
+const AUDIO_DIR = path.join(DATA_ROOT, LOCAL);
 
 const BASE = "https://tabletopaudio.com";
 const UA =
@@ -278,7 +281,7 @@ async function scrapePad(slug) {
       id: t.id,
       label: t.label,
       icon: iconFile
-        ? `modules/tabletop-audio-soundpads/audio-cache/${slug}/icons/${iconFile}`
+        ? `${LOCAL}/${slug}/icons/${iconFile}`
         : null,
       iconRemote: t.icon,
       category: type === "music" ? "music" : t.category,
@@ -292,7 +295,7 @@ async function scrapePad(slug) {
       mp3: snd.mp3,
       // Stable local path used when audioSource = "local". Populated on disk by
       // running with --download; the path is recorded either way.
-      local: `modules/tabletop-audio-soundpads/audio-cache/${slug}/${fileName}`
+      local: `${LOCAL}/${slug}/${fileName}`
     };
     if (hasSprites) layer.sprites = snd.sprites;
     layers.push(layer);
@@ -321,11 +324,11 @@ async function scrapePad(slug) {
       source: `${BASE}/${slug}_sp.html`,
       coverRemote,
       cover: coverFile
-        ? `modules/tabletop-audio-soundpads/audio-cache/${slug}/${coverFile}`
+        ? `${LOCAL}/${slug}/${coverFile}`
         : null,
       headerRemote,
       header: headerFile
-        ? `modules/tabletop-audio-soundpads/audio-cache/${slug}/${headerFile}`
+        ? `${LOCAL}/${slug}/${headerFile}`
         : null,
       categories,
       layerCount: layers.length,

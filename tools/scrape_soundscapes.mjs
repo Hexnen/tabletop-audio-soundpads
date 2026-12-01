@@ -22,9 +22,10 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(__dirname, "..", "packs", "soundscapes.json");
-const DIR = path.resolve(__dirname, "..", "audio-cache", "_soundscapes");
 const DATA_ROOT = path.resolve(__dirname, "..", "..", "..");
-const LOCAL_BASE = "modules/tabletop-audio-soundpads/audio-cache/_soundscapes";
+// The local copy lives OUTSIDE the module folder (D5, 2026-12-01): Data/tabletop-audio/.
+const LOCAL_BASE = "tabletop-audio/_soundscapes";
+const DIR = path.join(DATA_ROOT, LOCAL_BASE);
 
 const BASE = "https://tabletopaudio.com";
 const UA =
