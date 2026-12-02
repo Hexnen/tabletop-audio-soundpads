@@ -1,17 +1,22 @@
 import { SoundPadEngine } from "./engine.mjs";
 import { SoundPadApp } from "./soundpad-app.mjs";
 import { installAudioResolver, installPathGuards, runPathMigration } from "./paths.mjs";
+import { sync } from "./shared/sync/index.mjs";
 
 export const MODULE_ID = "tabletop-audio-soundpads";
-export const SOCKET = `module.${MODULE_ID}`;
 const PADS_PATH = `modules/${MODULE_ID}/packs/pads`;
 const SOUNDSCAPES_PATH = `modules/${MODULE_ID}/packs/soundscapes.json`;
 export const SOUNDSCAPE_PAD = "_soundscapes";
-// This browser tab. Every socket message carries it: a reply can be addressed to
-// the one tab that asked, and receivers know which tab of a GM started a repeater
-// (one GM user may have two tabs open; userConnected never fires for one of them).
-const TAB_ID = foundry.utils.randomID(16);
-const TAB_STORE = `${MODULE_ID}.tab`;
+// moinen-sync (dev-shared/sync-primitives.md; vendored in scripts/shared/sync, never edit the copy).
+// S.page.id is this browser tab (S1): every bus message carries it, so a reply can be
+// addressed to the one tab that asked, and receivers know which tab of a GM started a
+// repeater (one GM user may have two tabs open; userConnected never fires for one of them).
+// S.page.prevId is the previous load of this tab (sessionStorage). Built in "init".
+let S = null;
+// The GM that keeps the shared live mix tidy (position saver, delete stopped sounds):
+// one active GM, and only that GM's acting tab (S2). Every other GM tab stays out.
+const MIX = "mix";
+let cleanupDuty = null;
 
 // --- single sync points (cleanup C6) ------------------------------------------
 // Settings read (S9) and hook bag (S10) of dev-shared/sync-primitives.md live only
@@ -129,85 +134,81 @@ function registerSettings() {
   });
 }
 
-// --- socket -----------------------------------------------------------------
+// --- socket (S4 bus) ------------------------------------------------------------
 
-function wireSocket() {
-  // Foundry relays module socket messages with the sender's user id appended.
-  // Only a GM's mix is mirrored — ignore anything a player client emits.
-  game.socket.on(SOCKET, async (msg, senderId) => {
-    if (!msg || typeof msg !== "object") return;
-    // A player who joined or reloaded asks for the running repeaters (they live
-    // only in the GM's memory and were sent once, when set). Any user may ask.
-    if (msg.action === "sync") {
-      // Answer only the tab that asked: a broadcast would restart every other
-      // client's repeater countdown (setRepeat begins a fresh random wait).
-      if (game.user.isGM) resendRepeaters(msg.tab);
-      return;
-    }
-    if (!game.users.get(senderId)?.isGM) return;
-    // A reply meant for another tab (see "sync").
-    if (msg.to && msg.to !== TAB_ID) return;
-    const { action } = msg;
-    const eng = TAS.engine;
-    const preferLocal = TAS.preferLocal();
-
-    switch (action) {
-      // Looping layers sync natively via PlaylistSound documents — only the
-      // transient one-shots and auto-repeats are mirrored over the socket.
-      case "oneshot": {
-        const layer = await resolveLayer(msg);
-        if (layer) await eng.playOneShot(msg.padId, layer, { volume: msg.volume, preferLocal, owner: senderId });
-        break;
-      }
-      case "repeat": {
-        const layer = await resolveLayer(msg);
-        if (layer) eng.setRepeat(msg.padId, layer, msg.interval, { volume: msg.volume, preferLocal, owner: senderId, tab: msg.tab });
-        break;
-      }
-      // A GM tab was reloaded or closed: its repeaters died with it, drop the
-      // copies it started (its user may still be connected in another tab).
-      case "tabGone":
-        if (msg.gone === TAB_ID) resendRepeaters(); // a duplicated tab reused our id: we are alive
-        else eng.clearRepeatsOfTab(senderId, msg.gone);
-        break;
-      case "clearRepeat":
-        eng.clearRepeat(msg.padId, msg.layerId);
-        break;
-      case "stopManual":
-        eng.stopManual();
-        break;
-    }
+// Only a GM's mix is mirrored: every handler drops what a player client emits
+// (from: "gm" checks the sender id the server reports).
+function wireBus() {
+  const gm = { from: "gm" };
+  // Looping layers sync natively via PlaylistSound documents — only the
+  // transient one-shots and auto-repeats are mirrored over the socket.
+  S.bus.on("oneshot", async (msg, { sender }) => {
+    const layer = await resolveLayer(msg);
+    if (layer) await TAS.engine.playOneShot(msg.padId, layer, { volume: msg.volume, preferLocal: TAS.preferLocal(), owner: sender });
+  }, gm);
+  S.bus.on("repeat", (msg, ctx) => mirrorRepeat(msg, ctx), gm);
+  // A GM's running repeaters at once: the answer to a late joiner's hello, or a
+  // resend to everyone (Broadcast switched back on, a duplicated tab).
+  S.bus.on("repeaters", async (msg, ctx) => {
+    for (const r of Array.isArray(msg?.list) ? msg.list : []) await mirrorRepeat(r, ctx);
+  }, gm);
+  // A GM tab was reloaded or closed: its repeaters died with it, drop the
+  // copies it started (its user may still be connected in another tab).
+  S.bus.on("tabGone", (msg, { sender }) => {
+    if (msg.gone === S.page.id) resendRepeaters(); // a duplicated tab reused our id: we are alive
+    else TAS.engine.clearRepeatsOfTab(sender, msg.gone);
+  }, gm);
+  S.bus.on("clearRepeat", (msg) => TAS.engine.clearRepeat(msg.padId, msg.layerId), gm);
+  S.bus.on("stopManual", () => TAS.engine.stopManual(), gm);
+  // A player who joined or reloaded asks (the bus hello, also after a reconnect) for
+  // the running repeaters: they live only in the GM's memory and were sent once,
+  // when set. Any user may ask; a co-GM asks too (it mirrors the other GM's
+  // repeaters). Only the tab that asked gets the answer: a broadcast would restart
+  // every other client's repeater countdown (setRepeat begins a fresh random wait).
+  S.bus.hello("repeaters", () => {
+    if (!game.user?.isGM) return undefined;
+    const list = ownRepeaters();
+    return list.length ? { list } : undefined;
   });
 }
 
-export function emit(payload) {
-  game.socket.emit(SOCKET, { ...payload, tab: TAB_ID });
+async function mirrorRepeat(msg, { sender, page }) {
+  const layer = await resolveLayer(msg);
+  if (layer) TAS.engine.setRepeat(msg.padId, layer, msg.interval, { volume: msg.volume, preferLocal: TAS.preferLocal(), owner: sender, tab: page });
 }
 
-// GM: send every repeater this GM's mix is running to the players again
-// (a receiver's setRepeat clears its own copy first, so a resend never doubles).
-// With `to` (a tab id) only that tab takes it.
-function resendRepeaters(to) {
-  if (!TAS.canBroadcast()) return;
+export function emit(payload) {
+  const { action, ...body } = payload;
+  S?.bus.emit(action, body);
+}
+
+// GM: the repeaters this GM's mix is running (a receiver's setRepeat clears its
+// own copy first, so a resend never doubles), or [] when it does not broadcast.
+function ownRepeaters() {
+  if (!TAS.canBroadcast()) return [];
+  const list = [];
   for (const { padId, layer, interval, volume, owner } of TAS.engine?.repeaterList() ?? []) {
     if (owner) continue; // mirrored from another GM: that GM resends its own
-    emit({ action: "repeat", padId, layerId: layer.id, layer, interval, volume, ...(to ? { to } : {}) });
+    list.push({ padId, layerId: layer.id, layer, interval, volume });
   }
+  return list;
 }
 
-// GM: the repeaters a previous load of this tab started (sessionStorage survives
-// a reload) or this tab when it closes are gone; tell the others to drop them.
+// GM: send every repeater this GM's mix is running to everyone again.
+function resendRepeaters() {
+  const list = ownRepeaters();
+  if (list.length) emit({ action: "repeaters", list });
+}
+
+// GM: the repeaters a previous load of this tab started (S.page.prevId) or this
+// tab when it closes are gone; tell the others to drop them.
 function announceTab() {
   if (!game.user.isGM) return;
-  let prev = null;
-  try {
-    prev = window.sessionStorage.getItem(TAB_STORE);
-    window.sessionStorage.setItem(TAB_STORE, TAB_ID);
-  } catch {}
-  if (prev && prev !== TAB_ID) emit({ action: "tabGone", gone: prev });
+  const prev = S.page.prevId;
+  if (prev && prev !== S.page.id) emit({ action: "tabGone", gone: prev });
   // Best effort: the socket may already be closing.
   window.addEventListener("pagehide", (event) => {
-    if (!event.persisted) emit({ action: "tabGone", gone: TAB_ID });
+    if (!event.persisted) emit({ action: "tabGone", gone: S.page.id });
   });
 }
 
@@ -218,19 +219,57 @@ async function resolveLayer(msg) {
   return pad?.layers.find((l) => l.id === msg.layerId) ?? null;
 }
 
-// GM: delete a stopped module-created sound after its fade.
+// --- the mix GM's duties (S2) ---------------------------------------------------
+
+// Delete a stopped module-created sound after its fade (only on the mix GM's tab).
 function cleanupStopped(doc) {
-  if (!game.user.isGM || !doc) return;
-  if (!doc.parent?.getFlag?.(MODULE_ID, "managed")) return;
+  if (!game.user.isGM || !isOwnSound(doc)) return;
+  cleanupDuty?.trigger(doc);
+}
+
+function isOwnSound(doc) {
+  if (!doc?.parent?.getFlag?.(MODULE_ID, "managed")) return false;
   // Only sounds this module created (they carry a key flag) — a track the GM
   // added to the live-mix playlist by hand must not be deleted when stopped.
-  if (!doc.getFlag(MODULE_ID, "key")) return;
+  return !!doc.getFlag(MODULE_ID, "key");
+}
+
+// Scheduled deletes by sound: a stop heard while the role moved here and the
+// catch-up sweep can both reach the same sound; the later one replaces the earlier
+// (one delete, after the latest fade).
+const deleting = new Map();
+
+function deleteAfterFade(doc) {
+  window.clearTimeout(deleting.get(doc));
   // Re-check: the layer may have been re-toggled on during the fade, or the
-  // document already removed (by another GM / stopAll).
-  window.setTimeout(() => {
+  // document already removed (by stopAll).
+  deleting.set(doc, window.setTimeout(() => {
+    deleting.delete(doc);
     if (doc.playing || !doc.parent?.sounds.has(doc.id)) return;
     doc.delete().catch(() => {});
-  }, 700);
+  }, 700));
+}
+
+// A stopped sound's delayed delete is lost if the mix GM reloads, closes the tab or
+// leaves within its fade window (e.g. Stop all, then F5): the tab that becomes the
+// mix GM sweeps those leftovers once (idempotent). deleteAfterFade re-checks after
+// the fade, so a sound another GM is creating right now (created stopped, then
+// played) survives. A paused layer (playing:false + pausedTime) is kept for resume.
+function sweepStopped() {
+  for (const s of TAS.engine?.playlist?.sounds ?? []) {
+    if (!s.playing && !s.pausedTime && isOwnSound(s)) deleteAfterFade(s);
+  }
+}
+
+function wireMixDuties() {
+  S.role.define(MIX, "activeGM");
+  cleanupDuty = S.role.duty(MIX, { run: deleteAfterFade, catchUp: sweepStopped });
+  // Position saver: runs only while this tab is the mix GM, stops when it is not.
+  S.role.onChange(MIX, ({ mine }) => {
+    if (mine) TAS.engine?.startPositionSaver();
+    else TAS.engine?.stopPositionSaver();
+  });
+  if (S.role.isMineNow(MIX)) TAS.engine?.startPositionSaver();
 }
 
 // --- scene controls (the toolbar button) ------------------------------------
@@ -308,14 +347,14 @@ life.once("init", () => {
   installPathGuards();
   installAudioResolver();
   TAS.engine = new SoundPadEngine();
+  S = sync(MODULE_ID);
+  wireBus();
+  wireMixDuties();
 });
 
 life.once("ready", async () => {
-  wireSocket();
+  // The hello asking the GM(s) for the running repeaters goes out by itself (S4).
   announceTab();
-  // Ask the GM(s) for the repeaters already running (joined late or reloaded).
-  // A co-GM asks too: it mirrors the other GM's repeaters.
-  emit({ action: "sync" });
   try {
     const idx = await foundry.utils.fetchJsonWithTimeout(`${PADS_PATH}/index.json`);
     TAS.index = idx.pads ?? [];
@@ -350,17 +389,8 @@ life.once("ready", async () => {
   // players after the GM disconnects. Nothing else to restore.
   try {
     TAS.engine.initPlaylist();
-    TAS.engine.startPositionSaver(); // GM: keep pausedTime fresh for resume + re-sync
-    // A stopped sound's delayed delete (cleanupStopped) is lost if the GM reloads
-    // or closes the tab within its fade window (e.g. Stop all, then F5): sweep
-    // those leftovers once. cleanupStopped re-checks after the fade, so a sound
-    // another GM is creating right now (created stopped, then played) survives.
-    if (game.users.activeGM?.isSelf) {
-      for (const s of TAS.engine.playlist?.sounds ?? []) {
-        // A paused layer (playing:false + pausedTime) is kept for resume.
-        if (!s.playing && !s.pausedTime) cleanupStopped(s);
-      }
-    }
+    // The position saver and the sweep of stopped leftovers run on the mix GM's tab
+    // once it is known (wireMixDuties).
   } catch (err) {
     console.error(`${MODULE_ID} | could not init playlist`, err);
   }

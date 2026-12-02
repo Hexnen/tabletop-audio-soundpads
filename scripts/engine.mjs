@@ -85,7 +85,8 @@ export class SoundPadEngine {
   }
 
   /**
-   * GM-only: every 10s, write each playing layer's LIVE position into its
+   * One GM tab only (the mix GM, module.mjs wireMixDuties): every 10s, write each
+   * playing layer's LIVE position into its
    * PlaylistSound's `pausedTime`. Foundry resumes a playing sound from
    * `pausedTime` on reload, so this keeps the resume anchor fresh (otherwise it
    * stays 0 and every client restarts the track from the beginning). It also
@@ -106,6 +107,17 @@ export class SoundPadEngine {
         }
       }
     }, 10000);
+  }
+
+  /** Stop the position saver (this tab is no longer the mix GM). */
+  stopPositionSaver() {
+    if (!this.#posTimer) return;
+    window.clearInterval(this.#posTimer);
+    this.#posTimer = null;
+  }
+
+  get positionSaverRunning() {
+    return !!this.#posTimer;
   }
 
   get playlist() {
