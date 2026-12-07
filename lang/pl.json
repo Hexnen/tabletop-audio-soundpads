@@ -34,6 +34,8 @@
   "TAS.Settings.AudioSource.Local": "Lokalna kopia (zalecane)",
   "TAS.Settings.Broadcast.Name": "Transmisja do graczy",
   "TAS.Settings.Broadcast.Hint": "Gdy włączone, miks SoundPada MG odtwarza się na kliencie każdego połączonego gracza.",
+  "TAS.Settings.ChannelIcons.Name": "Ikony kanałów playlist",
+  "TAS.Settings.ChannelIcons.Hint": "Na liście playlist ikona dźwięku pokazuje jego kanał (muzyka, środowisko, interfejs) zamiast tej samej nuty dla wszystkich.",
   "TAS.SsDownload": "Audio Soundscape nie jest pobrane. W folderze tools/ uruchom:",
   "TAS.Search.Placeholder": "Szukaj dźwięków…",
   "TAS.Search.None": "Brak pasujących dźwięków.",

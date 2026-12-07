@@ -34,6 +34,8 @@
   "TAS.Settings.AudioSource.Local": "Local copy (recommended)",
   "TAS.Settings.Broadcast.Name": "Broadcast to players",
   "TAS.Settings.Broadcast.Hint": "When enabled, the GM's SoundPad mix is played on every connected player's client.",
+  "TAS.Settings.ChannelIcons.Name": "Playlist channel icons",
+  "TAS.Settings.ChannelIcons.Hint": "In the Playlists sidebar, show each sound's channel (music, environment, interface) as its icon instead of the same note for all.",
   "TAS.SsDownload": "Soundscape audio isn't downloaded. From tools/ run:",
   "TAS.Search.Placeholder": "Search sounds…",
   "TAS.Search.None": "No matching sounds.",

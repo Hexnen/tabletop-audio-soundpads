@@ -4,6 +4,7 @@ import { installAudioResolver, installPathGuards, migratePath, runPathMigration 
 import { sync } from "./shared/sync/index.mjs";
 import { isPackPad, loadPackPad } from "./packs.mjs";
 import { createLocalApi } from "./local-mix.mjs";
+import "./playlist-channel-icons.mjs"; // channel icons in the Playlists sidebar (own setting + hooks)
 
 export const MODULE_ID = "tabletop-audio-soundpads";
 const PADS_PATH = `modules/${MODULE_ID}/packs/pads`;
