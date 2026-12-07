@@ -19,6 +19,9 @@
  * else in the list (a folder, the empty space) it makes a new playlist named
  * after the group. The map ignores it (one sound per map point), with a hint.
  *
+ * A multi-hit sound (layer.sprites: "Shout x4") carries its segments as a flag and plays ONE random hit per play
+ * on a playlist and on the map, like on the pad (sprite-playback.mjs, wired from installSoundDrops).
+ *
  * Paths are always the LOCAL copy (a Tabletop Audio download in Data/, or the
  * pack module's own file): the CDN cannot be played from a document.
  *
@@ -28,8 +31,10 @@
 
 import { migratePath } from "./paths.mjs";
 import { FADE_MS, channelOf } from "./engine.mjs";
+import { installSpritePlayback, spriteFlags } from "./sprite-playback.mjs";
 
 export const GROUP_TYPE = "tas-group";
+const MODULE_ID = "tabletop-audio-soundpads";
 
 /** The local file of a layer (old audio-cache paths mapped), or null. */
 export function localPathOf(layer) {
@@ -46,15 +51,19 @@ export function playlistSoundData(layer, { gain, loop } = {}) {
   if (!path) return null;
   const repeat = !!(loop ?? layer.loop);
   const vol = Number(gain ?? layer.gain ?? 0.5);
-  return {
+  const hits = spriteFlags(layer, path);
+  const data = {
     name: String(layer.label || layer.id || path.split("/").pop()),
     path,
     channel: channelOf(layer),
     repeat,
     // Two decimals, as Foundry stores it (AlphaField step 0.01).
     volume: Math.round(Math.min(1, Math.max(0, Number.isFinite(vol) ? vol : 0.5)) * 100) / 100,
-    fade: repeat ? FADE_MS : 0
+    // No fade on hits: it would eat a short hit's attack (a repeating multi-hit sound starts every hit with it).
+    fade: repeat && !hits ? FADE_MS : 0
   };
+  if (hits) data.flags = { [MODULE_ID]: hits };
+  return data;
 }
 
 /** Foundry drag data of one sound, or null when it cannot be dragged. */
@@ -121,6 +130,7 @@ function dropData(event) {
  * `getPad(padId)` loads a group, `hasLocal(padId)` says whether its files exist locally.
  */
 export function installSoundDrops({ getPad, hasLocal, moduleId }) {
+  installSpritePlayback();
   const wired = new WeakSet();
   Hooks.on("renderPlaylistDirectory", (app, element) => {
     const root = element instanceof HTMLElement ? element : app.element;

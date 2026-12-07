@@ -14,6 +14,7 @@
 
 import { migratePath } from "./paths.mjs";
 import { makeSound } from "./local-mix.mjs";
+import { pickSprite } from "./sprite-playback.mjs";
 
 const MODULE_ID = "tabletop-audio-soundpads";
 export const FADE_MS = 600;
@@ -488,7 +489,7 @@ export class SoundPadEngine {
     const play = { loop: false, volume: vol };
     let entry;
     if (Array.isArray(layer.sprites) && layer.sprites.length) {
-      const seg = layer.sprites[Math.floor(Math.random() * layer.sprites.length)];
+      const seg = pickSprite(layer.sprites);
       play.offset = seg.offset;
       sound.play(play);
       entry = { sound, padId, layerId: layer.id, offset: seg.offset, duration: seg.duration };
