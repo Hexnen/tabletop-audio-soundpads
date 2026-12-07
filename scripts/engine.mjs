@@ -16,7 +16,7 @@ import { migratePath } from "./paths.mjs";
 import { makeSound } from "./local-mix.mjs";
 
 const MODULE_ID = "tabletop-audio-soundpads";
-const FADE_MS = 600;
+export const FADE_MS = 600;
 /** Longest a loop toggle may hold the toggle queue (create + playSound round-trips). */
 const TOGGLE_TIMEOUT_MS = 10000;
 // Seconds before a non-looping track's end fade-out in which the position saver stays away.

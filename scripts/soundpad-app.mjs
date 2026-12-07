@@ -1,5 +1,6 @@
 import { MODULE_ID, TAS, emit, getSetting, SOUNDSCAPE_PAD } from "./module.mjs";
 import { buildEntries, buildGroupEntries, makeEntry, normalize, searchSounds, trailText } from "./sound-search.mjs";
+import { groupDragData, localPathOf, setDragData, soundDragData } from "./drag.mjs";
 import { availableSources, loadSections, loadSourceIndex, probeInstalled, sourceById, sourceGroupEntries } from "./packs.mjs";
 
 /** Picker tab id of a sound pack ("pack-psfx"); the other tabs are "all", "pads" and "soundscapes". */
@@ -237,11 +238,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
   #tileFor(padId, l) {
     const active = TAS.engine.isActive(padId, l.id);
     const looped = this.#isLooped(padId, l);
-    // Sliders work in Foundry's perceptual "input" space so they read the
-    // same as the native "currently playing" sliders. While playing, reflect
-    // the live (document-synced) value; otherwise the desired/default.
-    const liveVol = active ? TAS.engine.getVolume(padId, l.id) : null;
-    const vol = liveVol ?? this.#volumes.get(this.#lk(padId, l.id)) ?? this.#toInput(l.gain ?? 0.5);
+    const vol = this.#tileVolume(padId, l);
     return {
       ...l,
       active,
@@ -258,6 +255,22 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
       // cleared by Stop all / the now-playing drawer).
       repeatSec: TAS.engine.getRepeatInterval(padId, l.id)
     };
+  }
+
+  /**
+   * A tile's volume in Foundry's perceptual "input" space (sliders read the same
+   * as the native "currently playing" sliders). While playing, the live
+   * (document-synced) value; otherwise the desired/default.
+   */
+  #tileVolume(padId, l) {
+    const liveVol = TAS.engine.isActive(padId, l.id) ? TAS.engine.getVolume(padId, l.id) : null;
+    return liveVol ?? this.#volumes.get(this.#lk(padId, l.id)) ?? this.#toInput(l.gain ?? 0.5);
+  }
+
+  /** The layer behind a rendered tile: a search result's, else its (loaded) pad's. */
+  #layerOf(padId, layerId) {
+    return this.#searchLayers.get(this.#lk(padId, layerId))
+      ?? TAS.padCache.get(padId)?.layers?.find((l) => l.id === layerId) ?? null;
   }
 
   /**
@@ -499,6 +512,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
       this.#applySsSearch(); // re-apply after a (genre) re-render
     }
     this.#wireSearch();
+    this.#wireDrag();
 
     // Decode this pad's audio up front so the first click on any tile is
     // instant (otherwise the first play stalls while the file is decoded).
@@ -580,6 +594,47 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
           game.audio.create({ src, singleton: true }).load().catch(() => {});
         } catch {}
       }, { once: true });
+    }
+  }
+
+  /**
+   * Drag out (drag.mjs): a tile or a soundscape card as one PlaylistSound (onto a
+   * playlist or the map), a group card (SoundPad, pack playlist or folder) as the
+   * whole group (onto the Playlists sidebar). Only sounds with local files drag.
+   * A tile carries what it shows: its volume and loop mode.
+   */
+  #wireDrag() {
+    for (const tile of this.element.querySelectorAll(".tas-tile[data-layer-id]")) {
+      const padId = this.#padOf(tile);
+      const layer = this.#layerOf(padId, tile.dataset.layerId);
+      if (!layer || !localPathOf(layer) || !TAS.hasLocal(padId)) continue;
+      tile.draggable = true;
+      // Holding the volume slider or the repeat dropdown must not drag the tile.
+      for (const ctl of tile.querySelectorAll("input, select")) {
+        ctl.addEventListener("pointerdown", () => {
+          tile.draggable = false;
+          window.addEventListener("pointerup", () => { tile.draggable = true; }, { once: true });
+        });
+      }
+      tile.addEventListener("dragstart", (ev) => {
+        const gain = foundry.audio.AudioHelper.inputToVolume(this.#tileVolume(padId, layer));
+        setDragData(ev, soundDragData(layer, { gain, loop: this.#isLooped(padId, layer) }));
+      });
+    }
+    for (const card of this.element.querySelectorAll(".tas-pad-card[data-action=openPad][data-pad-id]")) {
+      const padId = card.dataset.padId;
+      if (!TAS.hasLocal(padId)) continue;
+      card.draggable = true;
+      card.addEventListener("dragstart", (ev) => {
+        setDragData(ev, groupDragData(padId, card.querySelector(".tas-pad-name")?.textContent.trim()));
+      });
+    }
+    for (const card of this.element.querySelectorAll(".tas-pad-card[data-action=playSoundscape][data-num]")) {
+      const track = TAS.soundscapes?.tracks.find((t) => t.num === Number(card.dataset.num));
+      const data = track && track.downloaded !== false ? soundDragData(TAS.soundscapeLayer(track)) : null;
+      if (!data) continue;
+      card.draggable = true;
+      card.addEventListener("dragstart", (ev) => setDragData(ev, data));
     }
   }
 

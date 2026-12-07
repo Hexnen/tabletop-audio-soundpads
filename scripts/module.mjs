@@ -4,6 +4,7 @@ import { installAudioResolver, installPathGuards, migratePath, runPathMigration 
 import { sync } from "./shared/sync/index.mjs";
 import { isPackPad, loadPackPad } from "./packs.mjs";
 import { createLocalApi } from "./local-mix.mjs";
+import { installSoundDrops } from "./drag.mjs";
 import "./playlist-channel-icons.mjs"; // channel icons in the Playlists sidebar (own setting + hooks)
 
 export const MODULE_ID = "tabletop-audio-soundpads";
@@ -82,6 +83,10 @@ export const TAS = {
   },
   preferLocal() {
     return getSetting("audioSource") === "local";
+  },
+  /** Whether a group's sounds exist as local files (a pack's own files always do; a Tabletop Audio pad once downloaded). */
+  hasLocal(padId) {
+    return isPackPad(padId) || this.index.find((p) => p.id === padId)?.downloaded !== false;
   },
   canBroadcast() {
     return game.user.isGM && getSetting("broadcast");
@@ -358,6 +363,7 @@ life.once("init", () => {
   installLockedCreateGuard();
   installPathGuards();
   installAudioResolver();
+  installSoundDrops({ getPad: (padId) => TAS.getPad(padId), hasLocal: (padId) => TAS.hasLocal(padId), moduleId: MODULE_ID });
   TAS.engine = new SoundPadEngine();
   S = sync(MODULE_ID);
   wireBus();
