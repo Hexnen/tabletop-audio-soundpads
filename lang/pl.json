@@ -99,6 +99,7 @@
   "TAS.Info.Partner.mapsOff": "dźwięki pogody wyłączone",
   "TAS.Info.Partner.filtersName": "Moinen's Sound Filters",
   "TAS.Info.Partner.filters": "Jego filtry (pasek globalny) obejmują też jednorazowe dźwięki, powtórzenia i lokalny miks SoundPadów.",
+  "TAS.Info.Partner.ui": "Gra krótkie dźwięki interfejsu (z zainstalowanych paczek) dla osoby, która działa w jego oknach.",
   "TAS.Info.PlayerNote": "Przełączniki świata zmienia tylko MG; twój jest przełącznik ikon kanałów.",
   "TAS.Info.Resources": "Zasoby",
   "TAS.Info.Builtin": "Wbudowane",
@@ -115,6 +116,10 @@
   "TAS.Info.ScopeClientTip": "Tylko dla ciebie, w tej przeglądarce.",
   "TAS.Info.Switch.localApi": "Lokalny miks dla innych modułów. Wył.: ich dźwięki milkną, a one pokazują go jako niedostępny.",
   "TAS.Info.Switch.soundFilters": "Kieruj jednorazowe dźwięki, powtórzenia i lokalny miks SoundPadów przez filtry. Wył.: grają bez filtrów (pętle obsługuje sam Sound Filters).",
+  "TAS.Info.Switch.ui": "Dźwięki interfejsu tego modułu, słyszy je tylko działająca osoba (jej głośność Interfejsu). Wył.: cisza dla wszystkich.",
+  "TAS.Info.CueVolumes": "Głośność każdego dźwięku",
+  "TAS.Info.CueVolumesTip": "Tylko twoja, w tej przeglądarce (te dźwięki słyszy tylko osoba, która działa). 100% = domyślna modułu.",
+  "TAS.Info.CueReset": "Domyślna (100%)",
   "TAS.Info.Switch.channelIcons": "Na pasku Playlist kanał każdego dźwięku jako jego ikona.",
   "TAS.Info.SwitchFailed": "SoundPads: nie udało się zmienić przełącznika. Szczegóły w konsoli."
 }

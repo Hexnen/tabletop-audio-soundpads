@@ -10,6 +10,9 @@
  *   soundFilters   Moinen's Sound Filters on the sounds SoundPads makes itself (one-shots, repeaters, the local mix). WORLD: the GM's
  *                  filter is heard by everyone, so one seat silently skipping it would break "everyone hears the same".
  *                  (Loops are PlaylistSounds: Sound Filters handles those itself, this switch does not reach them.)
+ *   ui:<module>    a module's interface sounds (api.ui, ui-sounds.mjs; e.g. invincible-plus-ultra's sheet sounds), one switch per
+ *                  registered module, listed only once that module registered (addPartner below). WORLD: the GM decides for
+ *                  the table whether the integration sounds at all; each seat's own loudness is its Interface volume.
  *   channelIcons   the Playlists sidebar's channel icons: the EXISTING client setting (playlist-channel-icons.mjs), shown here
  *                  too. CLIENT: pure decoration of one person's sidebar.
  *
@@ -46,6 +49,29 @@ export function changedKeys(before, after) {
   const keys = new Set([...Object.keys(before ?? {}), ...Object.keys(after ?? {})]);
   return [...keys].filter((k) => isOn(before, k) !== isOn(after, k));
 }
+
+/* --- registered partners: modules that announce themselves at run time (api.ui.register, ui-sounds.mjs) -------------------------
+   A partner row of the help (?) and gear windows that is not written into PARTNERS (integration-rows.mjs): a game system's module
+   registers its interface sounds and appears with its own WORLD switch (key "ui:<module id>", stored like every other switch: only an
+   off is kept, so a new one is on). Its words come from the registering module, already in the user's language. */
+export const UI_KEY = "ui:";
+export const uiKey = (owner) => `${UI_KEY}${owner}`;
+const REGISTERED = new Map();      // key -> partner
+
+/** Add (or replace) a registered partner: { id (its module id), key, name, use, icon, switchHint } (missing words get defaults). */
+export function addPartner(p) {
+  if (!p || typeof p.key !== "string" || typeof p.id !== "string") return null;
+  const row = Object.freeze({
+    id: p.id, key: p.key,
+    name: String(p.name || p.id), use: String(p.use || "TAS.Info.Partner.ui"),
+    icon: String(p.icon || "fa-solid fa-hand-pointer"), switchHint: String(p.switchHint || "TAS.Info.Switch.ui")
+  });
+  REGISTERED.set(row.key, row);
+  try { globalThis.Hooks?.callAll("tabletopAudioIntegrationsChanged", [row.key]); } catch {}
+  return row;
+}
+/** The registered partners, in registration order. */
+export const registeredPartners = () => [...REGISTERED.values()];
 
 /** Every switch, in display order: [{ key, kind: "pack"|"service"|"client", scope: "world"|"client", sourceId? }]. */
 export function switchList(sources) {

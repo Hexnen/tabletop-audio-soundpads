@@ -99,6 +99,7 @@
   "TAS.Info.Partner.mapsOff": "weather sounds off",
   "TAS.Info.Partner.filtersName": "Moinen's Sound Filters",
   "TAS.Info.Partner.filters": "Its filters (the global bar) also reach the SoundPads one-shots, repeats and the local mix.",
+  "TAS.Info.Partner.ui": "Plays short interface sounds (from installed sound packs) for the user who acts on its windows.",
   "TAS.Info.PlayerNote": "Only the GM changes the world switches; yours is the channel icons switch.",
   "TAS.Info.Resources": "Resources",
   "TAS.Info.Builtin": "Built in",
@@ -115,6 +116,10 @@
   "TAS.Info.ScopeClientTip": "Only for you, in this browser.",
   "TAS.Info.Switch.localApi": "Local mix service for other modules. Off: their sounds stop and they show it unavailable.",
   "TAS.Info.Switch.soundFilters": "Put the SoundPads one-shots, repeats and local mix on the filters. Off: they stay unfiltered (loops follow Sound Filters itself).",
+  "TAS.Info.Switch.ui": "Interface sounds of this module, heard only by the user who acts (their Interface volume). Off: silent for everyone.",
+  "TAS.Info.CueVolumes": "Volume of each sound",
+  "TAS.Info.CueVolumesTip": "Yours only, in this browser (only the person who acts hears these sounds). 100% = the module's default.",
+  "TAS.Info.CueReset": "Back to the default (100%)",
   "TAS.Info.Switch.channelIcons": "In the Playlists sidebar, each sound's channel as its icon.",
   "TAS.Info.SwitchFailed": "SoundPads: could not change that switch. See the console."
 }

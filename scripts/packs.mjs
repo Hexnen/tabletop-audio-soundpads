@@ -531,6 +531,22 @@ export function packState(source, look) {
 
 // --- Foundry glue ---------------------------------------------------------------
 
+/** id -> Promise<bool>: is that module's folder on the server (one HEAD of its module.json per session, cached). */
+const onServer = new Map();
+
+/**
+ * Is a module on the server at all, active or not: game.modules knows the installed ones of this system; a module made for another
+ * game system (WFRP4e Sounds) is not in it, so its module.json is asked for once. Never rejects. Also used by ui-sounds.mjs (a cue's pack).
+ */
+export function moduleOnServer(id) {
+  if (game.modules.get(id)) return Promise.resolve(true);
+  if (!onServer.has(id)) {
+    const route = globalThis.foundry?.utils?.getRoute ?? ((p) => p);
+    onServer.set(id, fetch(route(`modules/${id}/module.json`), { method: "HEAD" }).then((res) => res.ok).catch(() => false));
+  }
+  return onServer.get(id);
+}
+
 /** id -> true/false: modules of `installed` sources found on the server (probeInstalled). */
 const installedFound = new Map();
 let installedProbe = null;
@@ -542,13 +558,7 @@ let installedProbe = null;
  */
 export function probeInstalled() {
   installedProbe ??= Promise.all(PACK_SOURCES.filter((s) => s.installed).flatMap((s) => s.modules).map(async (id) => {
-    if (game.modules.get(id)) return installedFound.set(id, true);
-    try {
-      const res = await fetch(foundry.utils.getRoute(`modules/${id}/module.json`), { method: "HEAD" });
-      installedFound.set(id, res.ok);
-    } catch {
-      installedFound.set(id, false);
-    }
+    installedFound.set(id, await moduleOnServer(id));
   }));
   return installedProbe;
 }
@@ -581,12 +591,7 @@ export function probeModules() {
     await Promise.all(PACK_SOURCES.flatMap((s) => s.modules).map(async (id) => {
       if (game.modules.get(id) || installedFound.get(id)) return moduleFound.set(id, true);
       if (installedFound.has(id)) return moduleFound.set(id, false);
-      try {
-        const res = await fetch(foundry.utils.getRoute(`modules/${id}/module.json`), { method: "HEAD" });
-        moduleFound.set(id, res.ok);
-      } catch {
-        moduleFound.set(id, false);
-      }
+      moduleFound.set(id, await moduleOnServer(id));
     }));
   })();
   return moduleProbe;

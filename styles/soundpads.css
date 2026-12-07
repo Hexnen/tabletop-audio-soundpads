@@ -781,6 +781,35 @@
   /* Foundry's dark checkbox fill (#302831) vanishes on these rows */
   --checkbox-background-color: #4a4a57;
 }
+/* per-cue volumes of a module's interface sounds (ui-sounds.mjs), under its row in the gear */
+.tas-info .tas-cue-vols {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: -2px 0 2px 34px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: #1d1d24;
+  border: 1px solid #2f2f39;
+}
+.tas-info .tas-cue-vols.switched-off { opacity: 0.6; }
+.tas-info .tas-cue-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: #cfc9bc; }
+.tas-info .tas-cue-vol { display: grid; grid-template-columns: minmax(90px, 9em) 1fr 3.2em 24px; align-items: center; gap: 8px; }
+.tas-info .tas-cue-name { font-size: 12px; color: #f3efe6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tas-info input.tas-cue-range { width: 100%; margin: 0; accent-color: #c8a24a; }
+.tas-info .tas-cue-pct { font-size: 11px; color: #cfc9bc; text-align: right; font-variant-numeric: tabular-nums; }
+.tas-info button.tas-cue-reset {
+  width: 24px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  font-size: 10.5px;
+  line-height: 18px;
+  background: #2a2a33;
+  border: 1px solid #44444f;
+  color: #e9e6df;
+}
+.tas-info button.tas-cue-reset:disabled { opacity: 0.35; }
 .tas-info button.tas-count {
   display: inline-flex;
   align-items: center;

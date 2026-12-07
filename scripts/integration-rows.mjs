@@ -57,9 +57,12 @@ export function ttaSummary(index, soundscapes) {
  * The partner modules' rows. `state(id)` -> "active" | "installed" | "missing"; `on(key)` the switch; `extra(id)` an optional
  * detail key (moinen-maps: whether its weather sounds are on).
  */
-export function partnerRows({ state, on, extra = () => null }) {
-  return PARTNERS.map((p) => {
+export function partnerRows({ state, on, extra = () => null, registered = [], cues = () => null }) {
+  // `cues(partner)`: a registered partner's per-cue volume rows (ui-sounds.mjs uiCueRows), or null
+  // `registered`: the partners that announced themselves at run time (integrations.mjs addPartner), after the written ones
+  const known = new Set(PARTNERS.map((p) => p.key));
+  return [...PARTNERS, ...registered.filter((p) => !known.has(p.key))].map((p) => {
     const st = state(p.id);
-    return { ...p, state: st, statusKey: statusKey(st), switchHint: `TAS.Info.Switch.${p.key}`, on: on(p.key), detail: st === "active" ? extra(p.id) : null };
+    return { ...p, state: st, statusKey: statusKey(st), switchHint: p.switchHint ?? `TAS.Info.Switch.${p.key}`, on: on(p.key), detail: st === "active" ? extra(p.id) : null, cues: cues(p) ?? null };
   });
 }

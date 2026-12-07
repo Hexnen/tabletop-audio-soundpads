@@ -7,7 +7,8 @@
  */
 
 import { PACK_SOURCES, knownCounts, loadSections, loadSourceIndex, probeModules, sourceById, sourceStatus } from "./packs.mjs";
-import { MODULE_ID, integrationOn, setIntegration } from "./integrations.mjs";
+import { MODULE_ID, UI_KEY, integrationOn, registeredPartners, setIntegration } from "./integrations.mjs";
+import { UI, setCueVolume, uiCueRows } from "./ui-sounds.mjs";
 import { packRows, partnerRows, ttaSummary } from "./integration-rows.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -35,7 +36,8 @@ function baseContext() {
     isGM: !!game.user?.isGM,
     tta: ttaSummary(TAS?.index, TAS?.soundscapes),
     packs: packRows(PACK_SOURCES, { status: sourceStatus, counts: knownCounts, on: integrationOn }),
-    partners: partnerRows({ state: partnerState, on: integrationOn, extra: partnerDetail }),
+    partners: partnerRows({ state: partnerState, on: integrationOn, extra: partnerDetail, registered: registeredPartners(),
+      cues: (p) => (p.key.startsWith(UI_KEY) ? uiCueRows(p.id) : null) }),
     channelIcons: integrationOn("channelIcons")
   };
 }
@@ -89,7 +91,7 @@ export class GearWindow extends InfoWindow {
     classes: ["tabletop-audio-soundpads", "tas-info"],
     window: { title: "TAS.Info.GearTitle", icon: "fa-solid fa-gear", resizable: true },
     position: { width: 600, height: 640 },
-    actions: { count: GearWindow.#onCount }
+    actions: { count: GearWindow.#onCount, cueReset: GearWindow.#onCueReset }
   };
   static PARTS = { main: { template: "modules/tabletop-audio-soundpads/templates/gear.hbs", scrollable: [""] } };
 
@@ -107,6 +109,11 @@ export class GearWindow extends InfoWindow {
     super._onRender(context, options);
     for (const input of this.element.querySelectorAll("input.tas-switch[data-key]")) {
       input.addEventListener("change", (event) => this.#onSwitch(event));
+    }
+    // a cue's volume (client): live while dragging, the cue itself plays once when let go (hear the new loudness)
+    for (const range of this.element.querySelectorAll("input.tas-cue-range[data-cue]")) {
+      range.addEventListener("input", (event) => this.#onCueVolume(event.currentTarget, false));
+      range.addEventListener("change", (event) => this.#onCueVolume(event.currentTarget, true));
     }
     // The group count of every usable pack is cheap (an index or one folder listing): ask once, show when in.
     if (!this.#sectionsAsked) {
@@ -130,6 +137,23 @@ export class GearWindow extends InfoWindow {
     }
     // A client switch fires no world hook: show it now. (A world one re-renders through the hook.)
     if (!world && this.rendered) this.render();
+  }
+
+  #onCueVolume(range, done) {
+    const name = range.dataset.cue, pct = Math.round(Number(range.value) || 0);
+    setCueVolume(name, pct / 100);
+    const row = range.closest(".tas-cue-vol");
+    const out = row?.querySelector(".tas-cue-pct");
+    if (out) out.textContent = `${pct}%`;
+    const reset = row?.querySelector(".tas-cue-reset");
+    if (reset) reset.disabled = pct === 100;
+    if (done) UI.play(name);
+  }
+
+  /** A cue's volume back to its module's default (100%). */
+  static async #onCueReset(event, target) {
+    await setCueVolume(target.dataset.cue, 1);
+    this.render();
   }
 
   /** Count a pack's sounds: its whole search index (names and paths only, nothing is decoded). */

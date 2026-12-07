@@ -7,6 +7,7 @@ import { createLocalApi, closeAllMixes, setFiltersGate } from "./local-mix.mjs";
 import { integrationOn, registerIntegrationSetting } from "./integrations.mjs";
 import { installSoundDrops } from "./drag.mjs";
 import "./playlist-channel-icons.mjs"; // channel icons in the Playlists sidebar (own setting + hooks)
+import "./ui-sounds.mjs"; // api.ui: interface sounds other modules (a game system's sheets) play for the user who acted
 
 export const MODULE_ID = "tabletop-audio-soundpads";
 const PADS_PATH = `modules/${MODULE_ID}/packs/pads`;

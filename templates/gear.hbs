@@ -55,6 +55,23 @@
       <input type="checkbox" class="tas-switch" data-key="{{this.key}}" data-scope="world" {{#if this.on}}checked{{/if}}
              {{#unless @root.isGM}}disabled{{/unless}} aria-label="{{localize this.name}}">
     </div>
+    {{#if this.cues.length}}
+    <div class="tas-cue-vols {{#unless this.on}}switched-off{{/unless}}" data-partner-cues="{{this.id}}">
+      <div class="tas-cue-head">
+        <span>{{localize "TAS.Info.CueVolumes"}}</span>
+        <span class="tas-scope" data-tooltip="{{localize 'TAS.Info.CueVolumesTip'}}">{{localize "TAS.Info.ScopeClient"}}</span>
+      </div>
+      {{#each this.cues}}
+      <div class="tas-cue-vol" data-cue="{{this.name}}">
+        <span class="tas-cue-name">{{this.label}}</span>
+        <input type="range" class="tas-cue-range" min="0" max="200" step="5" value="{{this.pct}}" data-cue="{{this.name}}" aria-label="{{this.label}}">
+        <output class="tas-cue-pct">{{this.pct}}%</output>
+        <button type="button" class="tas-cue-reset" data-action="cueReset" data-cue="{{this.name}}" {{#if this.isDefault}}disabled{{/if}}
+                data-tooltip="{{localize 'TAS.Info.CueReset'}}" aria-label="{{localize 'TAS.Info.CueReset'}}"><i class="fa-solid fa-rotate-left"></i></button>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
     {{/each}}
     <div class="tas-info-row {{#unless channelIcons}}switched-off{{/unless}}" data-switch="channelIcons">
       <i class="tas-info-icon fa-solid fa-tree fa-fw"></i>
