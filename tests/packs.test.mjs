@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import {
   PACK_SOURCES, sourceById, packPadId, parsePadId, isPackPad, hashId, prettify,
-  isAudioFile, folderPad, playlistPad, playlistSections, splitName
+  isAudioFile, folderPad, playlistPad, playlistSections, splitName, folderSections, joinPath, bareNameFixer
 } from "../scripts/packs.mjs";
 
 const MODULES = new URL("../../", import.meta.url);
@@ -18,7 +18,8 @@ test("every pack source is complete and ids are unique", () => {
     assert.ok(/^[a-z0-9]+$/.test(s.id), s.id);
     assert.ok(s.modules.length && s.label && s.icon && s.credit && s.channel);
     assert.ok(["playlists", "folders"].includes(s.kind));
-    if (s.kind === "folders") assert.ok(s.root);
+    // "" = the module folder itself (SoundFx Library); never a leading/trailing slash.
+    if (s.kind === "folders") assert.ok(typeof s.root === "string" && !/^\/|\/$/.test(s.root), s.id);
   }
   for (const key of PACK_SOURCES.map((s) => s.credit)) {
     for (const lang of ["en", "pl"]) {
@@ -94,6 +95,17 @@ test("playlistSections: one section per pack and compendium folder", () => {
   assert.equal(sections[1].groups[0].padId, "pk:ivan:ivan-duch-music-packs.music:p3");
 });
 
+test("playlistSections: a folder holding only a same-named playlist joins the pack section, in folder order", () => {
+  const folders = new Map([["f1", { name: "Steel & Fury", sort: 200 }], ["f2", { name: "Taverns & Trails", sort: 100 }], ["f3", { name: "Battle", sort: 300 }]]);
+  const sections = playlistSections("minstrel", [{
+    collection: "m.playlists", title: "Playlists", folders,
+    index: [{ _id: "a", name: "Steel & Fury", folder: "f1" }, { _id: "b", name: "Taverns & Trails", folder: "f2" },
+      { _id: "c", name: "War", folder: "f3" }]
+  }]);
+  assert.deepEqual(sections.map((s) => s.title), ["Playlists", "Playlists › Battle"]);
+  assert.deepEqual(sections[0].groups.map((g) => g.name), ["Taverns & Trails", "Steel & Fury"]);
+});
+
 test("splitName / splitNames sections (Ivan Duch's \"Moods_calm\" names)", () => {
   assert.deepEqual(splitName("02 Loops_Peaceful"), { section: "Loops", name: "Peaceful" });
   assert.deepEqual(splitName("01 Ambiances"), { section: "Ambiances", name: "Ambiances" });
@@ -115,6 +127,77 @@ test("GAB loop pattern: ambience playlists and '... Loop NN' sounds loop by defa
   const amb = playlistPad(gab, { padId: "pk:gab:p:2", name: "Ambiences Lisbon", sounds });
   assert.deepEqual(amb.layers.map((l) => l.type), ["loop", "loop"]);
   assert.equal(playlistPad(gab, { padId: "pk:gab:p:3", name: "Trains", sounds: [{ _id: "t", name: "Floop Door", path: "x" }] }).layers[0].loop, false);
+});
+
+test("joinPath drops an empty root", () => {
+  assert.equal(joinPath("modules/soundfxlibrary", "", "Combat"), "modules/soundfxlibrary/Combat");
+  assert.equal(joinPath("modules/ggg", "assets/sounds", "ovani-sounds/Air"), "modules/ggg/assets/sounds/ovani-sounds/Air");
+});
+
+test("folderSections: depth 1 skips ignored folders; depth 2 makes an author section, a lone folder is its own group", () => {
+  const sfx = folderSections(sourceById("sfxlib"), "soundfxlibrary",
+    [{ name: "Town" }, { name: "lang" }, { name: "Combat" }]);
+  assert.equal(sfx.length, 1);
+  assert.deepEqual(sfx[0].groups.map((g) => g.name), ["Combat", "Town"]);
+  assert.equal(sfx[0].groups[0].padId, "pk:sfxlib:soundfxlibrary/Combat");
+  const ggg = folderSections(sourceById("ggg"), "ggg", [
+    { name: "ovani-sounds", subs: ["Magic II", "Air"] },
+    { name: "Frostnox", subs: [] }
+  ]);
+  assert.deepEqual(ggg.map((s) => s.title), ["Frostnox", "Ovani Sounds"]);
+  assert.deepEqual(ggg[0].groups.map((g) => g.padId), ["pk:ggg:ggg/Frostnox"]);
+  assert.deepEqual(ggg[1].groups.map((g) => g.name), ["Air", "Magic II"]);
+  assert.deepEqual(parsePadId(ggg[1].groups[1].padId), { sourceId: "ggg", groupKey: "ggg/ovani-sounds/Magic II" });
+});
+
+test("folder loopMatch: SoundFx Library Loops/ and GGG '... Loop' files loop by default", () => {
+  const sfx = folderPad(sourceById("sfxlib"), {
+    padId: "pk:sfxlib:soundfxlibrary/Nature", name: "Nature", base: "modules/soundfxlibrary/Nature",
+    files: ["Loops/Rain.ogg", "Single/Thunder.ogg"]
+  });
+  assert.deepEqual(sfx.layers.map((l) => [l.category, l.type, l.loop]), [["Loops", "loop", true], ["Single", "oneshot", false]]);
+  const named = folderPad(sourceById("sfxlib"), { padId: "pk:sfxlib:x/N", name: "N", base: "b", files: ["Loops/Forest Day/forest-day-1.mp3", "Loops/Ocean/surf-2.mp3"] });
+  assert.deepEqual(named.layers.map((l) => l.label), ["Forest Day 1", "Ocean Surf 2"]);
+  const ggg = folderPad(sourceById("ggg"), {
+    padId: "pk:ggg:ggg/ovani-sounds/Air", name: "Air", base: "modules/ggg/assets/sounds/ovani-sounds/Air",
+    files: ["Ghostly/Hollow Wind High Loop.ogg", "Magic/Air_Loop_B.ogg", "Magic/Gust Floop.ogg", "Magic/Loopy.ogg"]
+  });
+  // Sorted: Hollow Wind High Loop, Air_Loop_B, Gust Floop, Loopy.
+  assert.deepEqual(ggg.layers.map((l) => l.loop), [true, true, false, false]);
+  assert.ok(ggg.layers.every((l) => l.channel === "environment"));
+});
+
+test("music packs: ambience playlists (Michael Ghelfi) become looping beds on the Environment bus", () => {
+  const src = sourceById("ghelfi");
+  const sounds = [{ _id: "a", name: "Jungle", path: "modules/michaelghelfi/ambience/Jungle.ogg", repeat: true, volume: 0.35 }];
+  const amb = playlistPad(src, { padId: "pk:ghelfi:p:1", name: "Michael Ghelfi Ambience", sounds });
+  assert.deepEqual([amb.layers[0].type, amb.layers[0].loop, amb.layers[0].channel, amb.layers[0].gain], ["loop", true, "environment", 0.35]);
+  const mus = playlistPad(src, { padId: "pk:ghelfi:p:2", name: "Michael Ghelfi Music", sounds });
+  assert.deepEqual([mus.layers[0].type, mus.layers[0].channel], ["music", "music"]);
+});
+
+test("Hammer Home: location ambiences loop on the Environment bus at a usable volume", () => {
+  const pad = playlistPad(sourceById("hammerhome"), {
+    padId: "pk:hammerhome:p:1", name: "Hammer Home",
+    sounds: [{ _id: "a", name: "Docks Of Hammer Home", path: "x/docks.ogg", repeat: false, volume: 0.04 }]
+  });
+  assert.deepEqual([pad.layers[0].type, pad.layers[0].loop, pad.layers[0].gain, pad.layers[0].channel], ["loop", true, 0.5, "environment"]);
+});
+
+test("a bare sound file name is resolved into the folder of the playlist's other sounds", () => {
+  const sounds = [
+    { _id: "a", name: "A", path: "modules/adventuremusic/backgrounds/A.mp3" },
+    { _id: "b", name: "B", path: "modules/adventuremusic/backgrounds/B.mp3" },
+    { _id: "c", name: "Something Below", path: "Something%20Below.mp3" }
+  ];
+  const pad = playlistPad(sourceById("advmusic"), { padId: "pk:advmusic:p:1", name: "Background", sounds });
+  assert.equal(pad.layers.find((l) => l.id === "ps_c").local, "modules/adventuremusic/backgrounds/Something%20Below.mp3");
+  assert.equal(bareNameFixer([{ path: "x.ogg" }])("x.ogg"), "x.ogg");   // nothing to go by: unchanged
+});
+
+test("only WFRP4e Sounds is shown while merely installed, and only folder packs may be", () => {
+  assert.deepEqual(PACK_SOURCES.filter((s) => s.installed).map((s) => s.id), ["wfrp"]);
+  assert.ok(PACK_SOURCES.filter((s) => s.installed).every((s) => s.kind === "folders"));
 });
 
 // --- installed packs (skipped when a pack is not installed next to this module) ---
@@ -161,3 +244,54 @@ test("installed Game Audio Bundles: every playlist's sounds point at files in th
   // Reported, not failed: a broken path in a third-party pack is the pack's bug.
   if (missing.length) console.log(`GAB: ${missing.length} of ${sounds} sound paths have no file, e.g. ${missing.slice(0, 3).join(" | ")}`);
 });
+
+const AUDIO_ROOT = join(modPath("psfx"), "..", "..");   // Data/: pad paths are relative to it
+const subDirs = (dir) => readdirSync(dir).filter((n) => statSync(join(dir, n)).isDirectory());
+
+// Every installed folder pack: list it the way loadSections does, build every group's pad, check the files.
+for (const src of PACK_SOURCES.filter((s) => s.kind === "folders" && s.id !== "psfx")) {
+  const mod = src.modules[0];
+  test(`installed ${src.label}: every group builds a pad whose files exist`, { skip: !existsSync(modPath(mod)) }, () => {
+    const root = join(modPath(mod), src.root);
+    const tops = subDirs(root).map((name) => ({ name, subs: (src.depth ?? 1) >= 2 ? subDirs(join(root, name)) : [] }));
+    let total = 0;
+    for (const sec of folderSections(src, mod, tops)) {
+      for (const g of sec.groups) {
+        const group = parsePadId(g.padId).groupKey.split("/").slice(1).join("/");
+        const base = joinPath(`modules/${mod}`, src.root, group);
+        const pad = folderPad(src, { padId: g.padId, name: g.name, base, files: walk(join(root, group)) });
+        assert.ok(pad.layers.length, `${g.padId}: no sounds`);
+        assert.equal(new Set(pad.layers.map((l) => l.id)).size, pad.layers.length, `${g.padId}: duplicate layer ids`);
+        for (const l of pad.layers) assert.ok(existsSync(join(AUDIO_ROOT, l.local)), l.local);
+        total += pad.layers.length;
+      }
+    }
+    // Every audio file of the pack is reachable from some group (nothing dropped by depth/ignore).
+    const all = walk(root).filter(isAudioFile).length;
+    assert.equal(total, all, `${src.id}: ${total} of ${all} files in groups`);
+  });
+}
+
+// Every installed NeDB playlist pack (.db: the last line of an _id wins): each sound's file exists.
+for (const src of PACK_SOURCES.filter((s) => s.kind === "playlists" && !["gab", "trm", "ivan"].includes(s.id))) {
+  const mod = src.modules[0];
+  const manifest = existsSync(join(modPath(mod), "module.json")) ? JSON.parse(readFileSync(join(modPath(mod), "module.json"), "utf8")) : null;
+  const dbs = (manifest?.packs ?? []).filter((p) => p.type === "Playlist" && p.path.endsWith(".db"))
+    .map((p) => join(modPath(mod), p.path.replace(/^\.?\//, "")));
+  test(`installed ${src.label}: playlist sounds point at files in the module`, { skip: !dbs.length }, () => {
+    let sounds = 0; const missing = [];
+    for (const db of dbs) {
+      const docs = new Map();
+      for (const line of readFileSync(db, "utf8").split("\n")) if (line.trim()) { const d = JSON.parse(line); docs.set(d._id, d); }
+      for (const doc of docs.values()) {
+        if (doc.$$deleted) continue;
+        const pad = playlistPad(src, { padId: packPadId(src.id, `${mod}.x:${doc._id}`), name: doc.name, sounds: doc.sounds });
+        for (const l of pad.layers) { sounds++; if (!existsSync(join(AUDIO_ROOT, decodeURIComponent(l.local)))) missing.push(l.local); }
+      }
+    }
+    assert.ok(sounds > 0);
+    // Reported, not failed (as for GAB): a file the pack never shipped is the pack's bug.
+    if (missing.length) console.log(`${src.id}: ${missing.length} of ${sounds} sound paths have no file: ${missing.join(" | ")}`);
+    assert.ok(missing.length <= 1, `${src.id}: ${missing.length} missing`);
+  });
+}

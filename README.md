@@ -56,12 +56,18 @@ The window opens on a **picker** with two tabs:
 
 - **Sound-pack tabs** — one extra tab per sound module that is *active* in the
   world: **PSFX**, **Game Audio Bundle** (1-4 in one tab), **Tabletop RPG Music**
-  and **Ivan Duch** (Ivan Duch's Music Packs). Their playlists (or, for PSFX, the
-  library folders) become boards of tiles that work like a pad; sounds are read
+  and **Ivan Duch** (Ivan Duch's Music Packs), plus **SoundFx Library**, **GGG**
+  (Sequencer Sound DB Collection, a section per author), **Sounds by Zoty**,
+  **Michael Ghelfi** (music on the Music bus, ambiences as looping beds),
+  **Minstrel** (Music I), **Adventure Music**, **Music d20**, **Dragonbane** and
+  **Hammer Home** (D&D Audio Bundle). Their playlists (or the folders of the
+  folder packs) become boards of tiles that work like a pad; sounds are read
   and played straight from the installed module, nothing is copied. Each tab
-  shows the pack's credit (Ivan Duch's music requires attribution). A module
-  that is not installed or not enabled gets no tab. New packs are one
-  descriptor in `scripts/packs.mjs`.
+  shows the pack's credit (Ivan Duch's and Minstrel's CC BY music require
+  attribution). A module that is not installed or not enabled gets no tab;
+  the one exception is **WFRP4e Sounds**, shown while merely installed: it needs
+  the WFRP4e system to be enabled, but its files play in any world. New packs
+  are one descriptor in `scripts/packs.mjs`.
 
 On a pad board (▦ returns to the picker):
 

@@ -1,6 +1,7 @@
 /**
  * Sound packs from other installed modules (PSFX, Game Audio Bundle, Tabletop RPG
- * Music, Ivan Duch's Music Packs), each shown as its own tab of the SoundPad picker.
+ * Music, Ivan Duch's Music Packs, SoundFx Library, GGG, Michael Ghelfi, ...), each
+ * shown as its own tab of the SoundPad picker.
  *
  * Nothing of a pack is copied into this module: its sounds are read at runtime
  * from the installed module (compendium playlists or audio folders) and played
@@ -10,7 +11,11 @@
  * A tab exists only while at least one of the pack's modules is ACTIVE in the
  * world: a merely installed module has no compendium packs on the client
  * (game.packs only holds active packages' packs), and Manage Modules stays the one
- * switch the owner already uses for every other pack.
+ * switch the owner already uses for every other pack. The one exception is a
+ * folder pack marked `installed` (WFRP4e Sounds): it can never be active outside
+ * its own game system, but its files are plain files Foundry serves either way.
+ * Foundry leaves a module that requires another game system out of game.modules
+ * altogether, so "installed" is probed once per session (HEAD of its module.json).
  *
  * Everything is lazy: the tab lists groups (playlists / top folders) from the
  * compendium indexes or one folder listing, a group's sounds load when it is
@@ -38,11 +43,18 @@ export const AUDIO_EXT = ["ogg", "mp3", "wav", "flac", "webm", "m4a", "opus", "a
  *   label     tab label (proper name, the same in every language)
  *   icon      Font Awesome class of the tab
  *   kind      "playlists" (the modules' Playlist compendiums) or "folders" (an audio folder tree)
- *   root      folders: path inside the module whose sub-folders are the groups
+ *   root      folders: path inside the module whose sub-folders are the groups ("" = the module folder itself)
+ *   ignore    folders: top folder names that are not sound groups (e.g. "lang")
+ *   depth     folders: 2 = the top folders are sections and THEIR sub-folders the groups (GGG: <author>/<pack>);
+ *             a top folder without sub-folders is then one group of its own. Default 1.
+ *   installed folders: also show the tab while the module is merely installed (it cannot be active in this world)
  *   type      engine layer type of every sound: "music" (one track at a time) or "loop"/"oneshot" via loopDefault
  *   channel   Foundry audio bus: "music" or "environment"
  *   loop      default loop mode of a tile when the sound itself does not say (playlists: PlaylistSound.repeat wins)
- *   loopMatch playlists: a regex on "<playlist> <sound>" that marks a tile as a loop by default (ambiences, "... Loop 08")
+ *   loopMatch a regex that marks a tile as a loop by default: playlists test "<playlist> <sound>" (ambiences,
+ *             "... Loop 08"), folders test the file path inside the group ("Loops/rain.ogg")
+ *   ambienceMatch music packs: a regex on the playlist name whose sounds are ambience beds, not music
+ *             (looping layers on the Environment bus, several at once)
  *   splitNames playlists: names are "<Section>_<name>" (Ivan Duch: "Moods_calm"); split them into sections
  *   gain      fixed starting volume (raw gain) of every tile; omit to use the sound's own volume (else 0.5)
  *   credit    i18n key of the attribution shown in the tab and on its boards (null = none)
@@ -102,6 +114,143 @@ export const PACK_SOURCES = [
     splitNames: true,
     credit: "TAS.Packs.Credit.ivan",
     link: "https://ivanduch.com/music-for-foundryvtt/"
+  },
+  {
+    id: "sfxlib",
+    modules: ["soundfxlibrary"],
+    label: "SoundFx Library",
+    icon: "fa-solid fa-volume-high",
+    kind: "folders",
+    // Combat/, Creatures/, Misc/, ... sit in the module folder itself; each holds Loops/ and Single/.
+    root: "",
+    ignore: ["lang"],
+    type: "oneshot",
+    channel: "environment",
+    loop: false,
+    loopMatch: /(^|\/)loops\//i,
+    credit: "TAS.Packs.Credit.sfxlib",
+    link: "https://github.com/MaterialFoundry/SoundFxLibrary"
+  },
+  {
+    id: "ggg",
+    modules: ["ggg"],
+    label: "GGG",
+    icon: "fa-solid fa-burst",
+    kind: "folders",
+    root: "assets/sounds",
+    depth: 2,
+    type: "oneshot",
+    channel: "environment",
+    loop: false,
+    // "Hollow Wind High Loop.ogg", "Crafting Sound FX/Loops/..." (\b fails next to "_", so spell the edges out).
+    loopMatch: /(^|[^a-z])loops?([^a-z]|$)/i,
+    credit: "TAS.Packs.Credit.ggg",
+    link: "https://github.com/ChasarooniZ/GGG-Sequencer-Sound-DB-Collection"
+  },
+  {
+    id: "wfrp",
+    modules: ["wfrp4e-sounds"],
+    label: "WFRP4e Sounds",
+    icon: "fa-solid fa-skull",
+    kind: "folders",
+    root: "sounds",
+    // Needs the WFRP4e system (and wfrp4e-tools) to be enabled, so it can never be active here.
+    installed: true,
+    type: "oneshot",
+    channel: "environment",
+    loop: false,
+    credit: "TAS.Packs.Credit.wfrp",
+    link: "https://github.com/nPocToI4eJI/wfrp4e-sounds"
+  },
+  {
+    id: "zoty",
+    modules: ["sounds"],
+    label: "Sounds by Zoty",
+    icon: "fa-solid fa-book-open",
+    kind: "folders",
+    root: "assets",
+    type: "oneshot",
+    channel: "environment",
+    loop: false,
+    credit: "TAS.Packs.Credit.zoty",
+    link: "https://github.com/RPG-Made-Simple/FVTT-Code"
+  },
+  {
+    id: "ghelfi",
+    modules: ["michaelghelfi"],
+    label: "Michael Ghelfi",
+    icon: "fa-solid fa-headphones",
+    kind: "playlists",
+    type: "music",
+    channel: "music",
+    loop: true,
+    // "Michael Ghelfi Ambience": 38 ambience beds next to the music playlist.
+    ambienceMatch: /\bambi[ea]nces?\b/i,
+    credit: "TAS.Packs.Credit.ghelfi",
+    link: "https://michaelghelfi.com/"
+  },
+  {
+    id: "minstrel",
+    modules: ["minstrel-packs-music-01"],
+    label: "Minstrel",
+    icon: "fa-solid fa-feather",
+    kind: "playlists",
+    type: "music",
+    channel: "music",
+    loop: true,
+    credit: "TAS.Packs.Credit.minstrel",
+    link: "https://github.com/Sayshal/minstrel-packs-music-01"
+  },
+  {
+    id: "advmusic",
+    modules: ["adventuremusic"],
+    label: "Adventure Music",
+    icon: "fa-solid fa-compass",
+    kind: "playlists",
+    type: "music",
+    channel: "music",
+    loop: true,
+    credit: "TAS.Packs.Credit.advmusic",
+    link: "https://www.patreon.com/adventuremusicjr"
+  },
+  {
+    id: "md20",
+    modules: ["music-d20-sampler"],
+    label: "Music d20",
+    icon: "fa-solid fa-dice-d20",
+    kind: "playlists",
+    type: "music",
+    channel: "music",
+    loop: true,
+    credit: "TAS.Packs.Credit.md20",
+    link: "https://www.patreon.com/musicd20"
+  },
+  {
+    id: "dragonbane",
+    modules: ["dragonbane-official-soundtrack"],
+    label: "Dragonbane",
+    icon: "fa-solid fa-dragon",
+    kind: "playlists",
+    type: "music",
+    channel: "music",
+    loop: true,
+    credit: "TAS.Packs.Credit.dragonbane",
+    link: "https://github.com/pafvel/dragonbane-official-soundtrack"
+  },
+  {
+    id: "hammerhome",
+    modules: ["dndAudioBundleHammerHome"],
+    label: "Hammer Home",
+    icon: "fa-solid fa-hammer",
+    kind: "playlists",
+    type: "loop",
+    channel: "environment",
+    // Eight location ambiences (inns, docks, market, forest...): beds meant to run on.
+    loop: true,
+    // Same packager as the Game Audio Bundle: volume 0.04 on every sound.
+    gain: 0.5,
+    credit: "TAS.Packs.Credit.hammerhome",
+    link: "https://github.com/datdamnzotz/FoundryVTT-DnD-Audio-Bundle-Hammer-Home"
   }
 ];
 
@@ -146,16 +295,20 @@ export function prettify(name) {
   return s.replace(/(^|\s)(\p{Ll})/gu, (m, sp, c) => sp + c.toUpperCase());
 }
 
-/** Shared layer fields for one sound of a source. */
-function packLayer(source, { id, label, path, category = "all", loop, gain }) {
+/**
+ * Shared layer fields for one sound of a source. `ambience` turns a music pack's
+ * sound into a looping ambience bed on the Environment bus (ambienceMatch).
+ */
+function packLayer(source, { id, label, path, category = "all", loop, gain, ambience = false }) {
+  const music = source.type === "music" && !ambience;
   return {
     id,
     label,
     category,
-    type: source.type === "music" ? "music" : (loop ? "loop" : "oneshot"),
-    loop: loop ?? source.loop,
+    type: music ? "music" : (ambience || loop ? "loop" : "oneshot"),
+    loop: ambience ? true : (loop ?? source.loop),
     gain: source.gain ?? (typeof gain === "number" ? gain : 0.5),
-    channel: source.channel,
+    channel: ambience ? "environment" : source.channel,
     // The pack's own file, served by Foundry: same path for every audio source setting.
     local: path,
     url: path,
@@ -178,14 +331,17 @@ export function folderPad(source, { padId, name, base, files }) {
     const file = parts.pop();
     const catKey = parts.length ? parts[0] : null;
     if (catKey && !cats.has(catKey)) cats.set(catKey, prettify(catKey));
-    // Label: the folders below the category plus the file name, so variations stay apart.
-    const label = prettify([...parts.slice(1), file].join(" ")) || prettify(file);
+    // Label: the folders below the category plus the file name, so variations stay apart;
+    // a folder the file name already repeats is left out ("Forest Day/forest-day-1" -> "Forest Day 1").
+    const fileLabel = prettify(file).toLowerCase();
+    const dirs = parts.slice(1).filter((d) => !fileLabel.startsWith(prettify(d).toLowerCase()));
+    const label = prettify([...dirs, file].join(" ")) || prettify(file);
     layers.push(packLayer(source, {
       id: `f_${hashId(rel)}`,
       label,
       path: `${base}/${rel}`,
       category: catKey ?? "all",
-      loop: source.loop
+      loop: source.loopMatch?.test(rel) ? true : source.loop
     }));
   }
   const categories = [...cats.keys()];
@@ -201,6 +357,8 @@ export function folderPad(source, { padId, name, base, files }) {
  */
 export function playlistPad(source, { padId, name, sounds }) {
   const layers = [];
+  const ambience = !!source.ambienceMatch?.test(name);
+  const fix = bareNameFixer(sounds);
   const sorted = [...(sounds ?? [])]
     .filter((s) => s?.path)
     .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0) || String(a.name).localeCompare(String(b.name), undefined, { numeric: true }));
@@ -208,13 +366,29 @@ export function playlistPad(source, { padId, name, sounds }) {
     layers.push(packLayer(source, {
       id: `ps_${s._id ?? hashId(s.path)}`,
       label: s.name || prettify(String(s.path).split("/").pop()),
-      path: s.path,
+      path: fix(s.path),
       // A sound marked to repeat (or matching the pack's loop pattern) loops; otherwise the pack's default.
       loop: s.repeat === true || !!source.loopMatch?.test(`${name} ${s.name}`) ? true : source.loop,
-      gain: s.volume
+      gain: s.volume,
+      ambience
     }));
   }
   return { id: padId, name, source: source.id, credit: source.credit, link: source.link, categories: [], categoryLabels: {}, layers, pack: true };
+}
+
+/**
+ * Some packs store a few sounds as a bare file name ("Something%20Below.mp3": Adventure
+ * Music, 14 of 57), which Foundry cannot play either. Such a name is resolved into the
+ * folder most of the playlist's other sounds live in, where those files sit.
+ */
+export function bareNameFixer(sounds) {
+  const dirs = new Map();
+  for (const s of sounds ?? []) {
+    const i = String(s?.path ?? "").lastIndexOf("/");
+    if (i > 0) { const d = s.path.slice(0, i); dirs.set(d, (dirs.get(d) ?? 0) + 1); }
+  }
+  const dir = [...dirs].sort((a, b) => b[1] - a[1])[0]?.[0];
+  return (path) => (dir && path && !String(path).includes("/") ? `${dir}/${path}` : path);
 }
 
 /** "02 Loops_Peaceful" -> { section: "Loops", name: "Peaceful" }; "01 Ambiances" -> { section: "Ambiances", name: "Ambiances" }. */
@@ -244,6 +418,14 @@ export function playlistSections(sourceId, packs, { splitNames = false } = {}) {
       if (!byFolder.has(key)) byFolder.set(key, { folder: f ?? null, items: [] });
       byFolder.get(key).items.push(e);
     }
+    // A folder holding just one playlist of its own name (Minstrel: a folder per album)
+    // adds nothing: that playlist joins the pack's own section, in the folder's place.
+    for (const [key, g] of byFolder) {
+      if (!g.folder || g.items.length !== 1 || g.items[0].name !== g.folder.name) continue;
+      if (!byFolder.has("")) byFolder.set("", { folder: null, items: [] });
+      byFolder.get("").items.push({ ...g.items[0], sort: g.folder.sort ?? g.items[0].sort });
+      byFolder.delete(key);
+    }
     const groups = [...byFolder.values()].sort((a, b) =>
       (a.folder ? 1 : 0) - (b.folder ? 1 : 0) || (a.folder?.sort ?? 0) - (b.folder?.sort ?? 0)
       || String(a.folder?.name ?? "").localeCompare(String(b.folder?.name ?? "")));
@@ -270,14 +452,64 @@ function splitSections(sourceId, packs) {
   return [...bySection].map(([title, groups]) => ({ title, groups }));
 }
 
-// --- Foundry glue ---------------------------------------------------------------
-
-/** Active modules of a source (in descriptor order). */
-export function activeModules(source) {
-  return source.modules.filter((id) => game.modules.get(id)?.active);
+/** "modules/x" + "" -> "modules/x"; "modules/x" + "assets/sounds" -> "modules/x/assets/sounds". */
+export function joinPath(...parts) {
+  return parts.filter((p) => p).join("/");
 }
 
-/** Sources with at least one active module: the pack tabs to show. */
+const byName = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true });
+
+/**
+ * Sections of one module of a folder tab. `tops` = [{ name, subs: [names] }] are the
+ * folders under the source root (subs only matter for depth 2). Depth 1: one
+ * untitled section, a group per top folder. Depth 2: a section per top folder, a
+ * group per sub-folder; a top folder without sub-folders is a group of its own.
+ */
+export function folderSections(source, mod, tops) {
+  const ignore = new Set((source.ignore ?? []).map((n) => n.toLowerCase()));
+  const kept = tops.filter((t) => !ignore.has(t.name.toLowerCase())).sort((a, b) => byName(a.name, b.name));
+  const group = (rel) => ({ padId: packPadId(source.id, `${mod}/${rel}`), name: prettify(rel.split("/").pop()) });
+  if ((source.depth ?? 1) < 2) return [{ title: "", groups: kept.map((t) => group(t.name)) }];
+  return kept.map((t) => ({
+    title: prettify(t.name),
+    groups: t.subs?.length ? [...t.subs].sort(byName).map((sub) => group(`${t.name}/${sub}`)) : [group(t.name)]
+  }));
+}
+
+// --- Foundry glue ---------------------------------------------------------------
+
+/** id -> true/false: modules of `installed` sources found on the server (probeInstalled). */
+const installedFound = new Map();
+let installedProbe = null;
+
+/**
+ * Find out once per session which modules of `installed` sources are on the server.
+ * Needed because a module made for another game system is not in game.modules at
+ * all. One HEAD request per such module; resolves when known (never rejects).
+ */
+export function probeInstalled() {
+  installedProbe ??= Promise.all(PACK_SOURCES.filter((s) => s.installed).flatMap((s) => s.modules).map(async (id) => {
+    if (game.modules.get(id)) return installedFound.set(id, true);
+    try {
+      const res = await fetch(foundry.utils.getRoute(`modules/${id}/module.json`), { method: "HEAD" });
+      installedFound.set(id, res.ok);
+    } catch {
+      installedFound.set(id, false);
+    }
+  }));
+  return installedProbe;
+}
+
+/**
+ * The modules that feed a source's tab (in descriptor order): the active ones, plus
+ * the merely installed ones for a source marked `installed` (after probeInstalled).
+ */
+export function activeModules(source) {
+  return source.modules.filter((id) => game.modules.get(id)?.active
+    || (source.installed && source.kind === "folders" && installedFound.get(id) === true));
+}
+
+/** Sources with at least one usable module: the pack tabs to show. */
 export function availableSources() {
   return PACK_SOURCES.filter((s) => activeModules(s).length);
 }
@@ -294,17 +526,22 @@ async function browse(path) {
   return { dirs: res?.dirs ?? [], files: res?.files ?? [] };
 }
 
+/** The last segment of a browse() path, decoded ("modules/x/Fire%20SFX/" -> "Fire SFX"). */
+function baseName(path) {
+  return decodeURIComponent(String(path).replace(/\/$/, "").split("/").pop());
+}
+
 /** Every audio file under `path`, relative to it. Sub-folders are listed in parallel. */
 async function walk(path) {
   const out = [];
   const visit = async (dir, rel) => {
     const { dirs, files } = await browse(dir);
     for (const f of files) {
-      const name = decodeURIComponent(f.split("/").pop());
+      const name = baseName(f);
       if (isAudioFile(name)) out.push(rel ? `${rel}/${name}` : name);
     }
     await Promise.all(dirs.map((d) => {
-      const name = decodeURIComponent(d.replace(/\/$/, "").split("/").pop());
+      const name = baseName(d);
       return visit(`${dir}/${name}`, rel ? `${rel}/${name}` : name);
     }));
   };
@@ -330,12 +567,14 @@ export function loadSections(source) {
     if (source.kind === "folders") {
       const sections = [];
       for (const mod of activeModules(source)) {
-        const base = `modules/${mod}/${source.root}`;
-        const { dirs } = await browse(base);
-        const groups = dirs.map((d) => decodeURIComponent(d.replace(/\/$/, "").split("/").pop()))
-          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-          .map((name) => ({ padId: packPadId(source.id, `${mod}/${name}`), name: prettify(name) }));
-        sections.push({ title: "", groups });
+        const base = joinPath(`modules/${mod}`, source.root);
+        const names = (await browse(base)).dirs.map(baseName);
+        // Depth 2 lists each top folder too (one browse per author folder, in parallel).
+        const tops = await Promise.all(names.map(async (name) => ({
+          name,
+          subs: (source.depth ?? 1) >= 2 ? (await browse(`${base}/${name}`)).dirs.map(baseName) : []
+        })));
+        sections.push(...folderSections(source, mod, tops));
       }
       return sections;
     }
@@ -355,6 +594,7 @@ export function loadSections(source) {
 export function loadPackPad(padId) {
   if (padCache.has(padId)) return padCache.get(padId);
   const job = (async () => {
+    await probeInstalled();
     const parsed = parsePadId(padId);
     const source = parsed && sourceById(parsed.sourceId);
     if (!source) throw new Error(`unknown pack pad ${padId}`);
@@ -362,9 +602,9 @@ export function loadPackPad(padId) {
       const [mod, ...rest] = parsed.groupKey.split("/");
       const group = rest.join("/");
       if (!activeModules(source).includes(mod)) throw new Error(`${mod} is not active`);
-      const base = `modules/${mod}/${source.root}/${group}`;
+      const base = joinPath(`modules/${mod}`, source.root, group);
       const files = await walk(base);
-      return folderPad(source, { padId, name: prettify(group), base, files });
+      return folderPad(source, { padId, name: group.split("/").map(prettify).join(" › "), base, files });
     }
     const i = parsed.groupKey.lastIndexOf(":");
     const pack = game.packs.get(parsed.groupKey.slice(0, i));

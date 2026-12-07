@@ -46,5 +46,15 @@
   "TAS.Packs.Credit.psfx": "Sounds: PSFX – Peri's Sound Effects, by Peri (free, non-commercial licence).",
   "TAS.Packs.Credit.gab": "Sounds: Sonniss #GameAudioGDC bundle, packaged by DatDamnZotz (royalty-free).",
   "TAS.Packs.Credit.trm": "Music: Tabletop RPG Music (free; support the composer on Patreon).",
-  "TAS.Packs.Credit.ivan": "Music by Ivan Duch (ivanduch.com)."
+  "TAS.Packs.Credit.ivan": "Music by Ivan Duch (ivanduch.com).",
+  "TAS.Packs.Credit.sfxlib": "Sounds: SoundFx Library by CDeenen (Material Foundry), many creators; see its Attribution.xlsx (not all are cleared for commercial use).",
+  "TAS.Packs.Credit.ggg": "Sounds: GGG Sequencer Sound DB Collection by chasarooniZ (Ovani Sound, Sonniss GDC, KhronStudio, SoundFlakes and Frostnox CC BY 4.0, TomMusic); for use inside the module only.",
+  "TAS.Packs.Credit.wfrp": "Sounds: WFRP4e – Sounds by nPocTo_4eJI (Freesound CC0, Pixabay Licence). Read from the installed module; it cannot be switched on outside WFRP4e.",
+  "TAS.Packs.Credit.zoty": "Sounds by Zoty (RPG Made Simple), from freesound.org (CC0 / CC BY 4.0; authors in the module's attribution files).",
+  "TAS.Packs.Credit.ghelfi": "Music and ambience: Michael Ghelfi Studios (michaelghelfi.com). Free to stream with credit.",
+  "TAS.Packs.Credit.minstrel": "Music: Kevin MacLeod (incompetech.com), CC BY 4.0; packaged as Minstrel: Music I by 3 Death Saves.",
+  "TAS.Packs.Credit.advmusic": "Music: Adventure Music (patreon.com/adventuremusicjr).",
+  "TAS.Packs.Credit.md20": "Music: Music d20 (patreon.com/musicd20).",
+  "TAS.Packs.Credit.dragonbane": "Music: Dragonbane Official Soundtrack by Andreas Lundström (with permission of Free League Publishing).",
+  "TAS.Packs.Credit.hammerhome": "Sounds: D&D Audio Bundle – Hammer Home by DatDamnZotz, CC BY-SA 4.0 (freesound.org authors in its License.md)."
 }

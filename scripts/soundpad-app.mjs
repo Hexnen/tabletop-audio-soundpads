@@ -1,6 +1,6 @@
 import { MODULE_ID, TAS, emit, getSetting, SOUNDSCAPE_PAD } from "./module.mjs";
 import { buildEntries, normalize, searchSounds } from "./sound-search.mjs";
-import { availableSources, loadSections, sourceById } from "./packs.mjs";
+import { availableSources, loadSections, probeInstalled, sourceById } from "./packs.mjs";
 
 /** Picker tab id of a sound pack ("pack-psfx"); the other tabs are "pads" and "soundscapes". */
 const PACK_TAB = "pack-";
@@ -171,6 +171,8 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
     context.nowPlayingOpen = this.#nowPlayingOpen;
 
     if (context.browse) {
+      // Packs readable while merely installed (WFRP4e Sounds) are looked up once per session.
+      await probeInstalled();
       const packs = availableSources();
       // A pack whose module was switched off (or a stale tab id) falls back to the pads.
       if (this.#browseTab.startsWith(PACK_TAB) && !packs.some((p) => PACK_TAB + p.id === this.#browseTab)) {
