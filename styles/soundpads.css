@@ -663,6 +663,40 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
+/* Search results (All, SoundPads and pack tabs): one scroller holding the group
+   cards and the sound tiles; the grids inside grow instead of scrolling. */
+.tas-app .tas-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.tas-app .tas-results > .tas-grid,
+.tas-app .tas-results > .tas-pad-grid {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.tas-app .tas-results > .tas-pack-section { margin-top: 2px; }
+.tas-app .tas-pack-card .tas-pack-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+}
+/* One line for the name when its place sits under it; two otherwise. */
+.tas-app .tas-pack-card .tas-pack-text .tas-pad-name:not(:last-child) { -webkit-line-clamp: 1; }
+.tas-app .tas-pack-card .tas-src {
+  font-size: 10px;
+  line-height: 1.2;
+  color: #a9a397;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tas-app .tas-pack-card.current { border-color: #e3bd62; }
+
 /* Attribution line of a pack (tab and its boards). */
 .tas-app .tas-credit {
   margin: 0;

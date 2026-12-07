@@ -1,9 +1,10 @@
 import { MODULE_ID, TAS, emit, getSetting, SOUNDSCAPE_PAD } from "./module.mjs";
-import { buildEntries, normalize, searchSounds } from "./sound-search.mjs";
-import { availableSources, loadSections, probeInstalled, sourceById } from "./packs.mjs";
+import { buildEntries, buildGroupEntries, makeEntry, normalize, searchSounds, trailText } from "./sound-search.mjs";
+import { availableSources, loadSections, loadSourceIndex, probeInstalled, sourceById, sourceGroupEntries } from "./packs.mjs";
 
-/** Picker tab id of a sound pack ("pack-psfx"); the other tabs are "pads" and "soundscapes". */
+/** Picker tab id of a sound pack ("pack-psfx"); the other tabs are "all", "pads" and "soundscapes". */
 const PACK_TAB = "pack-";
+const ALL_TAB = "all";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -20,9 +21,8 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
   #view = "pads";
   /** Within the picker: "pads" or "soundscapes". */
   #browseTab = "pads";
-  /** Sound-pack tabs: resolved sections per source id (loaded lazily, once), and the group filter text. */
+  /** Sound-pack tabs: resolved sections per source id (loaded lazily, once). */
   #packSections = new Map();
-  #packSearch = "";
   /** Soundscape genre filter. */
   #ssGenre = "all";
   /** Soundscape search text (title/flavor). */
@@ -45,17 +45,24 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
   /** A volume slider is being dragged: hold re-renders (they would replace it mid-drag). */
   #dragging = false;
   #renderQueued = false;
-  /** SoundPads-tab sound search: query (kept across re-renders and close/reopen), debounce, flat index. */
-  #padSearch = "";
+  /**
+   * Search box of the All, SoundPads and sound-pack tabs: one query per tab (kept
+   * across re-renders, tab switches and close/reopen), debounce, flat index.
+   */
+  #queries = new Map();
   #renderedQuery = "";
   #searchTimer = null;
+  /** A pack index grew while its results are shown: one re-render per INDEX_REFRESH ms. */
+  #indexTimer = null;
   #resetScroll = false;
   /** Layers shown as search results, keyed `${padId}::${layerId}` (for hover preload). */
   #searchLayers = new Map();
   static #searchIndex = null;
 
   static SEARCH_LIMIT = 40;
+  static GROUP_LIMIT = 24;
   static SEARCH_DEBOUNCE = 120;
+  static INDEX_REFRESH = 400;
 
   // Tabletop Audio's standard "Every N" choices (seconds).
   static REPEAT_OPTIONS = [0, 10, 15, 30, 60, 120, 180, 300, 900, 1800];
@@ -181,12 +188,22 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
       context.packTabs = packs.map((p) => ({
         tab: PACK_TAB + p.id, label: p.label, icon: p.icon, active: this.#browseTab === PACK_TAB + p.id
       }));
+      context.tabAll = this.#browseTab === ALL_TAB;
       context.tabPads = this.#browseTab === "pads";
       context.tabSS = this.#browseTab === "soundscapes";
       context.tabPack = this.#browseTab.startsWith(PACK_TAB);
-      if (context.tabPack) this.#preparePack(context, sourceById(this.#browseTab.slice(PACK_TAB.length)));
+      context.hasSearch = !context.tabSS;
+      if (context.tabPack) {
+        const source = sourceById(this.#browseTab.slice(PACK_TAB.length));
+        this.#preparePack(context, source);
+        await this.#prepareSearch(context, { sources: [source] });
+      }
       if (context.tabSS) this.#prepareSoundscapes(context);
-      if (context.tabPads) await this.#prepareSearch(context);
+      if (context.tabPads) await this.#prepareSearch(context, { pads: true });
+      if (context.tabAll) {
+        await this.#prepareSearch(context, { pads: true, soundscapes: true, sources: packs, all: true });
+        if (!context.searching) this.#prepareAllGroups(context, packs);
+      }
     }
 
     if (!context.browse && pad) {
@@ -243,32 +260,149 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
     };
   }
 
-  /** Every pad's layers, loaded once and flattened for searching. */
+  /**
+   * The SoundPads tab's search index, loaded once: its pads (found by name) and
+   * every pad's sounds. Trails start with the tab name, so the All tab shows it.
+   */
   static async #getSearchIndex() {
-    SoundPadApp.#searchIndex ??= Promise.all(
-      TAS.index.map((p) => TAS.getPad(p.id).catch(() => null))
-    ).then((pads) => buildEntries(pads.filter(Boolean), (c) =>
-      game.i18n.has(`TAS.Cat.${c}`) ? game.i18n.localize(`TAS.Cat.${c}`) : ""
-    ));
+    SoundPadApp.#searchIndex ??= (async () => {
+      const tab = game.i18n.localize("TAS.Tab.Pads");
+      const pads = await Promise.all(TAS.index.map((p) => TAS.getPad(p.id).catch(() => null)));
+      const sounds = buildEntries(pads.filter(Boolean), (c) =>
+        game.i18n.has(`TAS.Cat.${c}`) ? game.i18n.localize(`TAS.Cat.${c}`) : "", (pad) => [tab, pad.name]);
+      const groups = buildGroupEntries(TAS.index.map((p) => ({ padId: p.id, name: p.name, trail: [tab], icon: "fa-solid fa-grip" })));
+      return { groups, sounds };
+    })();
     return SoundPadApp.#searchIndex;
   }
 
-  async #prepareSearch(context) {
-    const query = this.#padSearch;
+  /** Soundscapes as group entries of the All tab (title, description, genres). */
+  static #soundscapeEntries() {
+    const tab = game.i18n.localize("TAS.Tab.Soundscapes");
+    return (TAS.soundscapes?.tracks ?? []).map((t) => makeEntry(t.title, [tab, t.flavor ?? "", ...(t.genres ?? [])], {
+      name: t.title, num: t.num, trail: [tab], padName: tab, icon: "fa-solid fa-compact-disc", soundscape: true
+    }));
+  }
+
+  get #query() {
+    return this.#queries.get(this.#browseTab) ?? "";
+  }
+
+  set #query(value) {
+    this.#queries.set(this.#browseTab, value);
+  }
+
+  /**
+   * Search results of the shown tab: groups (pads, playlists, folders, soundscapes)
+   * and single sounds, both ranked by searchSounds. `pads`/`soundscapes`/`sources`
+   * say what the tab holds; `all` keeps the tab name in each hit's place. A pack
+   * index still loading shows what it has and how far it got, and re-renders as it
+   * grows (#onIndexStep).
+   */
+  async #prepareSearch(context, { pads = false, soundscapes = false, sources = [], all = false } = {}) {
+    const query = this.#query;
     this.#renderedQuery = query;
-    context.padSearch = query;
-    context.searching = !!query.trim();
+    context.search = query;
+    context.searching = !!normalize(query);
     if (!context.searching) return;
-    const entries = await SoundPadApp.#getSearchIndex();
-    const { results, total } = searchSounds(entries, query, SoundPadApp.SEARCH_LIMIT);
+    let groups = [];
+    let sounds = [];
+    if (pads) {
+      const idx = await SoundPadApp.#getSearchIndex();
+      groups = groups.concat(idx.groups);
+      sounds = sounds.concat(idx.sounds);
+    }
+    if (soundscapes) groups = groups.concat(SoundPadApp.#soundscapeEntries());
+    let loaded = 0;
+    let total = 0;
+    for (const source of sources) {
+      const st = loadSourceIndex(source, this.#onIndexStep);
+      groups = groups.concat(st.groups);
+      sounds = sounds.concat(st.sounds);
+      if (!st.done) { loaded += st.loaded; total += st.total || 1; }
+    }
+    // The tab's own name leads every trail; inside that tab it says nothing.
+    const skip = all ? 0 : 1;
+    const g = searchSounds(groups, query, SoundPadApp.GROUP_LIMIT);
+    context.groupHits = g.results.map((e) => ({
+      padId: e.padId, num: e.num, name: e.name, icon: e.icon, soundscape: !!e.soundscape,
+      where: trailText(e.trail, skip),
+      current: e.soundscape ? TAS.engine.isActive(SOUNDSCAPE_PAD, `ss_${e.num}`) : false
+    }));
+    context.groupMore = g.total > g.results.length
+      ? game.i18n.format("TAS.Search.More", { shown: g.results.length, total: g.total }) : "";
+    const s = searchSounds(sounds, query, SoundPadApp.SEARCH_LIMIT);
     this.#searchLayers.clear();
-    context.tiles = results.map((r) => {
+    context.tiles = s.results.map((r) => {
       this.#searchLayers.set(this.#lk(r.padId, r.layer.id), r.layer);
-      return { ...this.#tileFor(r.padId, r.layer), padId: r.padId, padName: r.padName, shown: true };
+      return { ...this.#tileFor(r.padId, r.layer), padId: r.padId, padName: trailText(r.trail, skip), shown: true };
     });
-    context.searchMore = total > results.length
-      ? game.i18n.format("TAS.Search.More", { shown: results.length, total })
+    context.searchMore = s.total > s.results.length
+      ? game.i18n.format("TAS.Search.More", { shown: s.results.length, total: s.total })
       : "";
+    context.searchProgress = total ? game.i18n.format("TAS.Search.Progress", { done: loaded, total }) : "";
+    context.searchEmpty = !g.total && !s.total && !total;
+  }
+
+  /**
+   * The All tab with no query: the groups of every tab (SoundPads, playlists,
+   * folders) mixed in one list by name, each tagged with its tab. Only the tabs'
+   * lists are read (as when a tab is opened), never their sounds.
+   */
+  #prepareAllGroups(context, sources) {
+    const tab = game.i18n.localize("TAS.Tab.Pads");
+    let groups = TAS.index.map((p) => ({ padId: p.id, name: p.name, trail: [tab], icon: "fa-solid fa-grip" }));
+    let waiting = false;
+    for (const source of sources) {
+      const sections = this.#packSections.get(source.id);
+      if (!sections) { waiting = true; this.#loadPackSections(source); continue; }
+      if (!this.#allGroupCache.has(source.id)) this.#allGroupCache.set(source.id, sourceGroupEntries(source, sections));
+      groups = groups.concat(this.#allGroupCache.get(source.id));
+    }
+    context.allLoading = waiting;
+    context.groupHits = groups
+      .map((g) => ({ padId: g.padId, name: g.name, icon: g.icon, where: trailText(g.trail.slice(0, 1)) }))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }) || a.where.localeCompare(b.where));
+  }
+
+  /** Group entries per source for the All tab's list (built once from the tab's sections). */
+  #allGroupCache = new Map();
+
+  /** Load a pack tab's list in the background, once; re-render when it is in. */
+  #loadPackSections(source) {
+    if (this.#packSections.has(source.id) || this.#sectionJobs.has(source.id)) return;
+    this.#sectionJobs.add(source.id);
+    loadSections(source).then((loaded) => {
+      this.#packSections.set(source.id, loaded);
+    }).catch((err) => {
+      console.error(`${MODULE_ID} | could not list sound pack ${source.id}`, err);
+      this.#packSections.set(source.id, []);
+    }).finally(() => {
+      this.#sectionJobs.delete(source.id);
+      if (this.rendered) this.render();
+    });
+  }
+
+  #sectionJobs = new Set();
+
+  /** A pack index grew: refresh shown results that draw on it (at most every INDEX_REFRESH ms). */
+  #onIndexStep = (source) => {
+    if (this.#indexTimer || !this.rendered || this.#view !== "pads" || !normalize(this.#query)) return;
+    if (this.#browseTab !== ALL_TAB && this.#browseTab !== PACK_TAB + source.id) return;
+    this.#indexTimer = window.setTimeout(() => {
+      this.#indexTimer = null;
+      if (this.rendered && !this.#dragging) this.render();
+    }, SoundPadApp.INDEX_REFRESH);
+  };
+
+  /** Start loading what the shown tab's search reads (on focus, before the first key). */
+  #warmSearch() {
+    if (this.#browseTab === "pads" || this.#browseTab === ALL_TAB) SoundPadApp.#getSearchIndex();
+    if (this.#browseTab === ALL_TAB) for (const s of availableSources()) loadSourceIndex(s, this.#onIndexStep);
+    if (this.#browseTab.startsWith(PACK_TAB)) {
+      const source = sourceById(this.#browseTab.slice(PACK_TAB.length));
+      if (source) loadSourceIndex(source, this.#onIndexStep);
+    }
   }
 
   /**
@@ -280,24 +414,13 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
     context.packIcon = source.icon;
     context.packCredit = source.credit ? game.i18n.localize(source.credit) : "";
     context.packLink = source.link;
-    context.packSearch = this.#packSearch;
     const sections = this.#packSections.get(source.id);
     if (!sections) {
       context.packLoading = true;
-      loadSections(source).then((loaded) => {
-        this.#packSections.set(source.id, loaded);
-        if (this.rendered) this.render();
-      }).catch((err) => {
-        console.error(`${MODULE_ID} | could not list sound pack ${source.id}`, err);
-        this.#packSections.set(source.id, []);
-        if (this.rendered) this.render();
-      });
+      this.#loadPackSections(source);
       return;
     }
-    context.packSections = sections.map((sec, i) => ({
-      ...sec, index: i,
-      groups: sec.groups.map((g) => ({ ...g, search: normalize(`${g.name} ${sec.title}`) }))
-    }));
+    context.packSections = sections;
   }
 
   #prepareSoundscapes(context) {
@@ -336,7 +459,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async _preRender(context, options) {
     await super._preRender(context, options);
-    const grid = this.element?.querySelector(".tas-grid, .tas-pad-grid");
+    const grid = this.element?.querySelector(".tas-results, .tas-grid, .tas-pad-grid");
     this.#scroll = grid ? grid.scrollTop : 0;
     // A new search query (or clearing it) starts the list at the top.
     if (this.#resetScroll) this.#scroll = 0;
@@ -346,7 +469,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
   _onRender(context, options) {
     super._onRender(context, options);
     // Restore scroll so clicking a tile doesn't jump the list to the top.
-    const grid = this.element.querySelector(".tas-grid, .tas-pad-grid");
+    const grid = this.element.querySelector(".tas-results, .tas-grid, .tas-pad-grid");
     if (grid && this.#scroll) grid.scrollTop = this.#scroll;
     // Volume sliders aren't action-based; wire them here.
     for (const slider of this.element.querySelectorAll("input.tas-vol")) {
@@ -375,8 +498,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
       });
       this.#applySsSearch(); // re-apply after a (genre) re-render
     }
-    this.#wirePadSearch();
-    this.#wirePackSearch();
+    this.#wireSearch();
 
     // Decode this pad's audio up front so the first click on any tile is
     // instant (otherwise the first play stalls while the file is decoded).
@@ -421,46 +543,19 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
     }
   }
 
-  /** Sound-pack tab filter: hides group cards live (no re-render), and section titles left empty. */
-  #wirePackSearch() {
-    const input = this.element.querySelector("input.tas-search[name=packSearch]");
-    if (!input) return;
-    if (document.activeElement === input) input.setSelectionRange(input.value.length, input.value.length);
-    input.addEventListener("input", (ev) => {
-      this.#packSearch = ev.currentTarget.value;
-      this.#applyPackSearch();
-    });
-    this.#applyPackSearch();
-  }
-
-  #applyPackSearch() {
-    const words = normalize(this.#packSearch).split(" ").filter(Boolean);
-    const shown = new Set();
-    for (const card of this.element.querySelectorAll(".tas-pack-card")) {
-      // Word starts, so "rain" finds "Rain And Thunder" but not "Trains".
-      const hay = (card.dataset.search ?? "").split(" ");
-      const hit = words.every((w) => hay.some((h) => h.startsWith(w)));
-      card.style.display = hit ? "" : "none";
-      if (hit) shown.add(card.dataset.section);
-    }
-    for (const head of this.element.querySelectorAll(".tas-pack-section")) {
-      head.style.display = shown.has(head.dataset.section) ? "" : "none";
-    }
-  }
-
-  /** SoundPads-tab search box: debounced re-render; the results replace the set list. */
-  #wirePadSearch() {
-    const input = this.element.querySelector("input.tas-search[name=padSearch]");
+  /** Search box of the All, SoundPads and pack tabs: debounced re-render; the results replace the list. */
+  #wireSearch() {
+    const input = this.element.querySelector("input.tas-search[name=search]");
     if (!input) return;
     // Keys typed while the previous render was in flight: keep them and catch up.
-    if (input.value !== this.#padSearch) {
-      input.value = this.#padSearch;
-      if (this.#padSearch !== this.#renderedQuery) this.#queueSearch();
+    if (input.value !== this.#query) {
+      input.value = this.#query;
+      if (this.#query !== this.#renderedQuery) this.#queueSearch();
     }
     if (document.activeElement === input) input.setSelectionRange(input.value.length, input.value.length);
-    input.addEventListener("focus", () => SoundPadApp.#getSearchIndex(), { once: true }); // warm up
+    input.addEventListener("focus", () => this.#warmSearch(), { once: true });
     input.addEventListener("input", (ev) => {
-      this.#padSearch = ev.currentTarget.value;
+      this.#query = ev.currentTarget.value;
       this.#queueSearch();
     });
     input.addEventListener("keydown", (ev) => {
@@ -469,7 +564,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
       ev.preventDefault();
       ev.stopPropagation();
       if (!input.value) return input.blur();
-      input.value = this.#padSearch = "";
+      input.value = this.#query = "";
       this.#queueSearch(0);
     });
     // Search results come from many pads: decode a sound when it is hovered, so
@@ -492,7 +587,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
     window.clearTimeout(this.#searchTimer);
     this.#searchTimer = window.setTimeout(() => {
       this.#searchTimer = null;
-      if (this.#padSearch === this.#renderedQuery || !this.rendered) return;
+      if (this.#query === this.#renderedQuery || !this.rendered) return;
       this.#resetScroll = true;
       this.render();
     }, delay);
@@ -639,8 +734,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static #onSwitchTab(event, target) {
-    // Each pack tab starts unfiltered (a filter typed for one pack would hide another's groups).
-    if (target.dataset.tab !== this.#browseTab) this.#packSearch = "";
+    // Every tab keeps its own query (#queries).
     this.#browseTab = target.dataset.tab;
     this.render();
   }

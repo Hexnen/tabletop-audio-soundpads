@@ -27,9 +27,16 @@
  * now-playing drawer and the player mirroring work unchanged. Its pad id is
  * `pk:<source>:<group>` (PACK_PREFIX).
  *
+ * Searching a tab (or the All tab) reads every group of it once, in the background
+ * and only when a query is typed (loadSourceIndex): a playlist pack in ONE request
+ * per compendium (its index with the sounds' fields), a folder pack by walking its
+ * groups a few at a time. The groups found that way also open instantly afterwards.
+ *
  * The first part of this file is pure (tested with node); the Foundry glue only
  * touches globals when called.
  */
+
+import { buildEntries, buildGroupEntries } from "./sound-search.mjs";
 
 export const PACK_PREFIX = "pk:";
 
@@ -401,6 +408,34 @@ export function splitName(name) {
   return { section: cap(head || raw), name: cap(tail || raw) };
 }
 
+/** The board name of a playlist: "<Section> › <name>" for packs with splitNames (Ivan Duch). */
+export function playlistName(source, name) {
+  if (!source.splitNames) return name;
+  const { section, name: n } = splitName(name);
+  return section === n ? n : `${section} › ${n}`;
+}
+
+/**
+ * Group entries of one tab: every group, found by its name, its section and the tab.
+ * `sections` = [{ title, groups: [{ padId, name }] }] (playlistSections / folderSections).
+ */
+export function sourceGroupEntries(source, sections) {
+  return buildGroupEntries(sections.flatMap((sec) =>
+    sec.groups.map((g) => ({ padId: g.padId, name: g.name, trail: [source.label, sec.title], icon: source.icon }))));
+}
+
+/**
+ * Sound entries of some loaded groups (pads) of one tab. Each sound is found by its
+ * name and every level above it: sub-folders (categories, and the folders kept in
+ * its label), group, section, tab. Its place (trail) ends with its sub-folder, so
+ * "Hit › Funny › Damage Soaked 1" and "Hit › Damage Soaked 1" stay apart.
+ */
+export function sourceSoundEntries(source, sections, pads) {
+  const at = new Map(sections.flatMap((sec) => sec.groups.map((g) => [g.padId, [sec.title, g.name]])));
+  return buildEntries(pads, (c, pad) => pad.categoryLabels?.[c] ?? "",
+    (pad, layer) => [source.label, ...(at.get(pad.id) ?? ["", pad.name]), pad.categoryLabels?.[layer.category]]);
+}
+
 /**
  * Sections of a playlist tab from compendium indexes: one per pack (and
  * compendium folder), playlists sorted inside. `packs` = [{ collection, title,
@@ -611,10 +646,108 @@ export function loadPackPad(padId) {
     if (!pack) throw new Error(`pack ${parsed.groupKey.slice(0, i)} is not available`);
     const doc = await pack.getDocument(parsed.groupKey.slice(i + 1));
     if (!doc) throw new Error(`playlist ${padId} not found`);
-    const name = source.splitNames ? (({ section, name: n }) => section === n ? n : `${section} › ${n}`)(splitName(doc.name)) : doc.name;
-    return playlistPad(source, { padId, name, sounds: doc.sounds.map((s) => s.toObject()) });
+    return playlistPad(source, { padId, name: playlistName(source, doc.name), sounds: doc.sounds.map((s) => s.toObject()) });
   })();
   job.catch(() => padCache.delete(padId));
   padCache.set(padId, job);
   return job;
+}
+
+/** The sound fields a playlist pack's index carries for searching (everything playlistPad reads). */
+const SOUND_FIELDS = ["sounds._id", "sounds.name", "sounds.path", "sounds.repeat", "sounds.volume", "sounds.sort"];
+const seededPacks = new Map();
+
+/**
+ * Every playlist of one compendium with its sounds, in ONE request (its index
+ * with SOUND_FIELDS), stored as ready pads so loadPackPad needs no further fetch.
+ * Game Audio Bundle: 4 requests for 778 playlists / 3510 sounds instead of 778.
+ */
+function seedPlaylistPack(source, pack) {
+  if (seededPacks.has(pack.collection)) return seededPacks.get(pack.collection);
+  const job = (async () => {
+    const index = await pack.getIndex({ fields: ["folder", "sort", ...SOUND_FIELDS] });
+    for (const e of index) {
+      const padId = packPadId(source.id, `${pack.collection}:${e._id}`);
+      if (!padCache.has(padId) && Array.isArray(e.sounds)) {
+        padCache.set(padId, Promise.resolve(playlistPad(source, { padId, name: playlistName(source, e.name), sounds: e.sounds })));
+      }
+    }
+  })();
+  job.catch(() => seededPacks.delete(pack.collection));
+  seededPacks.set(pack.collection, job);
+  return job;
+}
+
+/** Group loads running at once across every tab (each folder group walks its own tree in parallel). */
+const POOL_SIZE = 6;
+let poolBusy = 0;
+const poolWaiting = [];
+async function pooled(task) {
+  if (poolBusy >= POOL_SIZE) await new Promise((resolve) => poolWaiting.push(resolve));
+  poolBusy++;
+  try { return await task(); } finally {
+    poolBusy--;
+    poolWaiting.shift()?.();
+  }
+}
+
+const indexCache = new Map();
+
+/**
+ * The search index of one tab, built once per session in the background:
+ * { groups, sounds, loaded, total, done, promise }. `groups` (group entries) is
+ * there as soon as the tab's list is; `sounds` grows as groups load (a playlist
+ * compendium at a time, folder groups a few at a time) and `listener(source, st)`
+ * runs after each step. Nothing is decoded: only names and paths are read.
+ */
+export function loadSourceIndex(source, listener) {
+  let st = indexCache.get(source.id);
+  if (!st) {
+    st = { groups: [], sounds: [], loaded: 0, total: 0, done: false, listeners: new Set() };
+    indexCache.set(source.id, st);
+    const notify = () => {
+      for (const fn of st.listeners) { try { fn(source, st); } catch (err) { console.error(err); } }
+    };
+    st.promise = (async () => {
+      await probeInstalled();
+      const sections = await loadSections(source);
+      const groups = sections.flatMap((sec) => sec.groups);
+      st.groups = sourceGroupEntries(source, sections);
+      st.total = groups.length;
+      notify();
+      const packs = new Map(source.kind === "playlists" ? playlistPacks(source).map((p) => [p.collection, p]) : []);
+      let fresh = [];
+      const flush = () => {
+        // Appended in batches: a whole playlist compendium lands at once.
+        st.sounds = st.sounds.concat(sourceSoundEntries(source, sections, fresh));
+        fresh = [];
+        notify();
+      };
+      await Promise.all(groups.map((g) => pooled(async () => {
+        try {
+          if (source.kind === "playlists") {
+            const key = parsePadId(g.padId).groupKey;
+            const pack = packs.get(key.slice(0, key.lastIndexOf(":")));
+            if (pack) await seedPlaylistPack(source, pack);
+          }
+          // Await first: `fresh.push(await ...)` would push into the batch a flush already replaced.
+          const pad = await loadPackPad(g.padId);
+          fresh.push(pad);
+        } catch (err) {
+          console.warn(`tabletop-audio-soundpads | search skipped ${g.padId}`, err);
+        }
+        st.loaded++;
+        if (fresh.length >= 12) flush();
+      })));
+      st.done = true;
+      flush();
+    })().catch((err) => {
+      console.error(`tabletop-audio-soundpads | could not index sound pack ${source.id}`, err);
+      st.done = true;
+      notify();
+      indexCache.delete(source.id); // the next search tries again
+    });
+  }
+  if (listener) st.listeners.add(listener);
+  return st;
 }

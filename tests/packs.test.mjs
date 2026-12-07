@@ -5,8 +5,10 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import {
   PACK_SOURCES, sourceById, packPadId, parsePadId, isPackPad, hashId, prettify,
-  isAudioFile, folderPad, playlistPad, playlistSections, splitName, folderSections, joinPath, bareNameFixer
+  isAudioFile, folderPad, playlistPad, playlistSections, splitName, folderSections, joinPath, bareNameFixer,
+  playlistName, sourceGroupEntries, sourceSoundEntries
 } from "../scripts/packs.mjs";
+import { searchSounds, trailText } from "../scripts/sound-search.mjs";
 
 const MODULES = new URL("../../", import.meta.url);
 const modPath = (id) => decodeURIComponent(new URL(`${id}/`, MODULES).pathname).replace(/^\/([A-Za-z]:)/, "$1");
@@ -295,3 +297,123 @@ for (const src of PACK_SOURCES.filter((s) => s.kind === "playlists" && !["gab", 
     assert.ok(missing.length <= 1, `${src.id}: ${missing.length} missing`);
   });
 }
+
+// --- tab search (sourceGroupEntries / sourceSoundEntries) on the installed packs ---
+
+/** A folder tab read from disk the way loadSections + loadPackPad read it in Foundry. */
+function diskFolderTab(src) {
+  const mod = src.modules[0];
+  const root = join(modPath(mod), src.root);
+  const tops = subDirs(root).map((name) => ({ name, subs: (src.depth ?? 1) >= 2 ? subDirs(join(root, name)) : [] }));
+  const sections = folderSections(src, mod, tops);
+  const pads = sections.flatMap((sec) => sec.groups.map((g) => {
+    const group = parsePadId(g.padId).groupKey.split("/").slice(1).join("/");
+    return folderPad(src, { padId: g.padId, name: g.name, base: joinPath(`modules/${mod}`, src.root, group), files: walk(join(root, group)) });
+  }));
+  return { sections, pads };
+}
+
+/** The Game Audio Bundle tab from its NeDB files: one section per bundle, as playlistSections makes it. */
+function diskGabTab() {
+  const src = sourceById("gab");
+  const packs = [], pads = [];
+  for (const id of src.modules) {
+    const db = join(modPath(id), "packs", "playlist1.db");
+    if (!existsSync(db)) continue;
+    const docs = readFileSync(db, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
+    const collection = `${id}.playlist1`;
+    packs.push({ collection, title: id, folders: new Map(), index: docs.map((d) => ({ _id: d._id, name: d.name, sort: d.sort })) });
+    for (const d of docs) pads.push(playlistPad(src, { padId: packPadId("gab", `${collection}:${d._id}`), name: playlistName(src, d.name), sounds: d.sounds }));
+  }
+  return { sections: playlistSections("gab", packs), pads };
+}
+
+test("playlistName: split names only for packs that ask for it", () => {
+  assert.equal(playlistName(sourceById("ivan"), "Moods_calm"), "Moods › Calm");
+  assert.equal(playlistName(sourceById("ivan"), "01 Ambiances"), "Ambiances");
+  assert.equal(playlistName(sourceById("gab"), "Moods_calm"), "Moods_calm");
+});
+
+test("tab search: groups and sounds are found through every level (synthetic)", () => {
+  const src = sourceById("psfx");
+  const sections = [{ title: "Spells", groups: [{ padId: "pk:psfx:psfx/cantrips", name: "Cantrips" }] }];
+  const pad = folderPad(src, { padId: "pk:psfx:psfx/cantrips", name: "Cantrips", base: "modules/psfx/library/cantrips",
+    files: ["fire-bolt/v1/impact/hit-01.ogg", "ray-of-frost/ray.ogg"] });
+  const groups = sourceGroupEntries(src, sections);
+  assert.deepEqual(groups[0].trail, ["PSFX", "Spells"]);
+  assert.equal(groups[0].icon, src.icon);
+  assert.equal(searchSounds(groups, "spells cantrips").total, 1);
+  const sounds = sourceSoundEntries(src, sections, [pad]);
+  const hit = (q) => searchSounds(sounds, q).results.map((e) => e.layer.local.split("/").pop());
+  // Category (first sub-folder, also its label), deeper folders, group, section, tab.
+  assert.deepEqual(hit("fire bolt"), ["hit-01.ogg"]);
+  assert.deepEqual(hit("impact"), ["hit-01.ogg"]);
+  assert.deepEqual(hit("v1"), ["hit-01.ogg"]);
+  assert.deepEqual(hit("spells frost").length, 1);
+  assert.deepEqual(hit("psfx cantrips").length, 2);
+  assert.deepEqual(sounds[0].trail, ["PSFX", "Spells", "Cantrips", "Fire Bolt"]);
+});
+
+const wfrp = sourceById("wfrp");
+test("installed WFRP4e Sounds: one word finds sounds inside several groups and sub-folders", { skip: !existsSync(modPath("wfrp4e-sounds")) }, () => {
+  const { sections, pads } = diskFolderTab(wfrp);
+  const sounds = sourceSoundEntries(wfrp, sections, pads);
+  const groupsOf = (q) => new Set(searchSounds(sounds, q, 10000).results.map((e) => e.padName));
+  // Sounds from several groups at once (the owner's report: magic AND item, not only group cards).
+  for (const g of ["Item", "Magic"]) assert.ok(groupsOf("damage").has(g), `damage: ${[...groupsOf("damage")]}`);
+  for (const g of ["Magic", "Weapon"]) assert.ok(groupsOf("fire").has(g), `fire: ${[...groupsOf("fire")]}`);
+  // A sub-folder narrows it: "funny" is magic/funny/, hit/funny/, ...; and the group name narrows further.
+  const funny = searchSounds(sounds, "funny damage", 10000).results.map((e) => e.layer.local.split("/").slice(-3, -1).join("/"));
+  assert.deepEqual([...new Set(funny)].sort(), ["hit/funny", "magic/funny"]);
+  const magicFunny = searchSounds(sounds, "magic funny damage", 10000).results;
+  assert.ok(magicFunny.length && magicFunny.every((e) => e.layer.local.includes("/magic/funny/cast_damage")));
+  // The sub-folder ends the place, so same-named files of hit/ and hit/funny/ read apart.
+  const soaked = searchSounds(sounds, "damage soaked 1", 10000).results.map((e) => trailText(e.trail, 1));
+  assert.ok(soaked.includes("Hit") && soaked.includes("Hit › Funny"), soaked.join(" | "));
+  // Groups are still found by name.
+  assert.deepEqual(searchSounds(sourceGroupEntries(wfrp, sections), "magic").results.map((g) => g.name), ["Magic"]);
+});
+
+// Every installed folder tab: each sound is found by its own name AND its sub-folders inside its tab.
+for (const src of PACK_SOURCES.filter((s) => s.kind === "folders")) {
+  test(`installed ${src.label}: every sound is found by its name and by its folder path`, { skip: !existsSync(modPath(src.modules[0])) }, () => {
+    const { sections, pads } = diskFolderTab(src);
+    const sounds = sourceSoundEntries(src, sections, pads);
+    assert.equal(sounds.length, pads.reduce((n, p) => n + p.layers.length, 0));
+    for (const e of sounds) {
+      // Every folder between the tab root and the file (sections, groups, nested sub-folders) is searchable.
+      const dirs = e.layer.local.split("/").slice(2 + src.root.split("/").filter(Boolean).length, -1).map(prettify).join(" ");
+      const q = `${e.layer.label} ${dirs}`;
+      assert.ok(searchSounds(sounds, q, 100000).results.includes(e), `${src.id}: "${q}" misses ${e.layer.local}`);
+    }
+  });
+}
+
+test("installed packs: the All-tab index (every pack at once) builds and searches fast", { skip: !existsSync(modPath("gAudioBundle-1")) }, () => {
+  const t0 = performance.now();
+  const gab = diskGabTab();
+  const tabs = [[sourceById("gab"), gab],
+    ...PACK_SOURCES.filter((s) => s.kind === "folders" && existsSync(modPath(s.modules[0]))).map((s) => [s, diskFolderTab(s)])];
+  const tRead = performance.now() - t0;
+  const t1 = performance.now();
+  let sounds = [], groups = [];
+  for (const [src, tab] of tabs) {
+    sounds = sounds.concat(sourceSoundEntries(src, tab.sections, tab.pads));
+    groups = groups.concat(sourceGroupEntries(src, tab.sections));
+  }
+  const tBuild = performance.now() - t1;
+  const gabSounds = gab.pads.reduce((n, p) => n + p.layers.length, 0);
+  assert.ok(gabSounds > 3000, `GAB ${gabSounds}`);
+  // Worst case: one letter hits nearly everything; then a typical word.
+  const time = (q) => { const t = performance.now(); for (let i = 0; i < 20; i++) { searchSounds(sounds, q); searchSounds(groups, q); } return (performance.now() - t) / 20; };
+  const one = time("e"), word = time("rain");
+  console.log(`All-tab index: ${sounds.length} sounds, ${groups.length} groups; disk read ${tRead.toFixed(0)} ms (test only), entries ${tBuild.toFixed(0)} ms, search "e" ${one.toFixed(1)} ms, "rain" ${word.toFixed(1)} ms`);
+  assert.ok(sounds.length > 7000);
+  assert.ok(tBuild < 1500, `building entries took ${tBuild} ms`);
+  assert.ok(one < 40, `one-letter search took ${one} ms`);
+  assert.ok(word < 15, `word search took ${word} ms`);
+  // GAB sounds carry their place: tab › bundle › playlist.
+  const rain = searchSounds(sounds, "rain thunder").results[0];
+  assert.equal(rain.trail[0], "Game Audio Bundle");
+  assert.equal(rain.trail.length, 3);
+});
