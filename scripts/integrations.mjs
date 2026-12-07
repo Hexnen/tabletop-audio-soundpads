@@ -58,11 +58,12 @@ export const UI_KEY = "ui:";
 export const uiKey = (owner) => `${UI_KEY}${owner}`;
 const REGISTERED = new Map();      // key -> partner
 
-/** Add (or replace) a registered partner: { id (its module id), key, name, use, icon, switchHint } (missing words get defaults). */
+/** Add (or replace) a registered partner: { id (the registering owner; its module id unless `module` says another), key, module,
+ *  name, use, icon, switchHint } (missing words get defaults). */
 export function addPartner(p) {
   if (!p || typeof p.key !== "string" || typeof p.id !== "string") return null;
   const row = Object.freeze({
-    id: p.id, key: p.key,
+    id: p.id, key: p.key, module: typeof p.module === "string" && p.module ? p.module : p.id,
     name: String(p.name || p.id), use: String(p.use || "TAS.Info.Partner.ui"),
     icon: String(p.icon || "fa-solid fa-hand-pointer"), switchHint: String(p.switchHint || "TAS.Info.Switch.ui")
   });

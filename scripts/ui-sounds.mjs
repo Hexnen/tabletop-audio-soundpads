@@ -3,7 +3,7 @@
  *
  * Reached as `game.modules.get("tabletop-audio-soundpads").api.ui` (set when the module's api object is, on "ready"); the hook
  * "tabletopAudioUiReady" (ui) fires once it is reachable there, so a consumer that started earlier can register then.
- *   v                          1
+ *   v                          2 (1 + areas: the one click dispatcher, ui-press.mjs; a consumer that needs areas checks v >= 2)
  * SYSTEM-AGNOSTIC: this file knows no game system. Each system's module brings its own cue set (which file for which action) and
  * plays it from its own sheets; invincible-plus-ultra's sheet sounds are the first (the Invincible preset). Another system's module
  * registers the same way.
@@ -24,13 +24,18 @@
  *                                 voices    at most this many of the cue at once; a new one stops the oldest (default 3)
  *                                 lead      false: play from the file's start (default: skip the leading silence, see leadIn)
  *                                 label     the cue's name in the user's language (the gear's volume slider; default: the key)
+ *                              about.module: the module the row's status is read from when `owner` is not a module id (one module may
+ *                              register several owners, each with its own switch: invincible-plus-ultra's sheets and its own UI)
  *   CueSet: { owner, names() (the cues that are playable), has(name), on() (the GM's switch), play(name, { event, gain }) -> bool,
+ *             area(def) -> remover: a region of the page whose presses this owner answers (ui-press.mjs: ONE document listener for
+ *                 every module; the innermost area decides; exactly one cue per press). Re-registering the owner drops its areas.
  *             ready (Promise: every file loaded and measured; it waits for the browser's audio unlock) }
  *   play(`${owner}.${name}`, opts)  the same from the api object
  *   volume(fullName)           the user's multiplier of that cue (1 = its default; set in the gear window)
  *   stats()                    { cues: [{ name, variants: [{ src, offset, gain, rmsDb, ready }] }], plays: the last 30 plays with
  *                                 their latency: inputMs (the event's timestamp -> the start call), outMs (the context's base +
- *                                 output latency), atMs (performance.now() of the start) }
+ *                                 output latency), atMs (performance.now() of the start), areas, presses: the last 30 presses
+ *                                 the dispatcher handled with its own cost in ms }
  *
  * VOLUME PER CUE (the owner, 2026-12-07): the gear window shows one slider per registered cue under its module's row (uiCueRows; built
  * from this registry, so another system's cue set gets its own sliders). CLIENT setting "uiVolumes" { "<owner>.<cue>": 0..2 }: a
@@ -48,6 +53,7 @@
 import { makeSound, contextOf } from "./local-mix.mjs";
 import { addPartner, integrationOn, uiKey } from "./integrations.mjs";
 import { moduleOnServer } from "./packs.mjs";
+import { addArea, removeAreas, cancelHeld, pressStats } from "./ui-press.mjs";
 
 const MODULE_ID = "tabletop-audio-soundpads";
 const CHANNEL = "interface";
@@ -203,6 +209,7 @@ class Cue {
     const ok = this.variants.filter((v) => !v.failed);
     if (!ok.length) return false;
     this.last = now;
+    cancelHeld();      // a dialog's / context menu's click waiting to sound: this cue (its action's own) is the press's one sound
     const idx = pickVariant(ok.length, this.lastVariant);
     this.lastVariant = idx;
     const inputMs = event && Number.isFinite(event.timeStamp) ? +(now - event.timeStamp).toFixed(2) : null;
@@ -263,8 +270,9 @@ export function uiCueRows(owner) {
 function register(owner, defs = {}, about = {}) {
   owner = String(owner ?? "?");
   const key = uiKey(owner);
-  addPartner({ id: owner, key, name: about?.name, use: about?.use, icon: about?.icon });
+  addPartner({ id: owner, key, module: about?.module, name: about?.name, use: about?.use, icon: about?.icon });
   for (const [k, c] of [...CUES]) if (k.startsWith(`${owner}.`)) { c.end(); CUES.delete(k); }
+  removeAreas(owner);
   const mine = new Map();
   for (const [name, raw] of Object.entries(defs ?? {})) {
     const def = normalizeDef(raw);
@@ -281,16 +289,17 @@ function register(owner, defs = {}, about = {}) {
     names: () => [...mine].filter(([, c]) => c.playable && !c.dead).map(([n]) => n),
     has: (name) => !!mine.get(name)?.playable,
     on: () => switchOn(key),
-    play: (name, opts) => mine.get(name)?.play(opts) ?? false
+    play: (name, opts) => mine.get(name)?.play(opts) ?? false,
+    area: (def) => addArea(owner, def, (name, event) => mine.get(name)?.play({ event }) ?? false)
   });
 }
 
 export const UI = Object.freeze({
-  v: 1,
+  v: 2,
   register,
   play: (fullName, opts) => CUES.get(fullName)?.play(opts) ?? false,
   volume: cueVolume,      // the user's multiplier of a cue ("owner.name"), 1 = its default
-  stats: () => ({ cues: [...CUES.values()].map((c) => c.stats()), plays: PLAYS.slice() })
+  stats: () => ({ cues: [...CUES.values()].map((c) => c.stats()), plays: PLAYS.slice(), ...pressStats() })
 });
 
 /* ---------------------------------------------------------------- reachable as api.ui

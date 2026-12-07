@@ -72,7 +72,8 @@ test("register: a missing pack leaves its cue silent; the owner is a partner wit
     tab: { module: "sounds", files: ["assets/actions/page-flip/page-flip-01.ogg"] },
     hit: { module: "not-installed", files: ["x.ogg"] }
   }, { name: "Some system: sheet sounds" });
-  assert.equal(U.UI.v, 1);
+  assert.equal(U.UI.v, 2);      // 2 = 1 + areas (the click dispatcher, ui-press.mjs)
+  assert.equal(typeof set.area, "function");
   await new Promise((r) => setTimeout(r, 50));      // the probe of the module that is not on the server (a HEAD that fails here)
   assert.equal(set.has("hit"), false);
   assert.equal(set.has("tab"), true);
@@ -87,6 +88,13 @@ test("register: a missing pack leaves its cue silent; the owner is a partner wit
   assert.equal(row.switchHint, "TAS.Info.Switch.ui");
   assert.equal(row.use, "TAS.Info.Partner.ui");
   assert.equal(row.on, false);
+  assert.equal(row.module, "some-system-module", "the owner is its module unless about.module says another");
+  // a second owner of the same module (its own switch): the row's status comes from about.module
+  U.UI.register("some-system-module-ui", {}, { module: "some-system-module", name: "Some system: its windows" });
+  const rows2 = partnerRows({ state: (id) => (id === "some-system-module" ? "active" : "missing"), on: () => true, registered: I.registeredPartners() });
+  const r2 = rows2.find((r) => r.id === "some-system-module-ui");
+  assert.equal(r2.key, "ui:some-system-module-ui");
+  assert.equal(r2.state, "active");
   // locked audio: nothing plays (and nothing throws)
   assert.equal(set.play("tab"), false);
   assert.equal(U.UI.play("some-system-module.tab"), false);

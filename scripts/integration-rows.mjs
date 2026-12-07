@@ -62,7 +62,7 @@ export function partnerRows({ state, on, extra = () => null, registered = [], cu
   // `registered`: the partners that announced themselves at run time (integrations.mjs addPartner), after the written ones
   const known = new Set(PARTNERS.map((p) => p.key));
   return [...PARTNERS, ...registered.filter((p) => !known.has(p.key))].map((p) => {
-    const st = state(p.id);
+    const st = state(p.module ?? p.id);      // a registered owner that is not itself a module id: its module's state
     return { ...p, state: st, statusKey: statusKey(st), switchHint: p.switchHint ?? `TAS.Info.Switch.${p.key}`, on: on(p.key), detail: st === "active" ? extra(p.id) : null, cues: cues(p) ?? null };
   });
 }
