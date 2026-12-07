@@ -13,6 +13,7 @@
  */
 
 import { migratePath } from "./paths.mjs";
+import { makeSound } from "./local-mix.mjs";
 
 const MODULE_ID = "tabletop-audio-soundpads";
 const FADE_MS = 600;
@@ -461,28 +462,11 @@ export class SoundPadEngine {
   }
 
   async #makeSound(layer, { preferLocal } = {}) {
-    const sound = game.audio.create({
-      src: this.resolveSrc(layer, { preferLocal }),
-      context: this.#contextFor(layer),
-      // v14's option is `singleton` (default true): a shared per-src Sound would
-      // ignore play() while already playing (no overlapping hits) and collect a
-      // new pair of stop/end listeners on every play of that tile.
-      singleton: false,
-      autoplay: false
-    });
-    await sound.load();
-    // Optional: follow the "everything" filters of Moinen's Sound Filters (loops are
-    // PlaylistSounds and get them on their own; one-shots are standalone Sounds).
-    // Only after a successful load: a failed Sound never plays, so it never fires the
-    // stop/end that removes its filter rack (the rack would leak).
-    try {
-      if (!sound.failed && game.modules.get("moinens-sound-filters")?.active) {
-        game.modules.get("moinens-sound-filters").api?.attachGlobal?.(sound);
-      }
-    } catch (err) {
-      console.warn(`${MODULE_ID} | sound filters unavailable`, err);
-    }
-    return sound;
+    // Not a singleton (v14's `singleton` default would ignore play() while one plays:
+    // no overlapping hits), loaded, then on Moinen's Sound Filters' "everything" rack
+    // (loops are PlaylistSounds and get it on their own). One helper, shared with the
+    // local mix service other modules use (local-mix.mjs makeSound).
+    return makeSound(this.resolveSrc(layer, { preferLocal }), this.#contextFor(layer));
   }
 
   async playOneShot(padId, layer, { volume, preferLocal, owner } = {}) {

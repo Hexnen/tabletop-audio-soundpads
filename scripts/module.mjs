@@ -1,8 +1,9 @@
 import { SoundPadEngine } from "./engine.mjs";
 import { SoundPadApp } from "./soundpad-app.mjs";
-import { installAudioResolver, installPathGuards, runPathMigration } from "./paths.mjs";
+import { installAudioResolver, installPathGuards, migratePath, runPathMigration } from "./paths.mjs";
 import { sync } from "./shared/sync/index.mjs";
 import { isPackPad, loadPackPad } from "./packs.mjs";
+import { createLocalApi } from "./local-mix.mjs";
 
 export const MODULE_ID = "tabletop-audio-soundpads";
 const PADS_PATH = `modules/${MODULE_ID}/packs/pads`;
@@ -41,6 +42,9 @@ function scope() {
 }
 /** Hooks for the life of the page (never unhooked, as before). */
 const life = scope();
+
+/** The local playback service for other modules (api.local): pad layers by their LOCAL copy only (the CDN cannot be streamed). */
+const LOCAL = createLocalApi({ getPad: (padId) => TAS.getPad(padId), localSrc: (layer) => (layer?.local ? migratePath(layer.local) : null) });
 
 /** Module-wide singletons, reachable via game.modules.get(MODULE_ID).api */
 export const TAS = {
@@ -377,7 +381,9 @@ life.once("ready", async () => {
   }
 
   const mod = game.modules.get(MODULE_ID);
-  if (mod) mod.api = { TAS, open: () => SoundPadApp.open() };
+  // `local`: the playback service other modules use (local-mix.mjs; moinen-maps' weather sounds).
+  if (mod) mod.api = { TAS, open: () => SoundPadApp.open(), local: LOCAL };
+  Hooks.callAll("tabletopAudioLocalReady", LOCAL);
 
   // The scene-control button exists before "ready" (initializeUI runs while the
   // canvas is still loading), so a window opened that early rendered with no
