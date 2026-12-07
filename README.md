@@ -54,6 +54,15 @@ The window opens on a **picker** with two tabs:
   time). Soundscape audio is large (~14 MB each); download what you want with
   `node scrape_soundscapes.mjs --audio <genre|number|all>`.
 
+- **Sound-pack tabs** — one extra tab per sound module that is *active* in the
+  world: **PSFX**, **Game Audio Bundle** (1-4 in one tab), **Tabletop RPG Music**
+  and **Ivan Duch** (Ivan Duch's Music Packs). Their playlists (or, for PSFX, the
+  library folders) become boards of tiles that work like a pad; sounds are read
+  and played straight from the installed module, nothing is copied. Each tab
+  shows the pack's credit (Ivan Duch's music requires attribution). A module
+  that is not installed or not enabled gets no tab. New packs are one
+  descriptor in `scripts/packs.mjs`.
+
 On a pad board (▦ returns to the picker):
 
 - **Category tabs** filter tiles (Backgrounds / Tones / Creatures / Events / Music).

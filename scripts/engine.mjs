@@ -42,6 +42,11 @@ export function spriteStopGuard(sound, seg, delayMs = (seg.duration + 0.05) * 10
   }, delayMs);
 }
 
+/** Foundry audio bus of a layer: its own (sound packs set one), else soundscapes on Music, the rest on Environment. */
+export function channelOf(layer) {
+  return layer?.channel ?? (layer?.type === "soundscape" ? "music" : "environment");
+}
+
 // Pick the best source URL for this layer given the user's settings + browser.
 const CAN_OGG = (() => {
   try {
@@ -338,7 +343,7 @@ export class SoundPadEngine {
           repeat: loop,
           volume: gain,
           fade: fade ? FADE_MS : 0,
-          channel: layer.type === "soundscape" ? "music" : "environment",
+          channel: channelOf(layer),
           pausedTime: 0,
           flags: { [MODULE_ID]: { key, padId, layerId: layer.id, type: layer.type } }
         }
@@ -385,7 +390,7 @@ export class SoundPadEngine {
         repeat: false,
         volume: gain,
         fade: 0,
-        channel: layer.type === "soundscape" ? "music" : "environment",
+        channel: channelOf(layer),
         playing: true,
         pausedTime: segment ? segment.offset : 0,
         flags: { [MODULE_ID]: { key: oneKey, padId, layerId: layer.id, type: layer.type, oneshot: true } }
@@ -448,16 +453,17 @@ export class SoundPadEngine {
 
   // --- one-shots (manual Sound; mirrored to players via socket) ------------
 
-  #contextFor(type) {
+  #contextFor(layer) {
     const a = game.audio;
-    if (type === "music" || type === "soundscape") return a.music;
+    if (layer.channel) return a[layer.channel] ?? a.environment ?? a.music;
+    if (layer.type === "music" || layer.type === "soundscape") return a.music;
     return a.environment ?? a.music;
   }
 
   async #makeSound(layer, { preferLocal } = {}) {
     const sound = game.audio.create({
       src: this.resolveSrc(layer, { preferLocal }),
-      context: this.#contextFor(layer.type),
+      context: this.#contextFor(layer),
       // v14's option is `singleton` (default true): a shared per-src Sound would
       // ignore play() while already playing (no overlapping hits) and collect a
       // new pair of stop/end listeners on every play of that tile.

@@ -1,5 +1,9 @@
 import { MODULE_ID, TAS, emit, getSetting, SOUNDSCAPE_PAD } from "./module.mjs";
-import { buildEntries, searchSounds } from "./sound-search.mjs";
+import { buildEntries, normalize, searchSounds } from "./sound-search.mjs";
+import { availableSources, loadSections, sourceById } from "./packs.mjs";
+
+/** Picker tab id of a sound pack ("pack-psfx"); the other tabs are "pads" and "soundscapes". */
+const PACK_TAB = "pack-";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -16,6 +20,9 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
   #view = "pads";
   /** Within the picker: "pads" or "soundscapes". */
   #browseTab = "pads";
+  /** Sound-pack tabs: resolved sections per source id (loaded lazily, once), and the group filter text. */
+  #packSections = new Map();
+  #packSearch = "";
   /** Soundscape genre filter. */
   #ssGenre = "all";
   /** Soundscape search text (title/flavor). */
@@ -164,8 +171,18 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
     context.nowPlayingOpen = this.#nowPlayingOpen;
 
     if (context.browse) {
+      const packs = availableSources();
+      // A pack whose module was switched off (or a stale tab id) falls back to the pads.
+      if (this.#browseTab.startsWith(PACK_TAB) && !packs.some((p) => PACK_TAB + p.id === this.#browseTab)) {
+        this.#browseTab = "pads";
+      }
+      context.packTabs = packs.map((p) => ({
+        tab: PACK_TAB + p.id, label: p.label, icon: p.icon, active: this.#browseTab === PACK_TAB + p.id
+      }));
       context.tabPads = this.#browseTab === "pads";
       context.tabSS = this.#browseTab === "soundscapes";
+      context.tabPack = this.#browseTab.startsWith(PACK_TAB);
+      if (context.tabPack) this.#preparePack(context, sourceById(this.#browseTab.slice(PACK_TAB.length)));
       if (context.tabSS) this.#prepareSoundscapes(context);
       if (context.tabPads) await this.#prepareSearch(context);
     }
@@ -174,9 +191,11 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
       context.categories = ["all", ...pad.categories].map((c) => ({
         key: c,
         active: c === this.#filter,
-        label: game.i18n.localize(`TAS.Cat.${c}`)
+        // Sound packs name their own categories (their sub-folders).
+        label: pad.categoryLabels?.[c] ?? game.i18n.localize(`TAS.Cat.${c}`)
       }));
       context.tiles = pad.layers.map((l) => this.#tileFor(padId, l));
+      if (pad.credit) context.padCredit = { text: game.i18n.localize(pad.credit), link: pad.link };
     } else {
       context.categories = [];
       if (!context.searching) context.tiles = [];
@@ -248,6 +267,35 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
     context.searchMore = total > results.length
       ? game.i18n.format("TAS.Search.More", { shown: results.length, total })
       : "";
+  }
+
+  /**
+   * A sound-pack tab: its groups (playlists / folders) as cards in sections. The
+   * first visit loads the list in the background (compendium indexes or one folder
+   * listing) and re-renders when it is in; nothing is fetched before that.
+   */
+  #preparePack(context, source) {
+    context.packIcon = source.icon;
+    context.packCredit = source.credit ? game.i18n.localize(source.credit) : "";
+    context.packLink = source.link;
+    context.packSearch = this.#packSearch;
+    const sections = this.#packSections.get(source.id);
+    if (!sections) {
+      context.packLoading = true;
+      loadSections(source).then((loaded) => {
+        this.#packSections.set(source.id, loaded);
+        if (this.rendered) this.render();
+      }).catch((err) => {
+        console.error(`${MODULE_ID} | could not list sound pack ${source.id}`, err);
+        this.#packSections.set(source.id, []);
+        if (this.rendered) this.render();
+      });
+      return;
+    }
+    context.packSections = sections.map((sec, i) => ({
+      ...sec, index: i,
+      groups: sec.groups.map((g) => ({ ...g, search: normalize(`${g.name} ${sec.title}`) }))
+    }));
   }
 
   #prepareSoundscapes(context) {
@@ -326,10 +374,13 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
       this.#applySsSearch(); // re-apply after a (genre) re-render
     }
     this.#wirePadSearch();
+    this.#wirePackSearch();
 
     // Decode this pad's audio up front so the first click on any tile is
     // instant (otherwise the first play stalls while the file is decoded).
-    if (context.pad && !this.#preloaded.has(context.padId)) {
+    // Sound-pack groups can hold long music tracks: decode a sound on hover instead.
+    if (context.pad?.pack) this.#wireHoverPreload(context.padId, context.pad);
+    else if (context.pad && !this.#preloaded.has(context.padId)) {
       this.#preloaded.add(context.padId);
       this.#preloadPad(context.pad);
     }
@@ -348,6 +399,50 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
         // Creating + loading caches the decoded buffer Foundry reuses on play.
         game.audio.create({ src, singleton: true }).load().catch(() => {});
       } catch {}
+    }
+  }
+
+  /** Decode one sound when its tile is first hovered (board of a sound-pack group). */
+  #wireHoverPreload(padId, pad) {
+    const layers = new Map((pad.layers ?? []).map((l) => [l.id, l]));
+    for (const tile of this.element.querySelectorAll(".tas-tile[data-layer-id]")) {
+      const key = this.#lk(padId, tile.dataset.layerId);
+      if (this.#preloaded.has(key)) continue;
+      tile.addEventListener("pointerenter", () => {
+        const layer = layers.get(tile.dataset.layerId);
+        if (!layer || this.#preloaded.has(key)) return;
+        this.#preloaded.add(key);
+        try {
+          game.audio.create({ src: TAS.engine.resolveSrc(layer, { preferLocal: TAS.preferLocal() }), singleton: true }).load().catch(() => {});
+        } catch {}
+      }, { once: true });
+    }
+  }
+
+  /** Sound-pack tab filter: hides group cards live (no re-render), and section titles left empty. */
+  #wirePackSearch() {
+    const input = this.element.querySelector("input.tas-search[name=packSearch]");
+    if (!input) return;
+    if (document.activeElement === input) input.setSelectionRange(input.value.length, input.value.length);
+    input.addEventListener("input", (ev) => {
+      this.#packSearch = ev.currentTarget.value;
+      this.#applyPackSearch();
+    });
+    this.#applyPackSearch();
+  }
+
+  #applyPackSearch() {
+    const words = normalize(this.#packSearch).split(" ").filter(Boolean);
+    const shown = new Set();
+    for (const card of this.element.querySelectorAll(".tas-pack-card")) {
+      // Word starts, so "rain" finds "Rain And Thunder" but not "Trains".
+      const hay = (card.dataset.search ?? "").split(" ");
+      const hit = words.every((w) => hay.some((h) => h.startsWith(w)));
+      card.style.display = hit ? "" : "none";
+      if (hit) shown.add(card.dataset.section);
+    }
+    for (const head of this.element.querySelectorAll(".tas-pack-section")) {
+      head.style.display = shown.has(head.dataset.section) ? "" : "none";
     }
   }
 
@@ -505,7 +600,7 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const sourceName = (padId) =>
       padId === SOUNDSCAPE_PAD
         ? game.i18n.localize("TAS.Tab.Soundscapes")
-        : TAS.index.find((p) => p.id === padId)?.name ?? padId;
+        : TAS.index.find((p) => p.id === padId)?.name ?? TAS.padCache.get(padId)?.name ?? padId;
     const items = [];
     for (const e of state.layers ?? []) {
       items.push({
@@ -542,6 +637,8 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static #onSwitchTab(event, target) {
+    // Each pack tab starts unfiltered (a filter typed for one pack would hide another's groups).
+    if (target.dataset.tab !== this.#browseTab) this.#packSearch = "";
     this.#browseTab = target.dataset.tab;
     this.render();
   }

@@ -2,6 +2,7 @@ import { SoundPadEngine } from "./engine.mjs";
 import { SoundPadApp } from "./soundpad-app.mjs";
 import { installAudioResolver, installPathGuards, runPathMigration } from "./paths.mjs";
 import { sync } from "./shared/sync/index.mjs";
+import { isPackPad, loadPackPad } from "./packs.mjs";
 
 export const MODULE_ID = "tabletop-audio-soundpads";
 const PADS_PATH = `modules/${MODULE_ID}/packs/pads`;
@@ -50,6 +51,12 @@ export const TAS = {
   /** Load (and memoize) a single pad descriptor. */
   async getPad(padId) {
     if (this.padCache.has(padId)) return this.padCache.get(padId);
+    // A group of another module's sound pack (packs.mjs): built at runtime, never cached as a file.
+    if (isPackPad(padId)) {
+      const pad = await loadPackPad(padId);
+      this.padCache.set(padId, pad);
+      return pad;
+    }
     const pad = await foundry.utils.fetchJsonWithTimeout(`${PADS_PATH}/${padId}.json`);
     this.padCache.set(padId, pad);
     return pad;

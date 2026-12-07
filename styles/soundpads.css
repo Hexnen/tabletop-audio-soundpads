@@ -615,3 +615,59 @@
   opacity: 0.7;
   padding: 30px;
 }
+
+/* Sound packs of other modules (PSFX, Game Audio Bundle, Tabletop RPG Music, Ivan Duch):
+   text cards for their playlists / folders, grouped under section titles. */
+.tas-app .tas-pack-grid {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.tas-app .tas-pack-section {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  padding: 0 2px 2px;
+  border: none;
+  border-bottom: 1px solid #3a3a44;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #c8a24a;
+}
+.tas-app .tas-pad-card.tas-pack-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 10px;
+  /* hundreds of cards: off-screen ones skip style and layout */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 52px;
+}
+.tas-app .tas-pack-card .tas-pack-icon {
+  flex: 0 0 auto;
+  font-size: 16px;
+  color: #8f8a80;
+}
+.tas-app .tas-pack-card:hover .tas-pack-icon { color: #c8a24a; }
+.tas-app .tas-pad-card.tas-pack-card .tas-pad-name {
+  position: static;
+  padding: 0;
+  background: none;
+  opacity: 1;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.25;
+  color: #e6e1d6;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+/* Attribution line of a pack (tab and its boards). */
+.tas-app .tas-credit {
+  margin: 0;
+  padding: 2px 4px;
+  font-size: 11px;
+  color: #a9a397;
+}
+.tas-app .tas-credit a { color: #c8a24a; margin-left: 4px; }

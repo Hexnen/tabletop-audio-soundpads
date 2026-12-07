@@ -39,5 +39,12 @@
   "TAS.Search.None": "Brak pasujących dźwięków.",
   "TAS.Search.More": "Pokazano {shown} z {total}. Wpisz więcej, by zawęzić.",
   "TAS.PathMigration.Done": "SoundPads: przeniesiono {refs} ścieżek audio w {docs} dokumentach do Data/tabletop-audio.",
-  "TAS.PathMigration.Failed": "SoundPads: migracja ścieżek audio nie powiodła się dla {failed} dokumentów; ponowi się przy następnym wczytaniu. Szczegóły w konsoli."
+  "TAS.PathMigration.Failed": "SoundPads: migracja ścieżek audio nie powiodła się dla {failed} dokumentów; ponowi się przy następnym wczytaniu. Szczegóły w konsoli.",
+  "TAS.Packs.Loading": "Wczytywanie…",
+  "TAS.Packs.Empty": "Brak dźwięków w tej paczce.",
+  "TAS.Packs.Filter": "Filtruj…",
+  "TAS.Packs.Credit.psfx": "Dźwięki: PSFX – Peri's Sound Effects, autor Peri (darmowe, licencja niekomercyjna).",
+  "TAS.Packs.Credit.gab": "Dźwięki: paczka Sonniss #GameAudioGDC, oprac. DatDamnZotz (bez opłat licencyjnych).",
+  "TAS.Packs.Credit.trm": "Muzyka: Tabletop RPG Music (darmowa; wesprzyj kompozytora na Patreonie).",
+  "TAS.Packs.Credit.ivan": "Muzyka: Ivan Duch (ivanduch.com)."
 }

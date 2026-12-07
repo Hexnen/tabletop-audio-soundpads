@@ -38,6 +38,11 @@
     <button type="button" class="tas-tab {{#if tabSS}}active{{/if}}" data-action="switchTab" data-tab="soundscapes">
       <i class="fa-solid fa-compact-disc"></i> {{localize "TAS.Tab.Soundscapes"}}
     </button>
+    {{#each packTabs}}
+    <button type="button" class="tas-tab tas-pack-tab {{#if this.active}}active{{/if}}" data-action="switchTab" data-tab="{{this.tab}}">
+      <i class="{{this.icon}}"></i> {{this.label}}
+    </button>
+    {{/each}}
     <div class="tas-toolbar-right">
       {{#if tabSS}}
         <button type="button" class="tas-toggle {{#if ssLoop}}on{{/if}}" data-action="ssLoop"
@@ -61,6 +66,10 @@
       {{#if tabPads}}
         <input type="search" class="tas-search" name="padSearch" placeholder="{{localize 'TAS.Search.Placeholder'}}"
                value="{{padSearch}}" autocomplete="off" spellcheck="false">
+      {{/if}}
+      {{#if tabPack}}
+        <input type="search" class="tas-search" name="packSearch" placeholder="{{localize 'TAS.Packs.Filter'}}"
+               value="{{packSearch}}" autocomplete="off" spellcheck="false">
       {{/if}}
       {{#if tabSS}}
         <input type="text" class="tas-search" name="ssSearch" placeholder="{{localize 'TAS.SearchPlaceholder'}}" value="{{ssSearch}}">
@@ -95,6 +104,30 @@
     </div>
     {{else}}
     <p class="tas-empty">{{localize "TAS.NoPads"}}</p>
+    {{/if}}
+  {{else if tabPack}}
+    {{#if packCredit}}
+    <p class="tas-credit"><i class="fa-solid fa-circle-info"></i> {{packCredit}}
+      {{#if packLink}}<a href="{{packLink}}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>{{/if}}
+    </p>
+    {{/if}}
+    {{#if packLoading}}
+    <p class="tas-empty"><i class="fa-solid fa-spinner fa-spin"></i> {{localize "TAS.Packs.Loading"}}</p>
+    {{else if packSections.length}}
+    <div class="tas-pad-grid tas-pack-grid">
+      {{#each packSections}}
+        {{#if this.title}}<h3 class="tas-pack-section" data-section="{{this.index}}">{{this.title}}</h3>{{/if}}
+        {{#each this.groups}}
+        <button type="button" class="tas-pad-card tas-pack-card" data-action="openPad" data-pad-id="{{this.padId}}"
+                data-section="{{../index}}" data-search="{{this.search}}">
+          <i class="tas-pack-icon {{@root.packIcon}}"></i>
+          <span class="tas-pad-name">{{this.name}}</span>
+        </button>
+        {{/each}}
+      {{/each}}
+    </div>
+    {{else}}
+    <p class="tas-empty">{{localize "TAS.Packs.Empty"}}</p>
     {{/if}}
   {{else}}
     {{#if soundscapes.length}}
@@ -163,6 +196,12 @@
       </button>
     </div>
   </div>
+
+  {{#if padCredit}}
+  <p class="tas-credit"><i class="fa-solid fa-circle-info"></i> {{padCredit.text}}
+    {{#if padCredit.link}}<a href="{{padCredit.link}}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>{{/if}}
+  </p>
+  {{/if}}
 
   {{#if notDownloaded}}
   <div class="tas-banner">
