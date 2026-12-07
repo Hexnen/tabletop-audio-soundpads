@@ -18,7 +18,7 @@ globalThis.game = {
   audio: { locked: false, environment: "ENV", music: "MUS", create: (o) => { const s = new FakeSound(o); made.push(s); return s; }, buffers: { getBuffer: () => null } },
   modules: new Map()
 };
-const { createLocalApi, contextOf } = await import("../scripts/local-mix.mjs");
+const { createLocalApi, contextOf, makeSound, setFiltersGate, closeAllMixes } = await import("../scripts/local-mix.mjs");
 const PADS = { darkforest: { layers: [{ id: "bg_3", label: "Light Rain", gain: 0.4, local: "tabletop-audio/darkforest/rain.ogg" }, { id: "bg_9", label: "Remote only" }] } };
 const api = createLocalApi({ getPad: async (id) => PADS[id] ?? null, localSrc: (l) => l.local ?? null });
 const tick = () => new Promise((r) => setTimeout(r, 5));
@@ -92,4 +92,37 @@ test("cut(key): a playing one-shot is stopped with a fade, now or later", async 
   assert.equal(s2.playing, false);
   assert.equal(m.cut("none"), false);
   m.close(0);
+});
+
+test("Sound Filters hookup follows the owner's switch (setFiltersGate)", async () => {
+  const attached = [];
+  game.modules.set("moinens-sound-filters", { active: true, api: { attachGlobal: (s) => attached.push(s.src) } });
+  try {
+    await makeSound("a.ogg", "ENV");
+    setFiltersGate(() => false);
+    await makeSound("b.ogg", "ENV");
+    setFiltersGate(() => true);
+    await makeSound("c.ogg", "ENV");
+    setFiltersGate(null); // unset = on
+    await makeSound("d.ogg", "ENV");
+    assert.deepEqual(attached, ["a.ogg", "c.ogg", "d.ogg"]);
+  } finally {
+    game.modules.delete("moinens-sound-filters");
+    setFiltersGate(null);
+  }
+});
+
+test("closeAllMixes: the service switched off ends every caller's mix", async () => {
+  const m1 = api.mix("weather"), m2 = api.mix("other");
+  const bed = m1.bed("rain", "tabletop-audio/rain.ogg");
+  bed.to(0.5, 100);
+  await tick(); await tick();
+  assert.ok(bed.sound?.playing);
+  assert.ok(api.mixes().some((x) => x.owner === "weather"));
+  closeAllMixes(200);
+  assert.equal(bed.sound.playing, false);
+  assert.equal(m1.dead, true);
+  assert.equal(m2.dead, true);
+  assert.equal(api.mixes().length, 0);
+  assert.equal(await m1.shot("x.ogg"), false); // a caller still holding its Mix gets silence, not an error
 });

@@ -37,6 +37,7 @@
  */
 
 import { buildEntries, buildGroupEntries } from "./sound-search.mjs";
+import { packOn } from "./integrations.mjs";
 
 export const PACK_PREFIX = "pk:";
 
@@ -511,6 +512,23 @@ export function folderSections(source, mod, tops) {
   }));
 }
 
+/**
+ * A pack's status from its modules' states (`look(id)` -> "active" | "installed" | "missing" | "unknown"):
+ *   "active"    at least one of its modules is active (the tab can show)
+ *   "readable"  none active, but a folder pack marked `installed` is on the server (WFRP4e Sounds: its tab shows anyway)
+ *   "installed" installed, but not active in this world
+ *   "missing"   none of its modules is on the server ("unknown" counts as missing)
+ * Returns { state, modules: [{ id, state }] }.
+ */
+export function packState(source, look) {
+  const modules = source.modules.map((id) => ({ id, state: look(id) }));
+  const any = (st) => modules.some((m) => m.state === st);
+  let state = "missing";
+  if (any("active")) state = "active";
+  else if (any("installed")) state = source.installed && source.kind === "folders" ? "readable" : "installed";
+  return { state, modules };
+}
+
 // --- Foundry glue ---------------------------------------------------------------
 
 /** id -> true/false: modules of `installed` sources found on the server (probeInstalled). */
@@ -544,9 +562,56 @@ export function activeModules(source) {
     || (source.installed && source.kind === "folders" && installedFound.get(id) === true));
 }
 
-/** Sources with at least one usable module: the pack tabs to show. */
+/** Sources with at least one usable module and not switched off (the gear): the pack tabs to show. */
 export function availableSources() {
-  return PACK_SOURCES.filter((s) => activeModules(s).length);
+  return PACK_SOURCES.filter((s) => packOn(s.id) && activeModules(s).length);
+}
+
+/** id -> true/false: is a pack module on the server at all (probeModules; game.modules misses other systems' modules). */
+const moduleFound = new Map();
+let moduleProbe = null;
+
+/**
+ * Find out once per session which pack modules are on the server (help and gear windows): game.modules knows the
+ * installed ones of this system; a module made for another system needs a HEAD of its module.json. Never rejects.
+ */
+export function probeModules() {
+  moduleProbe ??= (async () => {
+    await probeInstalled();
+    await Promise.all(PACK_SOURCES.flatMap((s) => s.modules).map(async (id) => {
+      if (game.modules.get(id) || installedFound.get(id)) return moduleFound.set(id, true);
+      if (installedFound.has(id)) return moduleFound.set(id, false);
+      try {
+        const res = await fetch(foundry.utils.getRoute(`modules/${id}/module.json`), { method: "HEAD" });
+        moduleFound.set(id, res.ok);
+      } catch {
+        moduleFound.set(id, false);
+      }
+    }));
+  })();
+  return moduleProbe;
+}
+
+/** A pack module's state now: "active" | "installed" | "missing" | "unknown" (not probed yet). */
+export function moduleState(id) {
+  const mod = game.modules.get(id);
+  if (mod?.active) return "active";
+  if (mod || installedFound.get(id) === true || moduleFound.get(id) === true) return "installed";
+  return moduleFound.has(id) || installedFound.has(id) ? "missing" : "unknown";
+}
+
+/** The status of a pack in this world (packState with the live module states). */
+export function sourceStatus(source) {
+  return packState(source, moduleState);
+}
+
+/** What is known of a pack's size without loading anything: { groups, sounds } (null = not counted yet this session). */
+const counted = new Map();
+export function knownCounts(sourceId) {
+  return { groups: null, sounds: null, ...(counted.get(sourceId) ?? {}) };
+}
+function count(sourceId, part) {
+  counted.set(sourceId, { ...(counted.get(sourceId) ?? {}), ...part });
 }
 
 const sectionCache = new Map();
@@ -620,7 +685,7 @@ export function loadSections(source) {
     }
     return playlistSections(source.id, packs, { splitNames: !!source.splitNames });
   })();
-  job.catch(() => sectionCache.delete(source.id));
+  job.then((sections) => count(source.id, { groups: sections.reduce((n, sec) => n + sec.groups.length, 0) }), () => sectionCache.delete(source.id));
   sectionCache.set(source.id, job);
   return job;
 }
@@ -741,6 +806,7 @@ export function loadSourceIndex(source, listener) {
       })));
       st.done = true;
       flush();
+      count(source.id, { sounds: st.sounds.length });
     })().catch((err) => {
       console.error(`tabletop-audio-soundpads | could not index sound pack ${source.id}`, err);
       st.done = true;

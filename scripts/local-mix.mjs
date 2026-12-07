@@ -15,9 +15,14 @@
  * Every sound goes to a Foundry audio channel (default "environment": each seat's own Environment volume is its personal loudness)
  * and follows Moinen's Sound Filters' "everything" bar like the pad's one-shots (makeSound).
  * Nothing here plays before the browser's audio unlock (game.audio.locked): beds wait for it, one-shots are dropped.
+ * The owner can switch the service off for the world (the window's gear, integrations.mjs "localApi"): then `api.local` is null,
+ * `api.localOff` is true and every mix is closed; switched on again, "tabletopAudioLocalReady" fires once more.
  */
 
 const FILTERS_ID = "moinens-sound-filters";
+/** The owner's switch for the Sound Filters hookup (integrations.mjs "soundFilters"; set by module.mjs, on when unset). */
+let filtersAllowed = () => true;
+export function setFiltersGate(fn) { filtersAllowed = typeof fn === "function" ? fn : () => true; }
 /** A bed left at gain 0 this long is stopped (its buffer stays cached); it starts again when it is raised. */
 const IDLE_STOP_MS = 4000;
 
@@ -36,7 +41,7 @@ export async function makeSound(src, context) {
   const sound = game.audio.create({ src, context, singleton: false, autoplay: false });
   await sound.load();
   try {
-    if (!sound.failed && game.modules.get(FILTERS_ID)?.active) game.modules.get(FILTERS_ID).api?.attachGlobal?.(sound);
+    if (!sound.failed && filtersAllowed() && game.modules.get(FILTERS_ID)?.active) game.modules.get(FILTERS_ID).api?.attachGlobal?.(sound);
   } catch (err) {
     console.warn("tabletop-audio-soundpads | sound filters unavailable", err);
   }
@@ -184,6 +189,11 @@ class Mix {
 }
 
 const MIXES = new Set();
+
+/** End and close every caller's mix (the service was switched off): a caller that keeps its Mix gets silence, not an error. */
+export function closeAllMixes(fadeMs = 600) {
+  for ( const m of [...MIXES] ) m.close(fadeMs);
+}
 
 /** The service object for `api.local`; `getPad(padId)` = the module's pad loader (TAS.getPad), `localSrc(layer)` its local path. */
 export function createLocalApi({ getPad, localSrc }) {

@@ -705,3 +705,93 @@
   color: #a9a397;
 }
 .tas-app .tas-credit a { color: #c8a24a; margin-left: 4px; }
+
+/* --- Help (?) and gear windows (info-windows.mjs): the SoundPad's palette --------------------------- */
+.tabletop-audio-soundpads.tas-info .window-content {
+  padding: 0;
+  background: #1b1b22;
+  color: #e9e6df;
+}
+.tas-info .tas-info-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px 12px 14px;
+  /* the part itself scrolls (PARTS scrollable [""] keeps its position across re-renders) */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.tas-info .tas-info-section { display: flex; flex-direction: column; gap: 4px; }
+.tas-info .tas-info-section h2 {
+  margin: 0 0 4px;
+  padding: 0 0 4px;
+  border-bottom: 1px solid #3a3a45;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f3efe6;
+}
+.tas-info .tas-info-section h2 i { color: #c8a24a; margin-right: 4px; }
+.tas-info .tas-howto { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; line-height: 1.4; }
+.tas-info .tas-howto li { display: flex; gap: 8px; align-items: baseline; }
+.tas-info .tas-howto li i { color: #c8a24a; flex: 0 0 auto; }
+.tas-info .tas-info-note { margin: 0 0 4px; font-size: 11.5px; color: #a9a397; }
+.tas-info .tas-info-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: #23232b;
+  border: 1px solid #2f2f39;
+}
+/* dim what is not there or switched off, but never the switch itself (it must stay readable to switch back on) */
+.tas-info .tas-info-row:is(.state-missing, .state-unknown, .state-installed, .switched-off) > :not(.tas-switch) { opacity: 0.6; }
+.tas-info .tas-info-icon { flex: 0 0 auto; font-size: 16px; color: #c8a24a; }
+.tas-info .tas-info-main { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.tas-info .tas-info-name { font-size: 13px; font-weight: 600; color: #f3efe6; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tas-info .tas-info-credit { font-size: 11.5px; color: #cfc9bc; line-height: 1.35; }
+.tas-info .tas-info-credit a { color: #c8a24a; margin-left: 4px; }
+.tas-info .tas-info-meta { font-size: 11px; color: #8f8a80; }
+.tas-info .tas-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.tas-info .tas-badge.st-active,
+.tas-info .tas-badge.st-readable { color: #7fc47a; }
+.tas-info .tas-badge.st-installed { color: #d6b25c; }
+.tas-info .tas-badge.st-missing,
+.tas-info .tas-badge.st-unknown { color: #8f8a80; }
+.tas-info .tas-badge.st-off { color: #d47a6a; }
+.tas-info .tas-scope {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  color: #a9a397;
+  white-space: nowrap;
+}
+.tas-info input.tas-switch {
+  flex: 0 0 auto;
+  margin: 0;
+  --checkbox-size: 18px;
+  /* Foundry's dark checkbox fill (#302831) vanishes on these rows */
+  --checkbox-background-color: #4a4a57;
+}
+.tas-info button.tas-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  height: 20px;
+  line-height: 18px;
+  margin-left: 6px;
+  padding: 0 6px;
+  font-size: 10.5px;
+  background: #2a2a33;
+  border: 1px solid #44444f;
+  color: #e9e6df;
+}

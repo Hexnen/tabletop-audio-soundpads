@@ -3,7 +3,8 @@ import { SoundPadApp } from "./soundpad-app.mjs";
 import { installAudioResolver, installPathGuards, migratePath, runPathMigration } from "./paths.mjs";
 import { sync } from "./shared/sync/index.mjs";
 import { isPackPad, loadPackPad } from "./packs.mjs";
-import { createLocalApi } from "./local-mix.mjs";
+import { createLocalApi, closeAllMixes, setFiltersGate } from "./local-mix.mjs";
+import { integrationOn, registerIntegrationSetting } from "./integrations.mjs";
 import { installSoundDrops } from "./drag.mjs";
 import "./playlist-channel-icons.mjs"; // channel icons in the Playlists sidebar (own setting + hooks)
 
@@ -143,12 +144,25 @@ function registerSettings() {
     type: new foundry.data.fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 })
   });
 
+  // The gear's world switches (integrations.mjs): pack tabs, the local mix service, the Sound Filters hookup.
+  registerIntegrationSetting({ onChange: onIntegrationsChanged });
+
   // Remembers the last-opened pad so the window reopens where you left it.
   game.settings.register(MODULE_ID, "lastPad", {
     scope: "client",
     config: false,
     type: new StringField({ required: false, initial: "" })
   });
+}
+
+/** A world switch flipped (runs on every client): the service other modules use follows at once, the windows re-render. */
+function onIntegrationsChanged(keys) {
+  if (keys.includes("localApi")) {
+    if (integrationOn("localApi")) Hooks.callAll("tabletopAudioLocalReady", LOCAL);
+    else closeAllMixes(600);
+  }
+  rerenderApps({ renderedOnly: true });
+  Hooks.callAll("tabletopAudioIntegrationsChanged", keys);
 }
 
 // --- socket (S4 bus) ------------------------------------------------------------
@@ -363,6 +377,7 @@ life.once("init", () => {
   installLockedCreateGuard();
   installPathGuards();
   installAudioResolver();
+  setFiltersGate(() => integrationOn("soundFilters"));
   installSoundDrops({ getPad: (padId) => TAS.getPad(padId), hasLocal: (padId) => TAS.hasLocal(padId), moduleId: MODULE_ID });
   TAS.engine = new SoundPadEngine();
   S = sync(MODULE_ID);
@@ -388,9 +403,17 @@ life.once("ready", async () => {
   }
 
   const mod = game.modules.get(MODULE_ID);
-  // `local`: the playback service other modules use (local-mix.mjs; moinen-maps' weather sounds).
-  if (mod) mod.api = { TAS, open: () => SoundPadApp.open(), local: LOCAL };
-  Hooks.callAll("tabletopAudioLocalReady", LOCAL);
+  // `local`: the playback service other modules use (local-mix.mjs; moinen-maps' weather sounds); null while the owner
+  // has switched it off in the gear (`localOff` says so, so a caller can tell "off" from "an old build").
+  if (mod) {
+    mod.api = {
+      TAS,
+      open: () => SoundPadApp.open(),
+      get local() { return integrationOn("localApi") ? LOCAL : null; },
+      get localOff() { return !integrationOn("localApi"); }
+    };
+  }
+  if (integrationOn("localApi")) Hooks.callAll("tabletopAudioLocalReady", LOCAL);
 
   // The scene-control button exists before "ready" (initializeUI runs while the
   // canvas is still loading), so a window opened that early rendered with no

@@ -1,6 +1,7 @@
 import { MODULE_ID, TAS, emit, getSetting, SOUNDSCAPE_PAD } from "./module.mjs";
 import { buildEntries, buildGroupEntries, makeEntry, normalize, searchSounds, trailText } from "./sound-search.mjs";
 import { groupDragData, localPathOf, setDragData, soundDragData } from "./drag.mjs";
+import { GearWindow, HelpWindow } from "./info-windows.mjs";
 import { availableSources, loadSections, loadSourceIndex, probeInstalled, sourceById, sourceGroupEntries } from "./packs.mjs";
 
 /** Picker tab id of a sound pack ("pack-psfx"); the other tabs are "all", "pads" and "soundscapes". */
@@ -95,9 +96,35 @@ export class SoundPadApp extends HandlebarsApplicationMixin(ApplicationV2) {
       tile: SoundPadApp.#onTile,
       loopToggle: SoundPadApp.#onLoopToggle,
       stopAll: SoundPadApp.#onStopAll,
-      toggleBroadcast: SoundPadApp.#onToggleBroadcast
+      toggleBroadcast: SoundPadApp.#onToggleBroadcast,
+      openHelp: () => HelpWindow.open(),
+      openGear: () => GearWindow.open()
     }
   };
+
+  /** The header's own icons, right of the title: help (?) and the gear (integrations). Foundry's frame-button style. */
+  static FRAME_BUTTONS = [
+    { action: "openHelp", icon: "fa-solid fa-circle-question", label: "TAS.Info.HelpTitle" },
+    { action: "openGear", icon: "fa-solid fa-gear", label: "TAS.Info.GearTitle" }
+  ];
+
+  /** v14: Foundry renders these into the header, before the close button. */
+  _getFrameButtons(options) {
+    return [...super._getFrameButtons(options), ...SoundPadApp.FRAME_BUTTONS];
+  }
+
+  /** v13 has no frame buttons: the same buttons, put in by hand where v14 puts them. */
+  async _renderFrame(options) {
+    const frame = await super._renderFrame(options);
+    if (typeof super._getFrameButtons !== "function") {
+      const close = frame.querySelector(".window-header [data-action=close]");
+      for (const b of SoundPadApp.FRAME_BUTTONS) {
+        const label = game.i18n.localize(b.label);
+        close?.insertAdjacentHTML("beforebegin", `<button type="button" class="header-control ${b.icon} icon" data-action="${b.action}" data-tooltip aria-label="${label}"></button>`);
+      }
+    }
+    return frame;
+  }
 
   // NB: literal path, not `${MODULE_ID}` — this static initializer runs while
   // module.mjs is still mid-import, so MODULE_ID would be in its TDZ here.

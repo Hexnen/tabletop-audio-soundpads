@@ -1,0 +1,64 @@
+<div class="tas-info-body">
+  <section class="tas-info-section">
+    <h2><i class="fa-solid fa-book-open"></i> {{localize "TAS.Info.HowTo"}}</h2>
+    <ul class="tas-howto">
+      <li><i class="fa-solid fa-layer-group fa-fw"></i> {{localize "TAS.Info.Help.Tabs"}}</li>
+      <li><i class="fa-solid fa-magnifying-glass fa-fw"></i> {{localize "TAS.Info.Help.Search"}}</li>
+      <li><i class="fa-solid fa-grip fa-fw"></i> {{localize "TAS.Info.Help.Pads"}}</li>
+      <li><i class="fa-solid fa-repeat fa-fw"></i> {{localize "TAS.Info.Help.Loops"}}</li>
+      <li><i class="fa-solid fa-headphones fa-fw"></i> {{localize "TAS.Info.Help.NowPlaying"}}</li>
+      <li><i class="fa-solid fa-hand-pointer fa-fw"></i> {{localize "TAS.Info.Help.Drag"}}</li>
+      <li><i class="fa-solid fa-tower-broadcast fa-fw"></i> {{localize "TAS.Info.Help.Players"}}</li>
+      <li><i class="fa-solid fa-tree fa-fw"></i> {{localize "TAS.Info.Help.Channels"}}</li>
+      <li><i class="fa-solid fa-gear fa-fw"></i> {{localize "TAS.Info.Help.Gear"}}</li>
+    </ul>
+  </section>
+
+  <section class="tas-info-section">
+    <h2><i class="fa-solid fa-record-vinyl"></i> Tabletop Audio</h2>
+    <div class="tas-info-row">
+      <div class="tas-info-main">
+        <span class="tas-info-name">Tabletop Audio <span class="tas-badge st-active">{{localize "TAS.Info.Status.builtin"}}</span></span>
+        <span class="tas-info-credit">{{localize "TAS.Info.TtaCredit"}}
+          <a href="https://tabletopaudio.com" target="_blank" rel="noopener noreferrer" data-tooltip="tabletopaudio.com"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+        <span class="tas-info-meta">{{localize "TAS.Info.TtaPads" got=tta.padsDownloaded all=tta.pads}} · {{localize "TAS.Info.TtaSoundscapes" got=tta.soundscapesDownloaded all=tta.soundscapes}}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tas-info-section">
+    <h2><i class="fa-solid fa-boxes-stacked"></i> {{localize "TAS.Info.Packs"}}</h2>
+    <p class="tas-info-note">{{localize "TAS.Info.PacksNote"}}</p>
+    {{#each packs}}
+    <div class="tas-info-row state-{{this.state}} {{#unless this.on}}switched-off{{/unless}}" data-pack="{{this.id}}">
+      <i class="tas-info-icon {{this.icon}} fa-fw"></i>
+      <div class="tas-info-main">
+        <span class="tas-info-name">{{this.label}}
+          <span class="tas-badge st-{{this.state}}">{{localize this.statusKey}}{{#if this.parts}} {{this.parts}}{{/if}}</span>
+          {{#unless this.on}}<span class="tas-badge st-off">{{localize "TAS.Info.Status.off"}}</span>{{/unless}}
+        </span>
+        <span class="tas-info-credit">{{localize this.credit}}
+          {{#if this.link}}<a href="{{this.link}}" target="_blank" rel="noopener noreferrer" data-tooltip="{{this.link}}"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>{{/if}}</span>
+        <span class="tas-info-meta">{{this.modules}}</span>
+      </div>
+    </div>
+    {{/each}}
+  </section>
+
+  <section class="tas-info-section">
+    <h2><i class="fa-solid fa-plug"></i> {{localize "TAS.Info.Partners"}}</h2>
+    {{#each partners}}
+    <div class="tas-info-row state-{{this.state}} {{#unless this.on}}switched-off{{/unless}}" data-partner="{{this.id}}">
+      <i class="tas-info-icon {{this.icon}} fa-fw"></i>
+      <div class="tas-info-main">
+        <span class="tas-info-name">{{localize this.name}}
+          <span class="tas-badge st-{{this.state}}">{{localize this.statusKey}}</span>
+          {{#unless this.on}}<span class="tas-badge st-off">{{localize "TAS.Info.Status.off"}}</span>{{/unless}}
+        </span>
+        <span class="tas-info-credit">{{localize this.use}}</span>
+        <span class="tas-info-meta">{{this.id}}{{#if this.detail}} · {{localize this.detail}}{{/if}}</span>
+      </div>
+    </div>
+    {{/each}}
+  </section>
+</div>

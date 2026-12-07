@@ -1,0 +1,70 @@
+<div class="tas-info-body">
+  {{#unless isGM}}<p class="tas-info-note"><i class="fa-solid fa-lock"></i> {{localize "TAS.Info.PlayerNote"}}</p>{{/unless}}
+
+  <section class="tas-info-section">
+    <h2><i class="fa-solid fa-hard-drive"></i> {{localize "TAS.Info.Resources"}}</h2>
+    <div class="tas-info-row">
+      <i class="tas-info-icon fa-solid fa-record-vinyl fa-fw"></i>
+      <div class="tas-info-main">
+        <span class="tas-info-name">Tabletop Audio</span>
+        <span class="tas-info-meta">{{localize "TAS.Info.TtaPads" got=tta.padsDownloaded all=tta.pads}} · {{localize "TAS.Info.TtaSounds" got=tta.soundsDownloaded all=tta.sounds}} · {{localize "TAS.Info.TtaSoundscapes" got=tta.soundscapesDownloaded all=tta.soundscapes}}</span>
+      </div>
+      <span class="tas-scope">{{localize "TAS.Info.Builtin"}}</span>
+    </div>
+  </section>
+
+  <section class="tas-info-section">
+    <h2><i class="fa-solid fa-boxes-stacked"></i> {{localize "TAS.Info.PackTabs"}}</h2>
+    {{#each packs}}
+    <div class="tas-info-row state-{{this.state}} {{#unless this.on}}switched-off{{/unless}}" data-pack="{{this.id}}">
+      <i class="tas-info-icon {{this.icon}} fa-fw"></i>
+      <div class="tas-info-main">
+        <span class="tas-info-name">{{this.label}}
+          <span class="tas-badge st-{{this.state}}">{{localize this.statusKey}}{{#if this.parts}} {{this.parts}}{{/if}}</span>
+        </span>
+        <span class="tas-info-meta">
+          {{#if this.usable}}
+            {{#if this.groups}}{{localize "TAS.Info.Groups" n=this.groups}}{{/if}}
+            {{#if this.sounds}} · {{localize "TAS.Info.Sounds" n=this.sounds}}
+            {{else if this.counting}} · <i class="fa-solid fa-spinner fa-spin"></i> {{localize "TAS.Info.Counting"}}
+            {{else}} <button type="button" class="tas-count" data-action="count" data-id="{{this.id}}" data-tooltip="{{localize 'TAS.Info.CountTip'}}"><i class="fa-solid fa-calculator"></i> {{localize "TAS.Info.Count"}}</button>
+            {{/if}}
+          {{else}}{{localize "TAS.Info.NoTab"}}{{/if}}
+        </span>
+      </div>
+      <span class="tas-scope" data-tooltip="{{localize 'TAS.Info.ScopeWorldTip'}}">{{localize "TAS.Info.ScopeWorld"}}</span>
+      <input type="checkbox" class="tas-switch" data-key="{{this.key}}" data-scope="world" {{#if this.on}}checked{{/if}}
+             {{#unless @root.isGM}}disabled{{/unless}} aria-label="{{this.label}}">
+    </div>
+    {{/each}}
+  </section>
+
+  <section class="tas-info-section">
+    <h2><i class="fa-solid fa-plug"></i> {{localize "TAS.Info.Integrations"}}</h2>
+    {{#each partners}}
+    <div class="tas-info-row state-{{this.state}} {{#unless this.on}}switched-off{{/unless}}" data-partner="{{this.id}}">
+      <i class="tas-info-icon {{this.icon}} fa-fw"></i>
+      <div class="tas-info-main">
+        <span class="tas-info-name">{{localize this.name}}
+          <span class="tas-badge st-{{this.state}}">{{localize this.statusKey}}</span>
+        </span>
+        <span class="tas-info-credit">{{localize this.switchHint}}</span>
+        {{#if this.detail}}<span class="tas-info-meta">{{localize this.detail}}</span>{{/if}}
+      </div>
+      <span class="tas-scope" data-tooltip="{{localize 'TAS.Info.ScopeWorldTip'}}">{{localize "TAS.Info.ScopeWorld"}}</span>
+      <input type="checkbox" class="tas-switch" data-key="{{this.key}}" data-scope="world" {{#if this.on}}checked{{/if}}
+             {{#unless @root.isGM}}disabled{{/unless}} aria-label="{{localize this.name}}">
+    </div>
+    {{/each}}
+    <div class="tas-info-row {{#unless channelIcons}}switched-off{{/unless}}" data-switch="channelIcons">
+      <i class="tas-info-icon fa-solid fa-tree fa-fw"></i>
+      <div class="tas-info-main">
+        <span class="tas-info-name">{{localize "TAS.Settings.ChannelIcons.Name"}}</span>
+        <span class="tas-info-credit">{{localize "TAS.Info.Switch.channelIcons"}}</span>
+      </div>
+      <span class="tas-scope" data-tooltip="{{localize 'TAS.Info.ScopeClientTip'}}">{{localize "TAS.Info.ScopeClient"}}</span>
+      <input type="checkbox" class="tas-switch" data-key="channelIcons" data-scope="client" {{#if channelIcons}}checked{{/if}}
+             aria-label="{{localize 'TAS.Settings.ChannelIcons.Name'}}">
+    </div>
+  </section>
+</div>
